@@ -1,21 +1,55 @@
+import Image from "next/image";
+import Link from "next/link";
 import { sitio } from "@/content/sitio";
+import { HoraMedellin } from "./HoraMedellin";
 
 export function Pie() {
   return (
     <footer className="border-t border-panal">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-sello md:flex-row md:items-center md:justify-between md:px-8">
-        <p>
-          {sitio.nombre} · {sitio.ciudad}
-        </p>
-        <ul className="flex gap-6">
-          {sitio.redes.map((r) => (
-            <li key={r.nombre}>
-              <a href={r.url} className="hover:text-reina" target="_blank" rel="noreferrer">
-                {r.nombre}
-              </a>
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
+        <div className="grid content-start gap-4">
+          <Image src="/marca/palabra-tinta.svg" alt="mtb labs" width={104} height={37} />
+          <p className="max-w-xs text-sm leading-relaxed text-sello">
+            {sitio.nombre}. Design Engineer en {sitio.ciudad}.
+          </p>
+          <p className="text-sm text-sello">
+            Aquí son las <HoraMedellin /> ({sitio.zona})
+          </p>
+        </div>
+        <nav aria-label="Pie">
+          <p className="etiqueta">Sitio</p>
+          <ul className="mt-4 grid gap-2 text-reina">
+            {sitio.menu.map((m) => (
+              <li key={m.href}>
+                <Link href={m.href} className="hover:text-jalea">
+                  {m.nombre}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/laboratorio" className="hover:text-jalea">
+                Laboratorio
+              </Link>
             </li>
-          ))}
-        </ul>
+          </ul>
+        </nav>
+        <div>
+          <p className="etiqueta">Redes</p>
+          <ul className="mt-4 grid gap-2 text-reina">
+            {sitio.redes.map((r) => (
+              <li key={r.nombre}>
+                <a href={r.url} className="hover:text-jalea" target="_blank" rel="noreferrer">
+                  {r.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-panal">
+        <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-sello md:px-8">
+          © {new Date().getFullYear()} mtb labs · Diseñado y programado por {sitio.nombre}
+        </p>
       </div>
     </footer>
   );
