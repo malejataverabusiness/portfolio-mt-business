@@ -315,3 +315,63 @@ body {
     }
   }
 }
+/* =============================================================================
+   Marca mtb labs 2027 (paleta Rosa empolvado, tono sobre tono)
+   Mismos nombres que las variables de Figma. Néctar solo en detalles y hovers.
+   ============================================================================= */
+:root {
+  --petalo: #f9eff1;
+  --cera: #fdf8f9;
+  --flor: #efdce1;
+  --panal: #ecd6dd;
+  --reina: #5a3a45;
+  --jalea: #835262;
+  --sello: #7a5a66;
+  --tinta: #2e2226;
+  --nectar: #f49cbb;
+}
+
+@theme inline {
+  --color-petalo: var(--petalo);
+  --color-cera: var(--cera);
+  --color-flor: var(--flor);
+  --color-panal: var(--panal);
+  --color-reina: var(--reina);
+  --color-jalea: var(--jalea);
+  --color-sello: var(--sello);
+  --color-tinta: var(--tinta);
+  --color-nectar: var(--nectar);
+  --font-titulo: var(--font-prata), Georgia, serif;
+  --font-subtitulo: var(--font-italiana), Georgia, serif;
+  --font-jost: var(--font-jost), system-ui, sans-serif;
+}
+
+.sitio {
+  background: var(--petalo);
+  color: var(--tinta);
+  font-family: var(--font-jost), system-ui, sans-serif;
+  font-weight: 300;
+}
+.sitio h1,
+.sitio h2,
+.sitio h3 {
+  font-family: var(--font-prata), Georgia, serif;
+  font-weight: 400;
+  color: var(--reina);
+}
+.sitio ::selection { background: var(--flor); color: var(--reina); }
+.sitio :focus-visible { outline: 1px solid var(--reina); outline-offset: 3px; }
+.sitio .subtitulo {
+  font-family: var(--font-italiana), Georgia, serif;
+  font-size: max(24px, 1.75rem);
+  color: var(--sello);
+  line-height: 1.25;
+}
+.sitio .etiqueta {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sello);
+}
+.sitio .enfasis { color: var(--jalea); }

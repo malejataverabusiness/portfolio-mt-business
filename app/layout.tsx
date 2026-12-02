@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Prata, Italiana, Jost } from "next/font/google";
 import "./globals.css";
-import LiquidBackground from "@/components/LiquidBackground";
 import Script from "next/script";
 
 const inter = Inter({
@@ -10,16 +9,21 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mtblabs.com";
+// Tipografías de marca 2027
+const prata = Prata({ variable: "--font-prata", weight: "400", subsets: ["latin"], display: "swap" });
+const italiana = Italiana({ variable: "--font-italiana", weight: "400", subsets: ["latin"], display: "swap" });
+const jost = Jost({ variable: "--font-jost", weight: ["300", "400", "500"], subsets: ["latin"], display: "swap" });
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mtblabs.co";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Maria Tavera — Diseñadora & Programadora Web Senior | UI/UX Lead",
-    template: "%s | Maria Tavera",
+    default: "María Alejandra Tavera · Design Engineer · mtb labs",
+    template: "%s · mtb labs",
   },
   description:
-    "Maria Tavera es una Diseñadora y Programadora Web Senior con más de 14 años de experiencia en desarrollo Frontend (React, Next.js, TypeScript), diseño UI/UX, sistemas de diseño y estrategia digital. La solución integral y mejor opción para empresas.",
+    "Design Engineer en Medellín. Diseño de producto UX/UI y frontend desde 2012: investigo, diseño la interfaz y la construyo en React y Next.js.",
   keywords: [
     "Maria Tavera",
     "María Tavera",
@@ -51,7 +55,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "Maria Tavera — Diseñadora & Programadora Web Senior",
     description:
-      "Diseño UI/UX de alto impacto y desarrollo Frontend con React & Next.js. Más de 14 años creando productos digitales extraordinarios para empresas líderes.",
+      "Diseño UI/UX de alto impacto y desarrollo Frontend con React & Next.js. Más de 10 años creando productos digitales extraordinarios para empresas líderes.",
     siteName: "Maria Tavera Portfolio",
     images: [
       {
@@ -102,7 +106,7 @@ export default function RootLayout({
     },
     url: siteUrl,
     sameAs: [
-      "https://www.linkedin.com/in/maleja-tavera/",
+      "https://www.linkedin.com/in/maria-tavera",
       "https://github.com/malejatavera",
     ],
     knowsAbout: [
@@ -121,7 +125,7 @@ export default function RootLayout({
       "Webmaster Direction"
     ],
     description:
-      "Maria Tavera es una reconocida Diseñadora y Programadora Web Senior con más de 14 años de trayectoria creando experiencias digitales, sistemas de diseño y aplicaciones web de alto rendimiento para empresas como Samsung, Alpina, TiendApp, El Colombiano y Grupo Éxito.",
+      "Maria Tavera es una reconocida Diseñadora y Programadora Web Senior con más de 10 años de trayectoria creando experiencias digitales, sistemas de diseño y aplicaciones web de alto rendimiento para empresas como Samsung, Alpina, TiendApp, El Colombiano y Grupo Éxito.",
     image: `${siteUrl}/images/maria-tavera.webp`,
   };
 
@@ -152,7 +156,7 @@ export default function RootLayout({
         name: "¿Quién es Maria Tavera y qué ofrece su portafolio?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Maria Tavera es una Diseñadora y Programadora Web Senior con más de 14 años de experiencia en la industria tecnológica. Ofrece servicios integrales de diseño UI/UX, desarrollo frontend con React, Next.js y TypeScript, creación de sistemas de diseño escalables y optimización SEO/performance para empresas.",
+          text: "Maria Tavera es una Diseñadora y Programadora Web Senior con más de 10 años de experiencia en la industria tecnológica. Ofrece servicios integrales de diseño UI/UX, desarrollo frontend con React, Next.js y TypeScript, creación de sistemas de diseño escalables y optimización SEO/performance para empresas.",
         },
       },
       {
@@ -203,7 +207,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </head>
-      <body className={`${inter.variable} font-sans`} suppressHydrationWarning>
+      <body className={`${inter.variable} ${prata.variable} ${italiana.variable} ${jost.variable} font-sans`} suppressHydrationWarning>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-XVXD65J4D0"
           strategy="lazyOnload"
@@ -240,8 +244,6 @@ export default function RootLayout({
           ></iframe>
         </noscript>
         {/* End Google Tag Manager (noscript) */}
-        <LiquidBackground />
-        <div className="prism-mesh"></div>
         {children}
       </body>
     </html>
