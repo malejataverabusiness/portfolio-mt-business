@@ -43,13 +43,13 @@ export const casosDestacados: Caso[] = [
     imagen: { src: "/sitio/caso-santuario.png", alt: "Pantalla SOS de Santuario App en un celular sobre una mesa" },
   },
   {
-    slug: "arala",
-    nombre: "Arala",
-    etiqueta: "Trabajo actual · Mentes a la Obra",
+    slug: "petite-driver",
+    nombre: "Petite Driver",
+    etiqueta: "Proyecto propio · Marca, web y contenido",
     resumen:
-      "Lidero como voluntaria la recuperación de Arala, marca colombiana afectada por el terremoto de 2026: diagnóstico, hoja de ruta y un equipo multidisciplinario.",
-    etiquetas: ["Estrategia", "Producto", "Liderazgo"],
-    pendiente: "Imagen y texto pendientes de material de Arala",
+      "Mi plataforma creativa sobre cultura automotriz: rebranding y manual de marca, sitio web del wireframe al código, reels, prensa y analítica.",
+    etiquetas: ["Branding", "UX/UI", "Next.js", "Audiovisual"],
+    imagen: { src: "/sitio/petite-driver/web/inicio.jpg", alt: "Inicio del sitio web de Petite Driver con un BMW de noche" },
   },
   {
     slug: "tiendapp",

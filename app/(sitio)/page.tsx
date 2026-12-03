@@ -7,7 +7,7 @@ import { casosDestacados, hitos, oficios, sitio, type Caso } from "@/content/sit
 
 const enlaceCaso: Record<string, string | undefined> = {
   santuario: "/trabajo/santuario",
-  arala: "/trabajo/arala",
+  "petite-driver": "/trabajo/petite-driver",
   tiendapp: "/trabajo/tiendapp",
 };
 
