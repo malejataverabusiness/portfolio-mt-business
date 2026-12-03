@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import clsx from "clsx";
 import type { Proyecto, Tipo } from "@/content/trabajo";
 import { IconoPanal } from "./IconoPanal";
+import { TarjetaProyecto as Tarjeta } from "./TarjetaProyecto";
 
 type Props = {
   proyectos: Proyecto[];
@@ -143,44 +144,5 @@ export function IndiceTrabajo({ proyectos, tipos }: Props) {
         </ul>
       )}
     </div>
-  );
-}
-
-function Tarjeta({ p }: { p: Proyecto }) {
-  return (
-    <Link
-      href={p.href}
-      className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-panal bg-cera transition-colors hover:border-nectar"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden bg-flor">
-        {p.imagen ? (
-          <Image
-            src={p.imagen}
-            unoptimized={directo(p.imagen)}
-            alt={p.nombre}
-            fill
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <div className="grid h-full place-items-center gap-2 p-6 text-center">
-            <div className="grid justify-items-center gap-2">
-              <IconoPanal icono="hive" />
-              {p.pendiente && <span className="text-xs text-sello">{p.pendiente}</span>}
-            </div>
-          </div>
-        )}
-        {p.caso && (
-          <span className="absolute left-3 top-3 rounded-full bg-cera/90 px-3 py-1 text-[11px] font-medium uppercase tracking-[.14em] text-reina backdrop-blur">
-            Caso completo
-          </span>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-6">
-        <p className="etiqueta !text-[11px]">{p.categoria}</p>
-        <h3 className="text-xl">{p.nombre}</h3>
-        <p className="text-[15px] leading-relaxed">{p.resumen}</p>
-      </div>
-    </Link>
   );
 }

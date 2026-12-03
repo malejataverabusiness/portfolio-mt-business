@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IndiceTrabajo } from "@/components/sitio/IndiceTrabajo";
-import { tipos, trabajo } from "@/content/trabajo";
+import { conPortada, tipos } from "@/content/trabajo";
 
 export const metadata: Metadata = {
   title: "Trabajo",
@@ -22,7 +22,7 @@ export default function Trabajo() {
         marcas y piezas que muestran el oficio.
       </p>
       <div className="mt-12">
-        <IndiceTrabajo proyectos={trabajo} tipos={tipos} />
+        <IndiceTrabajo proyectos={conPortada} tipos={tipos} />
       </div>
     </section>
   );
