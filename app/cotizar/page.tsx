@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import PublicQuoterWizard from "@/components/quote/PublicQuoterWizard";
 import QuotePreferenceModal, {
@@ -21,30 +22,30 @@ export default function QuotePage() {
   };
 
   const t = {
-    title: language === "en" ? "Get Your Project Estimate" : "Obtén Tu Estimación de Proyecto",
+    title: language === "en" ? "Estimate your project" : "Cotiza tu proyecto",
     subtitle:
       language === "en"
-        ? "Tell us about your project and get an instant estimate range for web design, UI/UX, e-commerce, and software services."
-        : "Cuéntanos sobre tu proyecto y obtén un rango de estimación instantáneo para servicios de diseño web, UI/UX, e-commerce y software.",
-    cta: language === "en" ? "Start Estimate Wizard" : "Comenzar Cotización",
-    backToPortfolio: language === "en" ? "Back to Portfolio" : "Volver al Portafolio",
-    step1: language === "en" ? "Select Category" : "Seleccionar Categoría",
-    step1Desc: language === "en" ? "Choose from our active backend service catalog" : "Elige entre nuestro catálogo activo de servicios",
-    step2: language === "en" ? "Answer Scope Questions" : "Detallar Alcance",
-    step2Desc: language === "en" ? "Configure dynamic questions tailored to your service" : "Responde preguntas dinámicas adaptadas a tu necesidad",
-    step3: language === "en" ? "Instant Estimate" : "Estimación Instantánea",
-    step3Desc: language === "en" ? "Receive your personalized $X – $Y COP estimate range" : "Recibe tu rango de estimación personalizado en COP",
+        ? "Tell me about your project and get an instant estimate range for web design, UI/UX, e-commerce and software."
+        : "Cuéntame de tu proyecto y recibe al instante un rango de precio para diseño web, UX/UI, e-commerce y software.",
+    cta: language === "en" ? "Start estimate" : "Empezar la cotización",
+    backToPortfolio: language === "en" ? "Back to the site" : "Volver al sitio",
+    step1: language === "en" ? "Choose a service" : "Elige el servicio",
+    step1Desc: language === "en" ? "Pick what you need from my services" : "Escoge lo que necesitas entre mis servicios",
+    step2: language === "en" ? "Describe the scope" : "Cuenta el alcance",
+    step2Desc: language === "en" ? "Answer a few questions about your project" : "Responde unas preguntas sobre tu proyecto",
+    step3: language === "en" ? "Instant estimate" : "Recibe tu estimación",
+    step3Desc: language === "en" ? "Get a price range in COP" : "Un rango de precio en pesos colombianos",
     disclaimer:
       language === "en"
-        ? "Estimates are approximate and subject to review. Final pricing is confirmed after a detailed discovery consultation."
-        : "Las estimaciones son aproximadas y sujetas a revisión. Los precios finales se confirman después de una consulta detallada.",
+        ? "Estimates are approximate. I confirm the final price after a call to understand your project in detail."
+        : "La estimación es aproximada. Confirmo el precio final después de una llamada para entender tu proyecto en detalle.",
     clientTagEmpresa: language === "en" ? "Company" : "Empresa",
-    clientTagPersona: language === "en" ? "Individual" : "Persona Natural",
+    clientTagPersona: language === "en" ? "Individual" : "Persona natural",
     editPreferences: language === "en" ? "Preferences" : "Preferencias",
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-between px-4 py-8 bg-gradient-to-br from-slate-50 via-white to-purple-50/20 text-slate-900">
+    <div className="min-h-screen flex flex-col items-center justify-between px-4 py-8 text-slate-900">
       {/* Onboarding Preference Modal */}
       <QuotePreferenceModal
         isOpen={isModalOpen}
@@ -66,6 +67,7 @@ export default function QuotePage() {
           </span>
           <span className="text-xs font-semibold">{t.backToPortfolio}</span>
         </Link>
+        <Image src="/marca/palabra-tinta.svg" alt="mtb labs" width={96} height={32} className="h-7 w-auto" />
 
         <div className="flex items-center gap-3 flex-wrap">
           {/* Preferences Badge & Modal Re-opener */}
@@ -117,15 +119,6 @@ export default function QuotePage() {
               ES
             </button>
           </div>
-
-          <Link
-            href="/quote/admin"
-            aria-label="Access Admin Portal"
-            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-all flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
-          >
-            <span className="material-symbols-outlined text-sm" aria-hidden="true">lock</span>
-            Admin
-          </Link>
         </div>
       </header>
 
@@ -138,11 +131,11 @@ export default function QuotePage() {
                 request_quote
               </span>
               <span className="text-xs font-bold tracking-widest text-slate-700 uppercase">
-                MTB Quote V1
+                Cotizador
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tighter text-slate-900">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl text-slate-700">
               {t.title}
             </h1>
 
@@ -161,15 +154,15 @@ export default function QuotePage() {
                   key={step.num}
                   className="relative bg-white/70 backdrop-blur-md border border-slate-200/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group"
                 >
-                  <span className="absolute top-4 right-4 text-4xl font-black text-slate-100 group-hover:text-purple-500/10 transition-colors" aria-hidden="true">
+                  <span className="absolute top-4 right-4 text-4xl text-slate-200 group-hover:text-purple-500/10 transition-colors" aria-hidden="true">
                     {step.num}
                   </span>
-                  <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center mb-4">
                     <span className="material-symbols-outlined text-xl" aria-hidden="true">
                       {step.icon}
                     </span>
                   </div>
-                  <h2 className="text-base font-bold text-slate-900 mb-1">{step.title}</h2>
+                  <h2 className="text-lg text-slate-700 mb-1">{step.title}</h2>
                   <p className="text-xs text-slate-500 leading-relaxed">{step.desc}</p>
                 </div>
               ))}
@@ -179,7 +172,7 @@ export default function QuotePage() {
             <button
               onClick={() => setWizardStarted(true)}
               aria-label={t.cta}
-              className="group relative px-10 py-4 bg-slate-900 text-white rounded-2xl font-bold text-lg shadow-xl hover:bg-slate-800 hover:scale-[1.02] active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-900/30"
+              className="group relative px-10 py-4 bg-slate-700 text-white rounded-full text-lg hover:bg-purple-600 transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-900/30"
             >
               <span className="flex items-center gap-3">
                 {t.cta}
@@ -203,9 +196,9 @@ export default function QuotePage() {
 
       {/* Footer Branding */}
       <footer className="w-full max-w-6xl flex items-center justify-between py-6 border-t border-slate-200/60 text-xs text-slate-400 mt-12">
-        <span>© {new Date().getFullYear()} MTB Labs. All rights reserved.</span>
-        <span className="font-mono text-[11px] tracking-widest uppercase">
-          MTB Quote Estimation Engine V1
+        <span>© {new Date().getFullYear()} mtb labs · María Alejandra Tavera</span>
+        <span className="text-[11px] tracking-[.16em] uppercase">
+          Cotizador mtb labs
         </span>
       </footer>
     </div>

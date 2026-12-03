@@ -50,7 +50,7 @@ export default function QuotePreferenceModal({
 
   const t = {
     badge: isEs ? "Configuración Inicial" : "Initial Setup",
-    title: isEs ? "¡Bienvenido a MTB Quote Engine!" : "Welcome to MTB Quote Engine!",
+    title: isEs ? "Te doy la bienvenida al cotizador" : "Welcome to the estimator",
     subtitle: isEs
       ? "Personaliza tu experiencia eligiendo tu tipo de proyecto e idioma de preferencia."
       : "Customize your experience by selecting your project type and preferred language.",

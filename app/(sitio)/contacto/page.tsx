@@ -33,7 +33,7 @@ const preguntas = [
   {
     p: "¿Haces proyectos puntuales?",
     r: "Sí. Si tienes un proyecto freelance concreto, puedes armar una cotización inicial en el cotizador.",
-    enlace: { href: "/quote", texto: "Abrir el cotizador" },
+    enlace: { href: "/cotizar", texto: "Abrir el cotizador" },
   },
 ];
 

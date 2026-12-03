@@ -12,7 +12,7 @@ export default function AdminLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const isLoginPage = pathname === "/quote/admin/login";
+  const isLoginPage = pathname === "/cotizar/admin/login";
   const [loading, setLoading] = useState(!isLoginPage);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export default function AdminLayout({
 
       if (!session) {
         // Redirection to login for unauthorized access
-        router.push("/quote/admin/login");
+        router.push("/cotizar/admin/login");
       } else {
         setLoading(false);
       }
@@ -38,7 +38,7 @@ export default function AdminLayout({
   const handleSignOut = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push("/quote/admin/login");
+    router.push("/cotizar/admin/login");
   };
 
   if (isLoginPage) {

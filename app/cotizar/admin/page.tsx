@@ -56,7 +56,7 @@ export default function AdminDashboardPage() {
         </div>
         <div className="flex items-center gap-3">
           <Link
-            href="/quote/admin/quotes"
+            href="/cotizar/admin/quotes"
             className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all shadow-sm flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-sm">request_quote</span>
@@ -132,7 +132,7 @@ export default function AdminDashboardPage() {
             </p>
           </div>
           <Link
-            href="/quote/admin/quotes"
+            href="/cotizar/admin/quotes"
             className="text-xs font-semibold text-slate-700 hover:text-slate-900 underline"
           >
             View all
@@ -206,7 +206,7 @@ export default function AdminDashboardPage() {
                       </td>
                       <td className="py-3.5 px-2 text-right">
                         <Link
-                          href={`/quote/admin/quotes?id=${q.id}`}
+                          href={`/cotizar/admin/quotes?id=${q.id}`}
                           className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium text-[11px] transition-all"
                         >
                           View / Edit
@@ -228,19 +228,19 @@ export default function AdminDashboardPage() {
             title: "Global Pricing Settings",
             desc: "Configure target margins, contingency tiers & urgency factors",
             icon: "tune",
-            href: "/quote/admin/pricing",
+            href: "/cotizar/admin/pricing",
           },
           {
             title: "Rate Cards & Roles",
             desc: "Manage junior, mid, senior and internal MTB hourly rates",
             icon: "sell",
-            href: "/quote/admin/rates",
+            href: "/cotizar/admin/rates",
           },
           {
             title: "Services & Deliverables",
             desc: "Manage deliverable catalog, hours baselines & categories",
             icon: "inventory_2",
-            href: "/quote/admin/deliverables",
+            href: "/cotizar/admin/deliverables",
           },
         ].map((action) => (
           <Link

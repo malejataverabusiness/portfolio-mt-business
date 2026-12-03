@@ -844,7 +844,7 @@ export default function AdminQuotesPage() {
               </button>
               <div className="flex items-center gap-2">
                 <a
-                  href="/quote/admin/proposals"
+                  href="/cotizar/admin/proposals"
                   className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs transition-all shadow-sm flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
                 >
                   <span className="material-symbols-outlined text-sm" aria-hidden="true">description</span>

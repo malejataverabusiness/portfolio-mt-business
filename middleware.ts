@@ -1,7 +1,7 @@
 // =============================================================================
 // MTB Labs — Root Middleware
 // =============================================================================
-// SCOPED EXCLUSIVELY to /quote/admin/* routes.
+// SCOPED EXCLUSIVELY to /cotizar/admin/* routes.
 // Does NOT affect the portfolio, project pages, or any other routes.
 
 import { type NextRequest } from "next/server";
@@ -13,7 +13,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Only match /quote/admin and its sub-routes
-    "/quote/admin/:path*",
+    // Only match /cotizar/admin and its sub-routes
+    "/cotizar/admin/:path*",
   ],
 };

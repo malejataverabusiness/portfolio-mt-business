@@ -39,12 +39,12 @@ export async function updateSession(request: NextRequest) {
 
   // If user is not authenticated and trying to access admin pages
   // (but not the login page itself), redirect to login
-  const isAdminRoute = request.nextUrl.pathname.startsWith("/quote/admin");
-  const isLoginPage = request.nextUrl.pathname === "/quote/admin/login";
+  const isAdminRoute = request.nextUrl.pathname.startsWith("/cotizar/admin");
+  const isLoginPage = request.nextUrl.pathname === "/cotizar/admin/login";
 
   if (!user && isAdminRoute && !isLoginPage) {
     const loginUrl = request.nextUrl.clone();
-    loginUrl.pathname = "/quote/admin/login";
+    loginUrl.pathname = "/cotizar/admin/login";
     loginUrl.searchParams.set("redirectTo", request.nextUrl.pathname);
     return NextResponse.redirect(loginUrl);
   }
@@ -52,7 +52,7 @@ export async function updateSession(request: NextRequest) {
   // If user is authenticated and on the login page, redirect to dashboard
   if (user && isLoginPage) {
     const dashboardUrl = request.nextUrl.clone();
-    dashboardUrl.pathname = "/quote/admin";
+    dashboardUrl.pathname = "/cotizar/admin";
     return NextResponse.redirect(dashboardUrl);
   }
 

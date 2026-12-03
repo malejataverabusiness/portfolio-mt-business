@@ -8,7 +8,7 @@ import Link from "next/link";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirectTo") || "/quote/admin";
+  const redirectTo = searchParams.get("redirectTo") || "/cotizar/admin";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -127,7 +127,7 @@ export default function AdminLoginPage() {
             </span>
           </div>
           <h1 className="text-2xl font-light tracking-tight text-slate-900">
-            MTB Quote <span className="font-bold">Admin</span>
+            Cotizador <span className="font-bold">Admin</span>
           </h1>
           <p className="text-sm text-slate-500 mt-2">
             Sign in to manage quotes and pricing.
@@ -148,7 +148,7 @@ export default function AdminLoginPage() {
         {/* Footer links */}
         <div className="mt-6 text-center space-y-3">
           <Link
-            href="/quote"
+            href="/cotizar"
             className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
           >
             ← Back to Public Quoter

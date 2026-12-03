@@ -77,13 +77,13 @@ export const CONFIDENCE_THRESHOLDS = {
 
 /** Admin sidebar navigation items */
 export const ADMIN_NAV_ITEMS = [
-  { href: "/quote/admin", label: { en: "Dashboard", es: "Panel" }, icon: "dashboard" },
-  { href: "/quote/admin/quotes", label: { en: "Quotes", es: "Cotizaciones" }, icon: "request_quote" },
-  { href: "/quote/admin/roles", label: { en: "Roles", es: "Roles" }, icon: "badge" },
-  { href: "/quote/admin/rates", label: { en: "Rate Cards", es: "Matriz Tarifas" }, icon: "sell" },
-  { href: "/quote/admin/deliverables", label: { en: "Deliverables", es: "Entregables" }, icon: "inventory_2" },
-  { href: "/quote/admin/services", label: { en: "Services & Categories", es: "Servicios y Cat." }, icon: "category" },
-  { href: "/quote/admin/pricing", label: { en: "Global Settings", es: "Config. Precios" }, icon: "tune" },
-  { href: "/quote/admin/clients", label: { en: "Clients", es: "Clientes" }, icon: "group" },
-  { href: "/quote/admin/analytics", label: { en: "Analytics & Calibration", es: "Analítica y Calibración" }, icon: "analytics" },
+  { href: "/cotizar/admin", label: { en: "Dashboard", es: "Panel" }, icon: "dashboard" },
+  { href: "/cotizar/admin/quotes", label: { en: "Quotes", es: "Cotizaciones" }, icon: "request_quote" },
+  { href: "/cotizar/admin/roles", label: { en: "Roles", es: "Roles" }, icon: "badge" },
+  { href: "/cotizar/admin/rates", label: { en: "Rate Cards", es: "Matriz Tarifas" }, icon: "sell" },
+  { href: "/cotizar/admin/deliverables", label: { en: "Deliverables", es: "Entregables" }, icon: "inventory_2" },
+  { href: "/cotizar/admin/services", label: { en: "Services & Categories", es: "Servicios y Cat." }, icon: "category" },
+  { href: "/cotizar/admin/pricing", label: { en: "Global Settings", es: "Config. Precios" }, icon: "tune" },
+  { href: "/cotizar/admin/clients", label: { en: "Clients", es: "Clientes" }, icon: "group" },
+  { href: "/cotizar/admin/analytics", label: { en: "Analytics & Calibration", es: "Analítica y Calibración" }, icon: "analytics" },
 ] as const;
