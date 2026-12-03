@@ -1,31 +1,29 @@
 import { MetadataRoute } from "next";
-import { getAllProjectSlugs } from "@/data/projectsData";
+import { trabajo } from "@/content/trabajo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mtblabs.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mtblabs.co";
 
-  // Static routes
-  const staticRoutes = [
-    "",
-    "/santuario",
-    "/tiendapp",
-    "/projects",
-    "/quote",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
+  const principales = ["", "/trabajo", "/sobre-mi", "/cv", "/contacto", "/laboratorio", "/privacidad"].map((ruta) => ({
+    url: `${baseUrl}${ruta}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
+    priority: ruta === "" ? 1.0 : 0.8,
   }));
 
-  // Dynamic project routes
-  const projectSlugs = getAllProjectSlugs();
-  const projectRoutes = projectSlugs.map((slug) => ({
-    url: `${baseUrl}/projects/${slug}`,
+  const tiendapp = ["sitio-web", "e-commerce", "pim", "reportes-bi", "super-app-vendedor"].map((s) => ({
+    url: `${baseUrl}/trabajo/tiendapp/${s}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: 0.7,
+    priority: 0.6,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const proyectos = trabajo.map((p) => ({
+    url: `${baseUrl}${p.href}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: p.caso ? 0.8 : 0.6,
+  }));
+
+  return [...principales, ...proyectos, ...tiendapp];
 }

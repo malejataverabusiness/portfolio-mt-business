@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/quote/admin/"],
+        disallow: ["/api/", "/_next/", "/cotizar/admin/"],
       },
       {
         userAgent: [

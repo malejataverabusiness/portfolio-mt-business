@@ -1155,8 +1155,8 @@ export default function PublicQuoterWizard({ language = "en", clientType }: Publ
                     >
                       {srv.description ||
                         (language === "en"
-                          ? "Comprehensive service tailored for MTB Labs standards."
-                          : "Servicio integral diseñado bajo estándares MTB Labs.")}
+                          ? "Complete service, built to my quality standards."
+                          : "Servicio completo, con mis estándares de calidad.")}
                     </p>
                   </div>
                 );
@@ -1605,8 +1605,8 @@ export default function PublicQuoterWizard({ language = "en", clientType }: Publ
 
             <p className="text-xs text-slate-300 max-w-xl mx-auto leading-relaxed">
               {language === "en"
-                ? "This rounded range reflects MTB's baseline allocation for your selected scope and complexity level."
-                : "Este rango redondeado refleja la asignación estándar de MTB para el alcance y nivel técnico seleccionado."}
+                ? "This rounded range reflects my baseline for the scope and complexity you selected."
+                : "Este rango redondeado refleja mi tarifa base para el alcance y la complejidad que elegiste."}
             </p>
           </div>
 
@@ -1678,8 +1678,8 @@ export default function PublicQuoterWizard({ language = "en", clientType }: Publ
               </h3>
               <p className="text-xs text-slate-500 mt-1">
                 {language === "en"
-                  ? "Provide your contact details to receive a detailed breakdown and schedule a discovery call with MTB."
-                  : "Ingresa tus datos de contacto para recibir el desglose detallado y agendar una llamada con MTB."}
+                  ? "Leave your contact details to receive a detailed breakdown and schedule a call with me."
+                  : "Déjame tus datos para enviarte el desglose detallado y agendar una llamada conmigo."}
               </p>
             </div>
 
@@ -1756,7 +1756,7 @@ export default function PublicQuoterWizard({ language = "en", clientType }: Publ
                   placeholder={
                     language === "en"
                       ? "Tell us more about your target launch date, integrations, or specific goals..."
-                      : "Cuéntanos más sobre tus fechas, integraciones u objetivos..."
+                      : "Cuéntame de tus fechas, integraciones u objetivos..."
                   }
                   value={projectNotes}
                   onChange={(e) => setProjectNotes(e.target.value)}
@@ -1816,8 +1816,8 @@ export default function PublicQuoterWizard({ language = "en", clientType }: Publ
             </h2>
             <p className="leading-relaxed">
               {language === "en"
-                ? `Thank you ${clientName}. We have saved your estimate request under draft status in our backend. An MTB specialist will reach out to ${clientEmail} shortly.`
-                : `Gracias ${clientName}. Hemos guardado tu solicitud en estado borrador. Un especialista de MTB se pondrá en contacto a ${clientEmail} pronto.`}
+                ? `Thank you, ${clientName}. I received your request and will write to you at ${clientEmail} soon.`
+                : `Gracias, ${clientName}. Recibí tu solicitud y te escribiré a ${clientEmail} pronto.`}
             </p>
           </div>
 

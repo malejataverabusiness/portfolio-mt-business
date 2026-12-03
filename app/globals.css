@@ -315,3 +315,155 @@ body {
     }
   }
 }
+/* =============================================================================
+   Marca mtb labs 2027 (paleta Rosa empolvado, tono sobre tono)
+   Mismos nombres que las variables de Figma. Néctar solo en detalles y hovers.
+   ============================================================================= */
+:root {
+  --petalo: #f9eff1;
+  --cera: #fdf8f9;
+  --flor: #efdce1;
+  --panal: #ecd6dd;
+  --reina: #5a3a45;
+  --jalea: #835262;
+  --sello: #7a5a66;
+  --tinta: #2e2226;
+  --nectar: #f49cbb;
+}
+
+@theme inline {
+  --color-petalo: var(--petalo);
+  --color-cera: var(--cera);
+  --color-flor: var(--flor);
+  --color-panal: var(--panal);
+  --color-reina: var(--reina);
+  --color-jalea: var(--jalea);
+  --color-sello: var(--sello);
+  --color-tinta: var(--tinta);
+  --color-nectar: var(--nectar);
+  --font-titulo: var(--font-prata), Georgia, serif;
+  --font-subtitulo: var(--font-italiana), Georgia, serif;
+  --font-jost: var(--font-jost), system-ui, sans-serif;
+}
+
+.sitio {
+  background: var(--petalo);
+  color: var(--tinta);
+  font-family: var(--font-jost), system-ui, sans-serif;
+  font-weight: 300;
+}
+.sitio h1,
+.sitio h2,
+.sitio h3 {
+  font-family: var(--font-prata), Georgia, serif;
+  font-weight: 400;
+  color: var(--reina);
+}
+.sitio ::selection { background: var(--flor); color: var(--reina); }
+.sitio :focus-visible { outline: 1px solid var(--reina); outline-offset: 3px; }
+.sitio .subtitulo {
+  font-family: var(--font-italiana), Georgia, serif;
+  font-size: max(24px, 1.75rem);
+  color: var(--sello);
+  line-height: 1.25;
+}
+.sitio .etiqueta {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sello);
+}
+.sitio .enfasis { color: var(--jalea); }
+
+/* Cotizador con la marca 2027: se remapean las familias de Tailwind que usa
+   (slate, white, purple, blue, emerald, amber, red) a la familia rosa empolvado. */
+.cotizador {
+  --color-white: #fdf8f9;
+  --color-slate-50: #f9eff1;
+  --color-slate-100: #f4e6ea;
+  --color-slate-200: #ecd6dd;
+  --color-slate-300: #ddbfc9;
+  --color-slate-400: #b897a3;
+  --color-slate-500: #7a5a66;
+  --color-slate-600: #6a4955;
+  --color-slate-700: #5a3a45;
+  --color-slate-800: #45303a;
+  --color-slate-900: #2e2226;
+  --color-slate-950: #221a1d;
+  --color-purple-50: #f7ecef;
+  --color-purple-100: #efdce1;
+  --color-purple-200: #e2c3cc;
+  --color-purple-300: #cfa2b0;
+  --color-purple-400: #b07f90;
+  --color-purple-500: #956474;
+  --color-purple-600: #835262;
+  --color-purple-700: #6e4352;
+  --color-purple-800: #5a3a45;
+  --color-purple-900: #45303a;
+  --color-blue-50: #f7ecef;
+  --color-blue-100: #efdce1;
+  --color-blue-200: #e2c3cc;
+  --color-blue-300: #cfa2b0;
+  --color-blue-400: #b07f90;
+  --color-blue-500: #956474;
+  --color-blue-600: #835262;
+  --color-blue-700: #6e4352;
+  --color-emerald-50: #f7ecef;
+  --color-emerald-100: #efdce1;
+  --color-emerald-200: #e2c3cc;
+  --color-emerald-300: #cfa2b0;
+  --color-emerald-400: #b07f90;
+  --color-emerald-500: #835262;
+  --color-emerald-600: #6e4352;
+  --color-emerald-700: #5a3a45;
+  --color-emerald-800: #45303a;
+  --color-amber-50: #fdf1f5;
+  --color-amber-100: #fbe3ec;
+  --color-amber-200: #f8c9da;
+  --color-amber-300: #f4b0c8;
+  --color-amber-400: #f49cbb;
+  --color-amber-500: #d97f9f;
+  --color-amber-600: #b86682;
+  --color-amber-700: #94516a;
+  --color-amber-800: #6f3e50;
+  --color-red-50: #fbeef1;
+  --color-red-100: #f6dbe2;
+  --color-red-200: #edbcc8;
+  --color-red-300: #df94a6;
+  --color-red-400: #c96b83;
+  --color-red-500: #b04d67;
+  --color-red-600: #973d55;
+  --color-red-700: #7b3045;
+  --color-red-800: #5f2636;
+  background: var(--petalo);
+  color: var(--tinta);
+  font-family: var(--font-jost), system-ui, sans-serif;
+  font-weight: 300;
+}
+.cotizador h1,
+.cotizador h2,
+.cotizador h3 {
+  font-family: var(--font-prata), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Hojeador del manual: la hoja entra girando levemente, como al pasar una página. */
+@keyframes hoja-adelante {
+  from { opacity: 0; transform: rotateY(-14deg) translateX(4%); transform-origin: left center; }
+  to { opacity: 1; transform: none; transform-origin: left center; }
+}
+@keyframes hoja-atras {
+  from { opacity: 0; transform: rotateY(14deg) translateX(-4%); transform-origin: right center; }
+  to { opacity: 1; transform: none; transform-origin: right center; }
+}
+.hoja-adelante { animation: hoja-adelante .45s cubic-bezier(.2,.7,.2,1) both; }
+.hoja-atras { animation: hoja-atras .45s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hoja-adelante, .hoja-atras { animation: none; }
+}
+.hojeador:fullscreen > div:nth-child(2) { max-height: 78vh; aspect-ratio: auto !important; }
+.hojeador:fullscreen > div:nth-child(2) img { max-height: 78vh; width: auto; margin: 0 auto; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .animate-\[aparecer_\.35s_ease-out\] { animation: none; } }

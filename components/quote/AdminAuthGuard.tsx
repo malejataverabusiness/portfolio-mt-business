@@ -24,9 +24,9 @@ export default function AdminAuthGuard({ children }: AdminAuthGuardProps) {
         data: { user },
       } = await supabase.auth.getUser();
 
-      if (!user && pathname !== "/quote/admin/login") {
+      if (!user && pathname !== "/cotizar/admin/login") {
         router.push(
-          `/quote/admin/login?redirectTo=${encodeURIComponent(pathname)}`
+          `/cotizar/admin/login?redirectTo=${encodeURIComponent(pathname)}`
         );
       } else {
         setAuthorized(true);
@@ -36,7 +36,7 @@ export default function AdminAuthGuard({ children }: AdminAuthGuardProps) {
     checkAuth();
   }, [pathname, router]);
 
-  if (!authorized && pathname !== "/quote/admin/login") {
+  if (!authorized && pathname !== "/cotizar/admin/login") {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="flex items-center gap-3 text-slate-500 text-sm font-medium">
