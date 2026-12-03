@@ -26,7 +26,10 @@ export function TarjetaProyecto({ p }: { p: Proyecto }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-6 pt-5">
-        <p className="etiqueta truncate !text-[11px]">{p.categoria}</p>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="etiqueta truncate !text-[11px]">{p.categoria}</p>
+          {p.anio && <span className="etiqueta shrink-0 !text-[11px] tabular-nums">{p.anio}</span>}
+        </div>
         <h3 className="mt-2 line-clamp-2 text-[22px] leading-snug">{p.nombre}</h3>
         <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed">{p.resumen}</p>
         <span className="mt-auto flex items-center gap-1.5 pt-5 text-sm text-reina">

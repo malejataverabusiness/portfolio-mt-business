@@ -47,3 +47,18 @@ export function portadaEnAlta(src?: string) {
   return src?.replace("behance.net/projects/404/", "behance.net/projects/808/");
 }
 
+
+// Año en que se publicó cada proyecto en Behance (fecha de publicación de la galería, revisada el 2026-12-03).
+const publicadoEnBehance: Record<string, number> = {
+  "43301295": 2016, "53005159": 2017, "53051803": 2017, "54515205": 2017, "56184131": 2017, "56921227": 2017,
+  "61513359": 2018, "71283379": 2018, "71283469": 2018, "71283757": 2018, "93976663": 2020,
+  "138655521": 2022, "138656181": 2022, "138656605": 2022, "142190917": 2022, "142607825": 2022, "142608003": 2022,
+  "142608059": 2022, "142608527": 2022, "149696815": 2022, "149697561": 2022, "174575649": 2023, "175334963": 2023,
+  "175337617": 2023, "185919873": 2023, "185921721": 2023, "185922065": 2023, "196617331": 2024, "239353155": 2025,
+  "241829125": 2026, "241831361": 2026,
+};
+
+export function anioBehance(enlace?: string) {
+  const id = enlace?.match(/behance\.net\/gallery\/(\d+)/)?.[1];
+  return id ? publicadoEnBehance[id] : undefined;
+}

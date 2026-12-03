@@ -2,7 +2,7 @@
 // Reúne los proyectos del sitio anterior (data/projectsData.ts) y los casos nuevos,
 // con un tipo para los filtros y un orden: lo más fuerte primero.
 import { projectDetails, projectTranslations, projects } from "@/data/projectsData";
-import { imagenesBehance, portadaEnAlta } from "./behance";
+import { anioBehance, imagenesBehance, portadaEnAlta } from "./behance";
 
 export type Tipo = "producto" | "web" | "marca" | "contenido";
 
@@ -22,6 +22,7 @@ export type Proyecto = {
   imagen?: string;
   href: string; // página dentro del sitio
   behance?: string;
+  anio?: number; // año de publicación en Behance
   destacado?: boolean;
   caso?: boolean; // caso de estudio completo (no ficha)
   pendiente?: string;
@@ -174,6 +175,7 @@ function construir(): Proyecto[] {
       imagen: portadaEnAlta(base.image),
       href: `/trabajo/${slug}`,
       behance: base.link?.includes("behance.net") ? base.link : undefined,
+      anio: anioBehance(base.link),
       destacado: "featured" in base ? Boolean(base.featured) : false,
       caso: slug in casos,
       ...casos[slug],
