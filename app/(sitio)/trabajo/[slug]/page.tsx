@@ -91,6 +91,12 @@ export default async function Ficha({ params }: Props) {
         </div>
 
         <aside className="grid content-start gap-8 self-start rounded-[20px] border border-panal bg-cera p-7 lg:sticky lg:top-24">
+          {f.anio && (
+            <div>
+              <p className="etiqueta">Año</p>
+              <p className="mt-2 text-reina">{f.anio}</p>
+            </div>
+          )}
           {f.rol && (
             <div>
               <p className="etiqueta">Mi rol</p>

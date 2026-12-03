@@ -72,7 +72,7 @@ export default function TiendApp() {
         </div>
       </Seccion>
 
-      <SiguienteCaso href="/trabajo/arala" nombre="Arala" />
+      <SiguienteCaso href="/trabajo/petite-driver" nombre="Petite Driver" />
     </article>
   );
 }

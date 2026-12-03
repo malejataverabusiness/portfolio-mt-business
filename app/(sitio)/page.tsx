@@ -3,13 +3,10 @@ import Link from "next/link";
 import { Boton } from "@/components/sitio/Boton";
 import { HoraMedellin } from "@/components/sitio/HoraMedellin";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
-import { casosDestacados, hitos, oficios, sitio, type Caso } from "@/content/sitio";
+import { hitos, oficios, sitio } from "@/content/sitio";
+import { trabajo } from "@/content/trabajo";
+import { TarjetaProyecto } from "@/components/sitio/TarjetaProyecto";
 
-const enlaceCaso: Record<string, string | undefined> = {
-  santuario: "/trabajo/santuario",
-  "petite-driver": "/trabajo/petite-driver",
-  tiendapp: "/trabajo/tiendapp",
-};
 
 const contenedor = "mx-auto w-full max-w-6xl px-4 md:px-8";
 
@@ -154,7 +151,7 @@ function Empresas() {
 }
 
 function Destacados() {
-  const [principal, ...resto] = casosDestacados;
+  const destacados = trabajo.filter((p) => p.caso && p.imagen).slice(0, 3);
   return (
     <section id="trabajo" className={`${contenedor} scroll-mt-24 py-24 md:py-28`}>
       <div className="mb-11 flex flex-wrap items-end justify-between gap-6">
@@ -171,62 +168,14 @@ function Destacados() {
           Ver todo el trabajo
         </Link>
       </div>
-      <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <TarjetaCaso caso={principal} grande />
-        <div className="grid gap-6">
-          {resto.map((c) => (
-            <TarjetaCaso key={c.slug} caso={c} />
-          ))}
-        </div>
-      </div>
+      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {destacados.map((p) => (
+          <li key={p.slug}>
+            <TarjetaProyecto p={p} />
+          </li>
+        ))}
+      </ul>
     </section>
-  );
-}
-
-function TarjetaCaso({ caso, grande = false }: { caso: Caso; grande?: boolean }) {
-  const href = enlaceCaso[caso.slug];
-  const contenido = (
-    <>
-      <div className={`relative overflow-hidden bg-flor ${grande ? "aspect-[4/3] lg:aspect-auto lg:min-h-[460px] lg:flex-1" : "aspect-[16/9]"}`}>
-        {caso.imagen ? (
-          <Image
-            src={caso.imagen.src}
-            alt={caso.imagen.alt}
-            fill
-            sizes={grande ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 480px, 100vw"}
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-          />
-        ) : (
-          <div className="grid h-full place-items-center p-6 text-center">
-            <div className="grid justify-items-center gap-3">
-              <IconoPanal icono="hive" />
-              <p className="text-sm text-sello">{caso.pendiente}</p>
-            </div>
-          </div>
-        )}
-      </div>
-      <div className="p-7 md:p-8">
-        <p className="etiqueta">{caso.etiqueta}</p>
-        <h3 className={`mt-3 ${grande ? "text-3xl" : "text-2xl"}`}>{caso.nombre}</h3>
-        <p className="mt-3 leading-relaxed">{caso.resumen}</p>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {caso.etiquetas.map((t) => (
-            <li key={t} className="rounded-full border border-panal px-3 py-1 text-[13px] text-reina">
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </>
-  );
-  const clases =
-    "group flex flex-col overflow-hidden rounded-[20px] border border-panal bg-cera shadow-[0_24px_40px_-30px_rgba(90,58,69,.45)] transition-colors";
-  return href ? (
-    <Link href={href} className={`${clases} hover:border-nectar`}>
-      {contenido}
-    </Link>
-  ) : (
-    <article className={clases}>{contenido}</article>
   );
 }
 
