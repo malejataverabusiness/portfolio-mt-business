@@ -71,7 +71,7 @@ export const experiencia: Cargo[] = [
     rol: "Líder frontend y diseñadora UI",
     logros: [
       "Diseñé y desarrollé sitios y e-commerce para clientes de varias industrias, del recorrido de usuario a producción.",
-      "Produje piezas gráficas y de video para campañas, redes y email; desarrollé en WordPress y Shopify.",
+      "Produje piezas gráficas y de video para campañas, redes y email; desarrollé temas de WordPress y Shopify con HTML, CSS, JavaScript, jQuery y PHP.",
     ],
   },
   {
@@ -105,7 +105,7 @@ export const comunidad = [
 
 export const habilidades = [
   { icono: "account_tree", grupo: "Producto", items: ["Estrategia UX", "Investigación", "Flujos", "Arquitectura de información", "Diseño de interacción", "Prototipado", "Pruebas de usabilidad"] },
-  { icono: "code", grupo: "Frontend", items: ["React", "Next.js", "React Native", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind"] },
+  { icono: "code", grupo: "Código", items: ["JavaScript", "TypeScript", "HTML", "CSS", "PHP", "React", "Next.js", "React Native", "Angular", "jQuery", "Tailwind", "Bootstrap"] },
   { icono: "widgets", grupo: "Sistemas", items: ["Sistemas de diseño", "Storybook", "Librerías de componentes", "Design tokens", "WCAG", "Core Web Vitals"] },
   { icono: "layers", grupo: "Plataformas", items: ["Figma", "Adobe Creative Suite", "WordPress", "Shopify", "CMS headless", "Supabase", "Vercel", "Git"] },
   { icono: "movie", grupo: "Comunicación", items: ["Dirección de arte", "Producción de video", "Branding", "Campañas", "Estrategia de contenido"] },

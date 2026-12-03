@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · mtb labs",
   },
   description:
-    "Design Engineer en Medellín. Diseño de producto UX/UI y frontend desde 2012: investigo, diseño la interfaz y la construyo en React y Next.js.",
+    "Design Engineer en Medellín. Diseño de producto UX/UI y frontend desde 2012: investigo, diseño la interfaz y la programo en JavaScript, TypeScript, PHP, React y Next.js.",
   keywords: [
     "Maria Tavera",
     "María Tavera",

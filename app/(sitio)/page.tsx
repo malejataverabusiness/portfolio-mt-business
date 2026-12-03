@@ -59,8 +59,8 @@ function Heroe() {
           </h1>
           <p className="subtitulo mt-6">Entre el diseño y el código</p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
-            Soy {sitio.nombre}. Investigo, diseño la interfaz, la construyo en React y me aseguro de que la gente
-            la entienda. Más de 10 años haciéndolo para producto, e-commerce y marcas.
+            Soy {sitio.nombre}. Investigo, diseño la interfaz, la programo y me aseguro de que la gente la
+            entienda. Más de 10 años haciéndolo para producto, e-commerce y marcas.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Boton href="#trabajo">

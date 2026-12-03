@@ -5,13 +5,13 @@ export const sitio = {
   ciudad: "Medellín, Colombia",
   zona: "GMT-5",
   correo: "mt.developerdesigner@gmail.com", // luego hola@mtblabs.co
-  agenda: "/contacto", // PENDIENTE: link de Cal.com
+  agenda: "https://cal.com/maria-alejandra-tavera-ie3cqq",
   cv: "/cv",
   redes: [
     { nombre: "LinkedIn", url: "https://www.linkedin.com/in/maria-tavera" }, // PENDIENTE: confirmar perfil nuevo
     { nombre: "Behance", url: "https://www.behance.net/mtblabs" },
     { nombre: "GitHub", url: "https://github.com/malejataverabusiness" },
-    { nombre: "Instagram", url: "https://www.instagram.com/mtblabs" },
+    { nombre: "Instagram", url: "https://www.instagram.com/mtb_labs" },
   ],
   menu: [
     { nombre: "Trabajo", href: "/trabajo" },
@@ -71,7 +71,7 @@ export const oficios = [
   {
     icono: "code",
     titulo: "Código",
-    texto: "React, Next.js y TypeScript. Lo que diseño lo construyo yo, accesible y rápido.",
+    texto: "JavaScript, TypeScript, HTML, CSS y PHP, con React, Next.js, React Native y Angular. Lo que diseño lo construyo yo, accesible y rápido.",
   },
   {
     icono: "movie",

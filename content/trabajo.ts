@@ -2,6 +2,7 @@
 // Reúne los proyectos del sitio anterior (data/projectsData.ts) y los casos nuevos,
 // con un tipo para los filtros y un orden: lo más fuerte primero.
 import { projectDetails, projectTranslations, projects } from "@/data/projectsData";
+import { imagenesBehance, portadaEnAlta } from "./behance";
 
 export type Tipo = "producto" | "web" | "marca" | "contenido";
 
@@ -117,7 +118,7 @@ function construir(): Proyecto[] {
       nombre: es?.title.es ?? base.title,
       categoria: detalle?.subtitle ?? es?.category.es ?? base.category,
       resumen: es?.description.es ?? base.description,
-      imagen: base.image,
+      imagen: portadaEnAlta(base.image),
       href: `/trabajo/${slug}`,
       behance: base.link?.includes("behance.net") ? base.link : undefined,
       destacado: "featured" in base ? Boolean(base.featured) : false,
@@ -142,6 +143,7 @@ export function getFicha(slug: string) {
     rol: d?.role,
     herramientas: d?.technologies ?? [],
     claves: d?.features ?? [],
-    imagenes: d?.images?.length ? d.images : p.imagen ? [{ src: p.imagen, alt: p.nombre }] : [],
+    // Galería en alta desde Behance; si no hay, la portada.
+    galeria: imagenesBehance(slug).map((i, n) => ({ ...i, alt: `${p.nombre}, imagen ${n + 1}` })),
   };
 }

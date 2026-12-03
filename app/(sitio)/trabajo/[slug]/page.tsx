@@ -57,15 +57,15 @@ export default async function Ficha({ params }: Props) {
         <p className="text-lg leading-relaxed">{f.resumen}</p>
       </header>
 
-      {f.imagenes[0] && (
+      {(f.galeria[0] || f.imagen) && (
         <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-[24px] border border-panal bg-flor">
           <Image
-            src={f.imagenes[0].src}
-            alt={f.imagenes[0].alt}
+            src={f.galeria[0]?.src ?? f.imagen!}
+            alt={f.galeria[0]?.alt ?? f.nombre}
             fill
             priority
             sizes="(min-width: 1152px) 1088px, 100vw"
-            className="object-cover"
+            className="object-cover object-top"
           />
         </div>
       )}
@@ -117,6 +117,26 @@ export default async function Ficha({ params }: Props) {
           )}
         </aside>
       </div>
+
+      {f.galeria.length > 0 && (
+        <section className="mt-20">
+          <h2 className="text-3xl">Galería</h2>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+            {f.galeria.map((g) => (
+              <li key={g.src} className={g.ancho >= 1300 ? "sm:col-span-2" : undefined}>
+                <Image
+                  src={g.src}
+                  alt={g.alt}
+                  width={g.ancho}
+                  height={g.alto}
+                  sizes={g.ancho >= 1300 ? "(min-width: 1152px) 1088px, 100vw" : "(min-width: 1152px) 540px, (min-width: 640px) 50vw, 100vw"}
+                  className="h-auto w-full rounded-[20px] border border-panal bg-flor"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <footer className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-panal pt-8">
         <Link href="/trabajo" className="inline-flex items-center gap-2 text-reina hover:text-jalea">
