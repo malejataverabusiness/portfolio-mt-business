@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { directo } from "@/components/sitio/directo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Boton } from "@/components/sitio/Boton";
@@ -61,6 +62,7 @@ export default async function Ficha({ params }: Props) {
         <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-[24px] border border-panal bg-flor">
           <Image
             src={f.galeria[0]?.src ?? f.imagen!}
+            unoptimized={directo(f.galeria[0]?.src ?? f.imagen)}
             alt={f.galeria[0]?.alt ?? f.nombre}
             fill
             priority
@@ -126,6 +128,7 @@ export default async function Ficha({ params }: Props) {
               <li key={g.src} className={g.ancho >= 1300 ? "sm:col-span-2" : undefined}>
                 <Image
                   src={g.src}
+                  unoptimized
                   alt={g.alt}
                   width={g.ancho}
                   height={g.alto}

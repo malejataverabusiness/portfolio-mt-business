@@ -46,3 +46,4 @@ export function imagenesBehance(slug: string): ImagenBehance[] {
 export function portadaEnAlta(src?: string) {
   return src?.replace("behance.net/projects/404/", "behance.net/projects/808/");
 }
+

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { directo } from "@/components/sitio/directo";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import clsx from "clsx";
@@ -129,7 +130,7 @@ export function IndiceTrabajo({ proyectos, tipos }: Props) {
             <li key={p.slug} className="mb-4 break-inside-avoid">
               <Link href={p.href} className="group relative block overflow-hidden rounded-2xl border border-panal bg-flor">
                 {p.imagen ? (
-                  <Image src={p.imagen} alt={p.nombre} width={600} height={470} sizes="(min-width:1024px) 280px, 50vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <Image src={p.imagen} unoptimized={directo(p.imagen)} alt={p.nombre} width={600} height={470} sizes="(min-width:1024px) 280px, 50vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
                 ) : (
                   <div className="grid aspect-[4/3] place-items-center"><IconoPanal icono="hive" /></div>
                 )}
@@ -155,6 +156,7 @@ function Tarjeta({ p }: { p: Proyecto }) {
         {p.imagen ? (
           <Image
             src={p.imagen}
+            unoptimized={directo(p.imagen)}
             alt={p.nombre}
             fill
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
