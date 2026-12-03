@@ -448,3 +448,22 @@ body {
   font-weight: 400;
   letter-spacing: 0;
 }
+
+/* Hojeador del manual: la hoja entra girando levemente, como al pasar una página. */
+@keyframes hoja-adelante {
+  from { opacity: 0; transform: rotateY(-14deg) translateX(4%); transform-origin: left center; }
+  to { opacity: 1; transform: none; transform-origin: left center; }
+}
+@keyframes hoja-atras {
+  from { opacity: 0; transform: rotateY(14deg) translateX(-4%); transform-origin: right center; }
+  to { opacity: 1; transform: none; transform-origin: right center; }
+}
+.hoja-adelante { animation: hoja-adelante .45s cubic-bezier(.2,.7,.2,1) both; }
+.hoja-atras { animation: hoja-atras .45s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hoja-adelante, .hoja-atras { animation: none; }
+}
+.hojeador:fullscreen > div:nth-child(2) { max-height: 78vh; aspect-ratio: auto !important; }
+.hojeador:fullscreen > div:nth-child(2) img { max-height: 78vh; width: auto; margin: 0 auto; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .animate-\[aparecer_\.35s_ease-out\] { animation: none; } }

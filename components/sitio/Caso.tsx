@@ -84,7 +84,7 @@ export function Seccion({
 }) {
   const partes = enfasis ? titulo.split(enfasis) : [titulo];
   return (
-    <section id={id} className={`${contenedor} scroll-mt-24 py-16 md:py-20 ${className}`}>
+    <section id={id} className={`${contenedor} scroll-mt-32 py-16 md:py-20 ${className}`}>
       <p className="etiqueta">{etiqueta}</p>
       <h2 className="mt-4 max-w-3xl text-[34px] leading-tight md:text-5xl">
         {partes[0]}

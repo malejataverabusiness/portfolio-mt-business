@@ -77,7 +77,7 @@ const nuevos: Record<string, Omit<Proyecto, "slug" | "tipo">> = {
     nombre: "Petite Driver",
     categoria: "Marca y contenido · proyecto propio",
     resumen: "Identidad, sistema visual y contenido de mi plataforma creativa sobre cultura automotriz.",
-    imagen: "/sitio/petite-driver/manual-01.jpg",
+    imagen: "/sitio/petite-driver/manual/01.jpg",
     href: "/trabajo/petite-driver",
     caso: true,
     destacado: true,
