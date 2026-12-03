@@ -73,8 +73,8 @@ const orden: [slug: string, tipo: Tipo][] = [
 const nuevos: Record<string, Omit<Proyecto, "slug" | "tipo">> = {
   arala: {
     nombre: "Arala",
-    categoria: "Producto · trabajo actual",
-    resumen: "Producto y experiencia digital, en curso.",
+    categoria: "Estrategia y producto · trabajo actual",
+    resumen: "Lidero como voluntaria la recuperación de Arala, marca colombiana afectada por el terremoto de 2026.",
     href: "/trabajo/arala",
     caso: true,
     destacado: true,

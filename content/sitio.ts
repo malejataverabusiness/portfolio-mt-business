@@ -45,9 +45,10 @@ export const casosDestacados: Caso[] = [
   {
     slug: "arala",
     nombre: "Arala",
-    etiqueta: "Trabajo actual",
-    resumen: "Producto y experiencia digital, en curso.",
-    etiquetas: ["Producto", "UX/UI"],
+    etiqueta: "Trabajo actual · Mentes a la Obra",
+    resumen:
+      "Lidero como voluntaria la recuperación de Arala, marca colombiana afectada por el terremoto de 2026: diagnóstico, hoja de ruta y un equipo multidisciplinario.",
+    etiquetas: ["Estrategia", "Producto", "Liderazgo"],
     pendiente: "Imagen y texto pendientes de material de Arala",
   },
   {

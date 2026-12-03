@@ -27,6 +27,7 @@ const nextConfig = {
       { source: "/projects/:slug", destination: "/trabajo/:slug", permanent: true },
       { source: "/santuario", destination: "/trabajo/santuario", permanent: true },
       { source: "/tiendapp", destination: "/trabajo/tiendapp", permanent: true },
+      { source: "/CV/:archivo", destination: "/cv", permanent: true },
       { source: "/tiendapp/:path*", destination: "/trabajo/tiendapp/:path*", permanent: true },
     ];
   },

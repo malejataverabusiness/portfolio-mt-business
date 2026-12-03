@@ -22,7 +22,7 @@ export const tiendapp = {
     "TiendApp une e-commerce, una super app para la fuerza de ventas, supervisión, gestión de productos y fidelización. Como Lead Design Engineer dirigí el equipo de UI/UX, diseñé el sitio corporativo y la experiencia de sus productos digitales, y construí interfaces web y móviles.",
   datos: [
     { etiqueta: "Mi rol", valor: "Lead Design Engineer" },
-    { etiqueta: "Periodo", valor: "Oct 2022 – Sep 2025" },
+    { etiqueta: "Periodo", valor: "Nov 2022 – Sep 2025" },
     { etiqueta: "Alcance", valor: "Sitio web + 4 productos" },
     { etiqueta: "Stack", valor: "Figma, Next.js, React Native, Odoo" },
   ],
