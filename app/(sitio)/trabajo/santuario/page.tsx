@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CasoCabecera, Figura, Pendiente, Seccion, SiguienteCaso, contenedor } from "@/components/sitio/Caso";
+import { manrope } from "@/components/sitio/fuenteSantuario";
+import { ExploradorPRD } from "@/components/sitio/ExploradorPRD";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
+import { arquitectura, documentos, nivelesSOS, prd, principios, recorrido, sentirse, sistema } from "@/content/santuarioProceso";
 
 export const metadata: Metadata = {
   title: "Santuario App",
@@ -41,7 +44,7 @@ const pantallas = [
 
 export default function Santuario() {
   return (
-    <article>
+    <article className={manrope.variable}>
       <CasoCabecera
         ruta={[
           { nombre: "Inicio", href: "/" },
@@ -87,6 +90,51 @@ export default function Santuario() {
         </div>
       </Seccion>
 
+      <Seccion etiqueta="Antes de diseñar" titulo="Primero, cómo se debía sentir" enfasis="sentir">
+        <div className="grid gap-10">
+          <p className="max-w-3xl text-lg leading-relaxed">
+            Empecé por un documento de producto de 22 secciones. Antes de hablar de pantallas, definí qué debía
+            sentir una persona al abrir Santuario y de qué se tenía que alejar.
+          </p>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="rounded-[20px] border border-panal bg-cera p-7">
+              <p className="etiqueta">Debe sentirse como</p>
+              <ul className="mt-4 grid gap-2.5">
+                {sentirse.si.map((t) => (
+                  <li key={t} className="flex items-center gap-3 text-lg text-reina">
+                    <span className="material-symbols-outlined text-[20px] text-jalea" aria-hidden>check</span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[20px] border border-panal p-7">
+              <p className="etiqueta">Se aleja de</p>
+              <ul className="mt-4 grid gap-2.5">
+                {sentirse.no.map((t) => (
+                  <li key={t} className="flex items-center gap-3 text-lg text-sello">
+                    <span className="material-symbols-outlined text-[20px]" aria-hidden>close</span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div>
+            <p className="etiqueta">Cinco principios de UX emocional</p>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {principios.map((p) => (
+                <li key={p.titulo} className="rounded-[20px] border border-panal bg-cera p-5">
+                  <IconoPanal icono={p.icono} className="!size-11" />
+                  <h3 className="mt-4 text-lg leading-snug">{p.titulo}</h3>
+                  <p className="mt-2 text-[14px] leading-relaxed">{p.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Seccion>
+
       <Seccion etiqueta="Qué hace" titulo="Ayuda en el nivel justo" enfasis="nivel justo">
         <div className="grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
           <ul className="grid gap-5 sm:grid-cols-2">
@@ -119,13 +167,107 @@ export default function Santuario() {
               sizes="(min-width: 1152px) 1088px, 720px"
             />
           </div>
+          <div>
+            <p className="etiqueta">El recorrido y cómo se siente la persona en cada paso</p>
+            <ol className="mt-5 grid gap-3 sm:grid-cols-5">
+              {recorrido.map((r, i) => (
+                <li key={r.paso} className="relative rounded-[20px] border border-panal bg-cera p-5">
+                  <span className="font-[family-name:var(--font-prata)] text-sm text-sello">{i + 1}</span>
+                  <span className="material-symbols-outlined mt-2 block text-[26px] text-reina" aria-hidden>{r.icono}</span>
+                  <p className="mt-3 text-[15px] text-tinta">{r.paso}</p>
+                  <p className="mt-1 font-[family-name:var(--font-prata)] text-lg text-jalea">{r.emocion}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <p className="etiqueta">Arquitectura de información</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {arquitectura.map((a) => (
+                <div key={a.grupo} className="rounded-[20px] border border-panal p-5">
+                  <h3 className="text-lg">{a.grupo}</h3>
+                  <ul className="mt-3 grid gap-1.5 border-l border-panal pl-4 text-[15px]">
+                    {a.items.map((it) => <li key={it}>{it}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
           <div className="grid gap-8 lg:grid-cols-[.8fr_1fr] lg:items-center">
             <Figura src="/sitio/santuario/brand.jpg" alt="Marca de Santuario: símbolo de persona en calma, colores y tipografía Sora" ancho={1254} alto={1254} />
             <p className="text-lg leading-relaxed">
               Después definí la marca, <em className="not-italic text-jalea">“Tu lugar. Tu proceso. Tu paz.”</em>, con
-              un símbolo de persona en calma, un violeta profundo y la tipografía Sora para que todo se sienta seguro y
-              legible incluso con poca energía.
+              un símbolo de persona en calma, un violeta profundo, Sora en la marca y Manrope en la app, para que todo se
+              sienta seguro y legible incluso con poca energía.
             </p>
+          </div>
+        </div>
+      </Seccion>
+
+      <Seccion etiqueta="El corazón de la app" titulo="Un SOS en tres niveles" enfasis="tres niveles">
+        <div className="grid gap-5 md:grid-cols-3">
+          {nivelesSOS.map((n) => (
+            <div key={n.nivel} className="flex flex-col rounded-[20px] border border-panal bg-cera p-7">
+              <p className="etiqueta">{n.nivel} · {n.duracion}</p>
+              <h3 className="mt-3 text-2xl">{n.titulo}</h3>
+              <ul className="mt-5 grid gap-2 text-[15px]">
+                {n.items.map((it) => (
+                  <li key={it} className="flex gap-2.5">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-jalea" aria-hidden />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Seccion>
+
+      <Seccion etiqueta="Documento de producto" titulo="Cada módulo, definido antes del código" enfasis="antes del código">
+        <ExploradorPRD secciones={prd} />
+      </Seccion>
+
+      <Seccion etiqueta="Sistema de diseño" titulo="Tokens, vidrio y movimiento que respira" enfasis="respira">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
+          <div className="grid gap-6">
+            <div className="rounded-[20px] border border-panal bg-cera p-6">
+              <p className="etiqueta">Color de la app</p>
+              <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
+                {sistema.colores.map((c) => (
+                  <li key={c.hex}>
+                    <span className="block aspect-square rounded-2xl ring-1 ring-panal" style={{ background: c.hex }} />
+                    <p className="mt-2 text-[13px] text-tinta">{c.nombre}</p>
+                    <p className="text-[12px] uppercase text-sello">{c.hex}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[20px] border border-panal bg-cera p-6">
+              <p className="etiqueta">Tipografía · Manrope</p>
+              <ul className="mt-4 grid gap-4">
+                {sistema.tipos.map((t) => (
+                  <li key={t.nivel} className="grid grid-cols-[88px_1fr] items-baseline gap-4 border-b border-panal pb-3 last:border-0 last:pb-0">
+                    <span className="text-[12px] text-sello">{t.nivel}<br />{t.medida}</span>
+                    <span className="truncate text-tinta" style={{ fontFamily: "var(--font-manrope), sans-serif", fontSize: t.tam, fontWeight: t.peso, lineHeight: 1.15 }}>{t.muestra}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="relative grid min-h-[420px] place-items-center overflow-hidden rounded-[20px] p-8" style={{ background: "linear-gradient(160deg, #1a0b2e 0%, #3b2b5a 100%)" }}>
+            <div className="absolute -left-10 top-10 size-48 rounded-full bg-[#a78bfa]/30 blur-3xl motion-safe:animate-[respirar_5s_ease-in-out_infinite]" aria-hidden />
+            <div className="absolute -right-8 bottom-6 size-40 rounded-full bg-[#f9a8d4]/25 blur-3xl motion-safe:animate-[respirar_5s_ease-in-out_infinite_1.5s]" aria-hidden />
+            <div className="relative grid justify-items-center gap-6 text-center">
+              <div className="motion-safe:animate-[flotar_6s_ease-in-out_infinite]">
+                <div className="size-36 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffedd5,#f9a8d4_35%,#a78bfa_75%)] shadow-[0_0_60px_rgba(167,139,250,.55)] motion-safe:animate-[respirar_5s_ease-in-out_infinite]" />
+              </div>
+              <p className="text-xl text-[#ffedd5]" style={{ fontFamily: "var(--font-manrope), sans-serif", fontWeight: 600 }}>Respira a tu ritmo</p>
+              <ul className="grid gap-1.5 text-left text-[13px] text-white/70">
+                {sistema.movimiento.map((m) => (
+                  <li key={m.nombre}><span className="font-mono text-[#a5f3fc]">{m.nombre}</span> · {m.detalle}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </Seccion>
@@ -180,6 +322,25 @@ export default function Santuario() {
         <div className="max-w-3xl">
           <Pendiente>usuarios, comentarios, métricas que tengas y una lección que te llevas de Santuario.</Pendiente>
         </div>
+      </Seccion>
+
+      <Seccion etiqueta="Documentación" titulo="El proceso completo, abierto" enfasis="abierto">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {documentos.map((d) => (
+            <li key={d.href}>
+              <a href={d.href} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col rounded-[20px] border border-panal bg-cera p-6 transition-colors hover:border-nectar">
+                <IconoPanal icono={d.icono} />
+                <p className="etiqueta mt-5 !text-[11px]">{d.sitio}</p>
+                <h3 className="mt-1 text-xl">{d.titulo}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed">{d.texto}</p>
+                <span className="mt-auto flex items-center gap-1.5 pt-5 text-sm text-reina">
+                  Abrir
+                  <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden>arrow_outward</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </Seccion>
 
       <SiguienteCaso href="/trabajo/tiendapp" nombre="TiendApp" />
