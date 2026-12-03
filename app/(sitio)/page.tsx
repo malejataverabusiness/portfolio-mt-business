@@ -5,10 +5,10 @@ import { HoraMedellin } from "@/components/sitio/HoraMedellin";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
 import { casosDestacados, hitos, oficios, sitio, type Caso } from "@/content/sitio";
 
-// Mientras se construye /trabajo/[caso], los casos enlazan a las páginas que ya existen.
 const enlaceCaso: Record<string, string | undefined> = {
-  santuario: "/santuario",
-  tiendapp: "/tiendapp",
+  santuario: "/trabajo/santuario",
+  arala: "/trabajo/arala",
+  tiendapp: "/trabajo/tiendapp",
 };
 
 const contenedor = "mx-auto w-full max-w-6xl px-4 md:px-8";

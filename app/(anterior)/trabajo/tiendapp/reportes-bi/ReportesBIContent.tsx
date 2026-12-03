@@ -11,7 +11,7 @@ export default function ReportesBIContent() {
             role="Diseño UI/UX"
             technologies={["Figma", "UI/UX Design", "Power BI", "Data Visualization"]}
             liveUrl="https://www.tiendapp.co/reportes-bi"
-            backHref="/tiendapp"
+            backHref="/trabajo/tiendapp"
             backLabel="Volver a TiendApp"
             accentColor="#c9a0a0"
             heroGradient="linear-gradient(135deg, #2a2520 0%, #3d3027 50%, #504038 100%)"

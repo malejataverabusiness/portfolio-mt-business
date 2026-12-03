@@ -11,7 +11,7 @@ export default function EcommerceContent() {
             role="Diseño UI/UX"
             technologies={["Figma", "UI/UX Design", "E-commerce", "WhatsApp API"]}
             liveUrl="https://www.tiendapp.co/e-commerce"
-            backHref="/tiendapp"
+            backHref="/trabajo/tiendapp"
             backLabel="Volver a TiendApp"
             accentColor="#c9a0a0"
             heroGradient="linear-gradient(135deg, #1a2535 0%, #2c3e50 60%, #3d5266 100%)"

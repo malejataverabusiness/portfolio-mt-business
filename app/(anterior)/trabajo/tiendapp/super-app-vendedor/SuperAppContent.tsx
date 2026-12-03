@@ -11,7 +11,7 @@ export default function SuperAppContent() {
             role="Diseño UI/UX"
             technologies={["Figma", "UI/UX Design", "Mobile App", "I.A."]}
             liveUrl="https://www.tiendapp.co/super-app-vendedor"
-            backHref="/tiendapp"
+            backHref="/trabajo/tiendapp"
             backLabel="Volver a TiendApp"
             accentColor="#c9a0a0"
             heroGradient="linear-gradient(135deg, #1e2d3d 0%, #2a3d50 50%, #34495e 100%)"

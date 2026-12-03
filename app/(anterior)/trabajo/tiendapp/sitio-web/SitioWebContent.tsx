@@ -11,7 +11,7 @@ export default function SitioWebContent() {
             role="Diseño UI/UX & Implementación Web"
             technologies={["Odoo Website Builder", "HTML", "CSS", "SEO", "Google Analytics"]}
             liveUrl="https://www.tiendapp.co/"
-            backHref="/tiendapp"
+            backHref="/trabajo/tiendapp"
             backLabel="Volver a TiendApp"
             accentColor="#c9a0a0"
             heroGradient="linear-gradient(135deg, #1a2332 0%, #2a3a4a 50%, #3d5060 100%)"

@@ -20,6 +20,16 @@ const nextConfig = {
       },
     ],
   },
+  // URLs del sitio anterior: redirección permanente a sus páginas nuevas.
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/trabajo", permanent: true },
+      { source: "/projects/:slug", destination: "/trabajo/:slug", permanent: true },
+      { source: "/santuario", destination: "/trabajo/santuario", permanent: true },
+      { source: "/tiendapp", destination: "/trabajo/tiendapp", permanent: true },
+      { source: "/tiendapp/:path*", destination: "/trabajo/tiendapp/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

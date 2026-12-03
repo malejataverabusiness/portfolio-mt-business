@@ -11,7 +11,7 @@ export default function PIMContent() {
             role="Diseño UI/UX"
             technologies={["Figma", "UI/UX Design", "Data Management"]}
             liveUrl="https://www.tiendapp.co/pim"
-            backHref="/tiendapp"
+            backHref="/trabajo/tiendapp"
             backLabel="Volver a TiendApp"
             accentColor="#c9a0a0"
             heroGradient="linear-gradient(135deg, #1e2430 0%, #2a3040 50%, #3a4050 100%)"

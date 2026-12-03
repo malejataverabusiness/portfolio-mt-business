@@ -89,7 +89,7 @@ export default function SantuarioContent() {
             role="Diseño UI/UX & Desarrollo"
             technologies={["React", "Vite", "TanStack Router", "Tailwind CSS", "TypeScript"]}
             liveUrl="https://santuario-app-sigma.vercel.app/"
-            backHref="/"
+            backHref="/trabajo"
             backLabel="Volver al Portafolio"
             accentColor="#c9a0a0"
             heroGradient="linear-gradient(135deg, #1e1b2e 0%, #2d2640 40%, #3b3455 70%, #4a4268 100%)"
