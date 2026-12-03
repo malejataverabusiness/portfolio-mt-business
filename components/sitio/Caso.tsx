@@ -96,8 +96,12 @@ export function Seccion({
   );
 }
 
-// Nota visible solo mientras falta material de María. Se quita antes del lanzamiento.
+// Nota visible solo en las vistas previas mientras falta material de María.
+// En producción (mtblabs.co) no se muestra.
+const enProduccion = (process.env.NEXT_PUBLIC_VERCEL_ENV ?? process.env.VERCEL_ENV) === "production";
+
 export function Pendiente({ children }: { children: React.ReactNode }) {
+  if (enProduccion) return null;
   return (
     <p className="flex gap-3 rounded-2xl border border-dashed border-jalea/50 bg-flor/50 px-5 py-4 text-[15px] text-reina">
       <span className="material-symbols-outlined text-[20px] text-jalea" aria-hidden>
