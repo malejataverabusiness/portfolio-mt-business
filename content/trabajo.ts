@@ -32,6 +32,7 @@ const orden: [slug: string, tipo: Tipo][] = [
   // Casos completos
   ["santuario", "producto"],
   ["tiendapp", "producto"],
+  ["petite-driver", "marca"],
   ["arala", "producto"],
   ["honeycomb", "producto"],
   // Producto y UX/UI
@@ -72,6 +73,15 @@ const orden: [slug: string, tipo: Tipo][] = [
 ];
 
 const nuevos: Record<string, Omit<Proyecto, "slug" | "tipo">> = {
+  "petite-driver": {
+    nombre: "Petite Driver",
+    categoria: "Marca y contenido · proyecto propio",
+    resumen: "Identidad, sistema visual y contenido de mi plataforma creativa sobre cultura automotriz.",
+    imagen: "/sitio/petite-driver/manual-01.jpg",
+    href: "/trabajo/petite-driver",
+    caso: true,
+    destacado: true,
+  },
   arala: {
     nombre: "Arala",
     categoria: "Estrategia y producto · trabajo actual",
