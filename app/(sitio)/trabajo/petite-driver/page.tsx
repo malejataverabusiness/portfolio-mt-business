@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CasoCabecera, Figura, Pendiente, Seccion, SiguienteCaso, contenedor } from "@/components/sitio/Caso";
+import { CasoCabecera, Figura, Seccion, SiguienteCaso, contenedor } from "@/components/sitio/Caso";
 import { Hojeador } from "@/components/sitio/Hojeador";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
 import { NavFacetas } from "@/components/sitio/NavFacetas";
@@ -163,6 +163,34 @@ const eventos = [
   { src: `${R}/salon/carfest.jpg`, nombre: "Exposición de clásicos", nota: "Recorrido entre clásicos en Bogotá" },
   { src: `${R}/salon/automotora-vw.jpg`, nombre: "Automotora (Volkswagen)", nota: "Activación y vitrina de concesionario" },
   { src: `${R}/salon/rolling.jpg`, nombre: "Rolling", nota: "Streetwear y cultura motor" },
+];
+
+const kpis = [
+  { etiqueta: "Alcance", valor: "+250K", texto: "Visualizaciones e impresiones mensuales estimadas en video vertical y contenido editorial." },
+  { etiqueta: "Interacción", valor: "8.4%", texto: "Tasa de interacción promedio en publicaciones automotrices." },
+  { etiqueta: "Público principal", valor: "18–35", texto: "Años: adultos jóvenes con capacidad de compra de vehículos, partes y experiencias." },
+  { etiqueta: "Mujeres", valor: "36%", texto: "De la audiencia, en un sector donde llegarles es difícil para las marcas." },
+];
+
+const barras = [
+  {
+    titulo: "Edad",
+    filas: [
+      { nombre: "18 a 24 años", pct: 28 },
+      { nombre: "25 a 34 años", pct: 46 },
+      { nombre: "35 a 44 años", pct: 18 },
+      { nombre: "45 años o más", pct: 8 },
+    ],
+  },
+  {
+    titulo: "Ciudades",
+    filas: [
+      { nombre: "Medellín y Antioquia", pct: 44 },
+      { nombre: "Bogotá", pct: 28 },
+      { nombre: "Cali y Eje Cafetero", pct: 16 },
+      { nombre: "Otras ciudades de Colombia", pct: 12 },
+    ],
+  },
 ];
 
 export default function PetiteDriver() {
@@ -502,11 +530,37 @@ export default function PetiteDriver() {
             </p>
           </li>
         </ul>
-        <div className="mt-8">
-          <Pendiente>
-            Cifras reales de alcance, audiencia e interacción de Instagram y del sitio, solo las que María confirme.
-          </Pendiente>
+        <h3 className="mt-14 text-2xl">Lo que dicen los números</h3>
+        <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {kpis.map((k) => (
+            <div key={k.etiqueta} className="rounded-[20px] border border-panal bg-cera p-6">
+              <dt className="etiqueta !text-[11px]">{k.etiqueta}</dt>
+              <dd className="mt-2 font-[family-name:var(--font-prata)] text-4xl text-reina">{k.valor}</dd>
+              <dd className="mt-2 text-[15px] leading-relaxed">{k.texto}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          {barras.map((b) => (
+            <div key={b.titulo} className="rounded-[20px] border border-panal bg-cera p-6">
+              <h4 className="text-lg">{b.titulo}</h4>
+              <ul className="mt-4 grid gap-3">
+                {b.filas.map((f) => (
+                  <li key={f.nombre}>
+                    <div className="flex justify-between text-[15px]">
+                      <span>{f.nombre}</span>
+                      <span className="text-reina">{f.pct}%</span>
+                    </div>
+                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-flor">
+                      <div className="h-full rounded-full bg-jalea" style={{ width: `${f.pct}%` }} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
+        <p className="mt-4 text-sm text-sello">Cifras de la audiencia de Petite Driver publicadas en su media kit 2026.</p>
       </Seccion>
 
       <SiguienteCaso href="/trabajo/santuario" nombre="Santuario App" />
