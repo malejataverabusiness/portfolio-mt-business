@@ -4,7 +4,8 @@ import { CasoCabecera, Figura, Seccion, SiguienteCaso, contenedor } from "@/comp
 import { Hojeador } from "@/components/sitio/Hojeador";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
 import { NavFacetas } from "@/components/sitio/NavFacetas";
-import { Navegador } from "@/components/sitio/Navegador";
+import { WireframesInteractivos } from "@/components/sitio/WireframesInteractivos";
+import { paginasWF } from "@/content/wireframesPetiteDriver";
 import { Reel } from "@/components/sitio/Reel";
 
 export const metadata: Metadata = {
@@ -102,14 +103,27 @@ const etapasWeb = [
   },
 ];
 
-const vistasWeb = [
-  { nombre: "Inicio", ruta: "/", src: `${R}/web/inicio.jpg`, nota: "Lema de marca en tres líneas, video de fondo y dos caminos claros: campaña o portafolio." },
-  { nombre: "Sobre", ruta: "/sobre-petite-driver", src: `${R}/web/sobre.jpg`, nota: "La persona detrás de la marca: el sitio es de una creadora, no de una agencia." },
-  { nombre: "Portafolio", ruta: "/portafolio", src: `${R}/web/portafolio.jpg`, nota: "Marcas en escena: activaciones, lanzamientos y eventos con año y marca en cada pieza." },
-  { nombre: "Servicios", ruta: "/servicios", src: `${R}/web/servicios.jpg`, nota: "Qué se puede contratar, explicado en el idioma de quien compra contenido." },
-  { nombre: "Para marcas", ruta: "/para-marcas", src: `${R}/web/para-marcas.jpg`, nota: "La página de venta: marcas que ya confiaron, servicios y preguntas frecuentes." },
-  { nombre: "Media kit", ruta: "/media-kit", src: `${R}/web/media-kit.jpg`, nota: "Perfil, audiencia y alcance en una página que se puede compartir con una agencia." },
-  { nombre: "Contacto", ruta: "/contacto", src: `${R}/web/contacto.jpg`, nota: "Formulario con tipo de consulta y canal preferido, para responder por donde la marca prefiera." },
+const finalesWeb: Record<string, string> = Object.fromEntries(
+  ["inicio", "sobre", "portafolio", "servicios", "para-marcas", "media-kit", "contacto", "movil"].map((id) => [id, `${R}/web/${id}.jpg`]),
+);
+
+const arquitectura = [
+  {
+    grupo: "Comunidad",
+    paginas: [
+      { nombre: "Sobre", ruta: "/sobre" },
+      { nombre: "Portafolio", ruta: "/portafolio" },
+      { nombre: "Por carro", ruta: "/:carro" },
+    ],
+  },
+  {
+    grupo: "Marcas",
+    paginas: [
+      { nombre: "Servicios", ruta: "/servicios" },
+      { nombre: "Para marcas", ruta: "/para-marcas" },
+      { nombre: "Media kit", ruta: "/media-kit" },
+    ],
+  },
 ];
 
 const hitos = [
@@ -340,14 +354,40 @@ export default function PetiteDriver() {
               </li>
             ))}
           </ol>
-          <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_240px] lg:items-start">
-            <Navegador dominio="petitedriver.com" vistas={vistasWeb} />
-            <figure className="mx-auto w-[220px] lg:mt-14">
-              <div className="overflow-hidden rounded-[30px] border-[6px] border-tinta bg-tinta">
-                <Image src={`${R}/web/movil.jpg`} alt="Inicio de petitedriver.com en el celular" width={780} height={1688} className="h-auto w-full" sizes="220px" />
+          <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+            <div>
+              <h3 className="text-2xl md:text-3xl">
+                Del wireframe <span className="enfasis">al diseño final</span>
+              </h3>
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed">
+                Antes del color y la fotografía, cada página se resolvió en gris: jerarquía, recorridos y llamados a la acción. Los wireframes
+                viven en Figma con su propio kit de componentes, notas UX y un prototipo navegable; aquí se dibujan desde ese mismo archivo.
+              </p>
+            </div>
+            <figure className="rounded-[20px] border border-panal bg-cera p-5 md:p-6">
+              <figcaption className="etiqueta !text-[11px]">Arquitectura · dos audiencias, un contacto</figcaption>
+              <div className="mt-5 grid justify-items-center gap-3 text-center">
+                <span className="rounded-full bg-reina px-5 py-1.5 text-sm text-cera">Inicio</span>
+                <div className="grid w-full grid-cols-2 gap-3">
+                  {arquitectura.map((g) => (
+                    <div key={g.grupo} className="rounded-[16px] border border-panal p-3">
+                      <p className="text-[11px] uppercase tracking-[0.16em] text-jalea">{g.grupo}</p>
+                      <ul className="mt-2 space-y-1.5">
+                        {g.paginas.map((x) => (
+                          <li key={x.ruta} className="rounded-full bg-petalo px-3 py-1 text-[13px] text-reina">
+                            {x.nombre} <span className="text-sello">{x.ruta}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <span className="rounded-full bg-reina px-5 py-1.5 text-sm text-cera">Contacto · formulario + WhatsApp</span>
               </div>
-              <figcaption className="mt-3 text-center text-sm text-sello">Versión móvil</figcaption>
             </figure>
+          </div>
+          <div className="mt-10">
+            <WireframesInteractivos paginas={paginasWF} finales={finalesWeb} dominio="petitedriver.com" />
           </div>
         </div>
       </section>
