@@ -467,3 +467,7 @@ body {
 .hojeador:fullscreen > div:nth-child(2) img { max-height: 78vh; width: auto; margin: 0 auto; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .animate-\[aparecer_\.35s_ease-out\] { animation: none; } }
+
+/* Santuario: esfera que respira (demo del sistema de movimiento de la app) */
+@keyframes respirar { 0%, 100% { transform: scale(.82); opacity: .75; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
