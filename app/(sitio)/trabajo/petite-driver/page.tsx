@@ -143,12 +143,6 @@ const carruseles = [
   { src: `${R}/bmw-4.jpg`, alt: "Carrusel 8 generaciones del BMW Serie 3, BMW M3 E30" },
 ];
 
-const versionesCarrusel = [
-  { src: `${R}/carrusel/v1.jpg`, nombre: "Versión 1", nota: "Foto en la entrada del Salón y el titular sobre negro." },
-  { src: `${R}/carrusel/v2.jpg`, nombre: "Versión 2", nota: "El mismo encuadre con el fondo desenfocado." },
-  { src: `${R}/gasolina-1.jpg`, nombre: "Final", nota: "El carro como protagonista, contorno en la palabra clave y una línea de propulsión del 01 al 05 que guía el carrusel." },
-];
-
 const salon = [
   { src: `${R}/salon/4153.jpg`, alt: "María Alejandra en la entrada de Corferias durante el Salón Internacional del Automóvil 2026" },
   { src: `${R}/salon/4362.jpg`, alt: "Cobertura junto a un superdeportivo amarillo en el Salón" },
@@ -305,7 +299,7 @@ export default function PetiteDriver() {
               <h3 className="text-2xl">El lanzamiento también se diseñó</h3>
               <p className="mt-3 text-lg leading-relaxed">
                 La nueva identidad salió el 5 de noviembre con una cuenta regresiva en historias que terminó a las 6 p. m.
-                Diseñé varias versiones de cada momento y publiqué tres, junto con el carrusel que presentó la marca.
+                Las tres historias de la cuenta regresiva y el carrusel que presentó la nueva marca.
               </p>
             </div>
           </div>
@@ -318,19 +312,6 @@ export default function PetiteDriver() {
               <Reel src={`${R}/video/nueva-identidad.mp4`} poster={`${R}/video/nueva-identidad.jpg`} titulo="Carrusel Nueva identidad" detalle="Publicado el 5 de noviembre" proporcion="4 / 5" />
             </div>
           </div>
-          <details className="group mt-6 rounded-[20px] border border-panal bg-cera p-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between text-reina">
-              Ver algunas historias que quedaron fuera
-              <span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden>
-                expand_more
-              </span>
-            </summary>
-            <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <Image key={n} src={`${R}/historias/descartada-${n}.jpg`} alt={`Historia descartada ${n}`} width={540} height={960} className="h-auto w-full rounded-[12px] border border-panal opacity-90" sizes="20vw" />
-              ))}
-            </div>
-          </details>
         </div>
       </section>
 
@@ -429,21 +410,6 @@ export default function PetiteDriver() {
           Fotos del carrusel BMW: propias y de Wikimedia Commons (Alexander Migl, CC BY-SA 4.0; Rudolf Stricker).
         </p>
 
-        <div className={`${contenedor} mt-14`}>
-          <h3 className="text-2xl">Cómo llegó un carrusel a su versión final</h3>
-          <ol className="mt-6 grid gap-6 md:grid-cols-3">
-            {versionesCarrusel.map((v, i) => (
-              <li key={v.nombre}>
-                <div className={`overflow-hidden rounded-[16px] border ${i === 2 ? "border-jalea" : "border-panal"}`}>
-                  <Image src={v.src} alt={`Portada del carrusel ¿Eléctrico, híbrido o gasolina?, ${v.nombre.toLowerCase()}`} width={720} height={900} className="h-auto w-full" sizes="(min-width: 768px) 33vw, 100vw" />
-                </div>
-                <p className="etiqueta mt-4 !text-[11px]">{v.nombre}</p>
-                <p className="mt-1 text-[15px] leading-relaxed">{v.nota}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-
         <div className={`${contenedor} mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4`}>
           <Figura src={`${R}/manual/27.jpg`} alt="Reglas del perfil y el feed de Instagram" ancho={1600} alto={900} pie="Perfil y feed" className="sm:col-span-2" />
           <Reel src={`${R}/video/ellas-corrieron.mp4`} poster={`${R}/video/ellas-corrieron.jpg`} titulo="Ellas corrieron primero" detalle="Carrusel de historia" proporcion="4 / 5" />
@@ -451,13 +417,13 @@ export default function PetiteDriver() {
         </div>
       </section>
 
-      <Seccion id="audiovisual" etiqueta="Producción audiovisual" titulo="Grabar, editar y volver a editar" enfasis="volver a editar">
+      <Seccion id="audiovisual" etiqueta="Producción audiovisual" titulo="Reels que cuentan historias" enfasis="cuentan historias">
         <p className="max-w-3xl text-lg leading-relaxed">
-          Grabo con celular y dron, edito y diseño los textos en pantalla. El reel del BMW M350i llegó a la octava versión
-          antes de publicarse, con una historia de expectativa ese mismo día.
+          Grabo con celular y dron, edito y diseño los textos en pantalla. Lanzamientos, colaboraciones con marcas y
+          cobertura de eventos.
         </p>
         <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4">
-          <Reel src={`${R}/video/bmw-m350.mp4`} poster={`${R}/video/bmw-m350.jpg`} titulo="BMW M350i xDrive" detalle="Reel · versión 8" />
+          <Reel src={`${R}/video/bmw-m350.mp4`} poster={`${R}/video/bmw-m350.jpg`} titulo="BMW M350i xDrive" detalle="Reel" />
           <Reel src={`${R}/video/bmw-expectativa.mp4`} poster={`${R}/video/bmw-expectativa.jpg`} titulo="Esta noche, nuevo reel" detalle="Historia de expectativa" />
           <Reel src={`${R}/video/kfc.mp4`} poster={`${R}/video/kfc.jpg`} titulo="KFC × Petite Driver" detalle="Reel de colaboración" />
           <Reel src={`${R}/video/sia-20.mp4`} poster={`${R}/video/sia-20.jpg`} titulo="20 ediciones del Salón" detalle="Reel 1993 vs. 2026" />
