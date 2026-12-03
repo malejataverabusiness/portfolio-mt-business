@@ -4,7 +4,7 @@ import { trabajo } from "@/content/trabajo";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mtblabs.co";
 
-  const principales = ["", "/trabajo", "/sobre-mi", "/cv", "/contacto"].map((ruta) => ({
+  const principales = ["", "/trabajo", "/sobre-mi", "/cv", "/contacto", "/laboratorio", "/privacidad"].map((ruta) => ({
     url: `${baseUrl}${ruta}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

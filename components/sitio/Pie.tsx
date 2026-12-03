@@ -47,9 +47,12 @@ export function Pie() {
         </div>
       </div>
       <div className="border-t border-panal">
-        <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-sello md:px-8">
-          © {new Date().getFullYear()} mtb labs · Diseñado y programado por {sitio.nombre}
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-4 py-6 text-xs text-sello md:px-8">
+          <p>© {new Date().getFullYear()} mtb labs · Diseñado y programado por {sitio.nombre}</p>
+          <Link href="/privacidad" className="hover:text-jalea">
+            Privacidad
+          </Link>
+        </div>
       </div>
     </footer>
   );

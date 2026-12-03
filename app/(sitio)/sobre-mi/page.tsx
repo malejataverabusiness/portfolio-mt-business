@@ -61,7 +61,7 @@ export default function SobreMi() {
         </dl>
       </section>
 
-      <section className={`${contenedor} py-20`}>
+      <section id="trayectoria" className={`${contenedor} scroll-mt-24 py-20`}>
         <p className="etiqueta">Trayectoria</p>
         <h2 className="mt-4 text-4xl md:text-5xl">
           Desde 2012 <span className="enfasis">construyendo</span>
