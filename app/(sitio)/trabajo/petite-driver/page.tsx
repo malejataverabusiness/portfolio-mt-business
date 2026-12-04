@@ -569,7 +569,7 @@ export default function PetiteDriver() {
         <p className="mt-4 text-sm text-sello">Cifras de la audiencia de Petite Driver publicadas en su media kit 2026.</p>
       </Seccion>
 
-      <SiguienteCaso href="/trabajo/santuario" nombre="Santuario App" />
+      <SiguienteCaso href="/trabajo/honeycomb" nombre="Honeycomb" />
     </article>
   );
 }

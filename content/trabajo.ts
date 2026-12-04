@@ -95,7 +95,8 @@ const nuevos: Record<string, Omit<Proyecto, "slug" | "tipo">> = {
   honeycomb: {
     nombre: "Honeycomb",
     categoria: "Sistema de diseño · proyecto propio",
-    resumen: "Tokens, componentes y reglas del sistema con el que está hecho este sitio.",
+    resumen: "Concepto, abeja reina, color, tipografía, íconos y componentes del sistema con el que está hecho este sitio.",
+    imagen: "/sitio/honeycomb/portada.webp",
     href: "/trabajo/honeycomb",
     caso: true,
   },
@@ -186,7 +187,7 @@ function construir(): Proyecto[] {
 
 export const trabajo: Proyecto[] = construir();
 
-// Lo que se muestra en tarjetas: solo proyectos con imagen (Arala y Honeycomb entran cuando tengan material).
+// Lo que se muestra en tarjetas: solo proyectos con imagen (Arala entra cuando tenga material).
 export const conPortada = trabajo.filter((p) => p.imagen);
 
 // Fichas: proyectos con página /trabajo/[slug] generada desde los datos (no casos completos).
