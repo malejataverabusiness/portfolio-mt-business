@@ -10,7 +10,7 @@ import { fichas, getFicha, tipos, trabajo } from "@/content/trabajo";
 type Props = { params: Promise<{ slug: string }> };
 
 // Casos completos que aún no tienen página propia.
-const enPreparacion = ["arala", "honeycomb"];
+const enPreparacion = ["arala"];
 
 export function generateStaticParams() {
   return [...fichas.map((f) => ({ slug: f.slug })), ...enPreparacion.map((slug) => ({ slug }))];
