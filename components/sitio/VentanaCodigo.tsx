@@ -4,15 +4,21 @@ import { useEffect, useState } from "react";
 
 // Ventana de código que se escribe sola, letra por letra, y cambia de fragmento.
 type Token = [texto: string, tono: "tag" | "valor" | "base"];
-const fragmentos: Token[][] = [
+const fragmentosEs: Token[][] = [
   [["<DesignEngineer", "tag"], ["\n  desde=", "base"], ['"2012"', "valor"], ["\n  oficios=", "base"], ["{3}", "valor"], ["\n/>", "tag"]],
   [["const ", "tag"], ["oficios", "base"], [" = [\n  ", "base"], ['"diseño"', "valor"], [",\n  ", "base"], ['"código"', "valor"], [",\n  ", "base"], ['"historia"', "valor"], ["\n];", "base"]],
   [["<Colmena", "tag"], ["\n  celdas=", "base"], ["{oficios}", "valor"], ["\n  reina=", "base"], ['"una"', "valor"], ["\n/>", "tag"]],
 ];
+const fragmentosEn: Token[][] = [
+  [["<DesignEngineer", "tag"], ["\n  since=", "base"], ['"2012"', "valor"], ["\n  crafts=", "base"], ["{3}", "valor"], ["\n/>", "tag"]],
+  [["const ", "tag"], ["crafts", "base"], [" = [\n  ", "base"], ['"design"', "valor"], [",\n  ", "base"], ['"code"', "valor"], [",\n  ", "base"], ['"story"', "valor"], ["\n];", "base"]],
+  [["<Hive", "tag"], ["\n  cells=", "base"], ["{crafts}", "valor"], ["\n  queen=", "base"], ['"one"', "valor"], ["\n/>", "tag"]],
+];
 const total = (f: Token[]) => f.reduce((n, [t]) => n + t.length, 0);
 const colores = { tag: "text-[#f6c6d7]", valor: "text-[#efdce1]", base: "" };
 
-export function VentanaCodigo() {
+export function VentanaCodigo({ idioma = "es" }: { idioma?: "es" | "en" }) {
+  const fragmentos = idioma === "en" ? fragmentosEn : fragmentosEs;
   const [i, setI] = useState(0);
   const [n, setN] = useState(total(fragmentos[0]));
 
@@ -36,11 +42,11 @@ export function VentanaCodigo() {
       setN(letras);
     }, 55);
     return () => window.clearInterval(id);
-  }, []);
+  }, [fragmentos]);
 
   let resto = n;
   return (
-    <code className="block min-h-[6.6em] whitespace-pre font-mono" aria-label='DesignEngineer desde 2012, oficios: diseño, código e historia'>
+    <code className="block min-h-[6.6em] whitespace-pre font-mono" aria-label={idioma === "en" ? "DesignEngineer since 2012, crafts: design, code and story" : "DesignEngineer desde 2012, oficios: diseño, código e historia"}>
       <span aria-hidden>
         {fragmentos[i].map(([t, tono], k) => {
           const visible = t.slice(0, Math.max(0, resto));

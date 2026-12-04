@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Enlace as Link } from "@/components/sitio/Enlace";
 import clsx from "clsx";
 
 type Props = {

@@ -3,6 +3,8 @@
 // con un tipo para los filtros y un orden: lo más fuerte primero.
 import { projectDetails, projectTranslations, projects } from "@/data/projectsData";
 import { anioBehance, imagenesBehance, portadaEnAlta } from "./behance";
+import { fichasEn, tarjetasEn, tiposEn } from "./en/trabajo";
+import type { Idioma } from "@/lib/idioma";
 
 export type Tipo = "producto" | "web" | "marca" | "contenido";
 
@@ -187,23 +189,35 @@ function construir(): Proyecto[] {
 
 export const trabajo: Proyecto[] = construir();
 
+// Lista en el idioma pedido: en inglés cambian nombre, categoría y frase de cada tarjeta.
+export function trabajoDe(idioma: Idioma): Proyecto[] {
+  if (idioma !== "en") return trabajo;
+  return trabajo.map((p) => ({ ...p, ...tarjetasEn[p.slug] }));
+}
+
+export function tiposDe(idioma: Idioma) {
+  return idioma === "en" ? tipos.map((t) => ({ ...t, nombre: tiposEn[t.id] ?? t.nombre })) : tipos;
+}
+
 // Lo que se muestra en tarjetas: solo proyectos con imagen (Arala entra cuando tenga material).
 export const conPortada = trabajo.filter((p) => p.imagen);
+export const conPortadaDe = (idioma: Idioma) => trabajoDe(idioma).filter((p) => p.imagen);
 
 // Fichas: proyectos con página /trabajo/[slug] generada desde los datos (no casos completos).
 export const fichas = trabajo.filter((p) => !p.caso);
 
-export function getFicha(slug: string) {
-  const p = fichas.find((f) => f.slug === slug);
+export function getFicha(slug: string, idioma: Idioma = "es") {
+  const p = trabajoDe(idioma).find((f) => f.slug === slug && !f.caso);
   if (!p) return null;
   const d = projectDetails[slug];
+  const en = idioma === "en" ? fichasEn[slug] : undefined;
   return {
     ...p,
-    descripcion: d?.description ?? p.resumen,
-    rol: d?.role,
+    descripcion: en?.descripcion ?? (idioma === "en" ? p.resumen : d?.description ?? p.resumen),
+    rol: en?.rol ?? (idioma === "en" ? undefined : d?.role),
     herramientas: d?.technologies ?? [],
-    claves: d?.features ?? [],
+    claves: en ? (d?.features ?? []).map((f, i) => ({ ...f, ...en.claves[i] })) : idioma === "en" ? [] : d?.features ?? [],
     // Galería en alta desde Behance; si no hay, la portada.
-    galeria: imagenesBehance(slug).map((i, n) => ({ ...i, alt: `${p.nombre}, imagen ${n + 1}` })),
+    galeria: imagenesBehance(slug).map((i, n) => ({ ...i, alt: idioma === "en" ? `${p.nombre}, image ${n + 1}` : `${p.nombre}, imagen ${n + 1}` })),
   };
 }

@@ -1,4 +1,6 @@
 import type { Paso } from "@/components/sitio/PasosProceso";
+import { mezclar, type Idioma } from "@/lib/idioma";
+import { abejaEn, aplicacionesEn, conceptoEn, direccionesEn, movimientoEn, paletasEn, reglasColorEn, tiposEn, usosColorEn } from "./en/honeycomb";
 
 // Proceso de Honeycomb, el sistema de marca de mtb labs 2027.
 // Láminas tomadas de las rondas de revisión con María (noviembre 2026).
@@ -145,3 +147,20 @@ export const movimiento = [
   { nombre: "Vuelo", detalle: "La abeja aletea y recorre la página mientras bajas." },
   { nombre: "Código que se escribe", detalle: "La ventana de la portada se escribe sola, letra por letra." },
 ];
+
+// Todo el caso en el idioma pedido.
+export function honeycombDe(idioma: Idioma) {
+  const en = idioma === "en";
+  return {
+    concepto: mezclar(idioma, concepto, conceptoEn),
+    direcciones: mezclar(idioma, direcciones, direccionesEn),
+    abeja: mezclar(idioma, abeja, abejaEn),
+    colores: en ? colores.map((c, i) => ({ ...c, uso: usosColorEn[i] })) : colores,
+    reglasColor: en ? reglasColorEn : reglasColor,
+    paletas: en ? paletas.map((p, i) => ({ ...p, alt: paletasEn[i] })) : paletas,
+    tipos: mezclar(idioma, tipos, tiposEn),
+    aplicaciones: mezclar(idioma, aplicaciones, aplicacionesEn),
+    movimiento: mezclar(idioma, movimiento, movimientoEn),
+    iconos,
+  };
+}

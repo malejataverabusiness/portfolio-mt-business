@@ -1,5 +1,6 @@
 "use client";
 
+import { useIdioma } from "./Enlace";
 import { useEffect, useRef, useState } from "react";
 
 // Video vertical sin sonido que se reproduce solo cuando está a la vista.
@@ -18,6 +19,7 @@ export function Reel({
   detalle?: string;
   proporcion?: string;
 }) {
+  const en = useIdioma() === "en";
   const video = useRef<HTMLVideoElement>(null);
   const [sonando, setSonando] = useState(false);
 
@@ -62,7 +64,7 @@ export function Reel({
         <button
           type="button"
           onClick={alternar}
-          aria-label={sonando ? `Pausar ${titulo}` : `Reproducir ${titulo}`}
+          aria-label={sonando ? `${en ? "Pause" : "Pausar"} ${titulo}` : `${en ? "Play" : "Reproducir"} ${titulo}`}
           className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-tinta/55 text-cera backdrop-blur transition-colors hover:bg-tinta/80"
         >
           <span className="material-symbols-outlined text-[22px]" aria-hidden>

@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useIdioma } from "./Enlace";
 import type { prd } from "@/content/santuarioProceso";
 
 // Explorador del documento de producto de Santuario: índice a la izquierda, sección a la derecha.
 export function ExploradorPRD({ secciones }: { secciones: typeof prd }) {
+  const en = useIdioma() === "en";
   const [activa, setActiva] = useState(secciones[0].id);
   const s = secciones.find((x) => x.id === activa) ?? secciones[0];
 
   return (
     <div className="grid overflow-hidden rounded-[22px] border border-panal bg-cera md:grid-cols-[240px_1fr]">
-      <div role="tablist" aria-label="Secciones del documento" className="flex gap-1 overflow-x-auto border-b border-panal p-3 md:flex-col md:overflow-visible md:border-b-0 md:border-r">
+      <div role="tablist" aria-label={en ? "Document sections" : "Secciones del documento"} className="flex gap-1 overflow-x-auto border-b border-panal p-3 md:flex-col md:overflow-visible md:border-b-0 md:border-r">
         {secciones.map((x, i) => (
           <button
             key={x.id}
@@ -29,7 +31,7 @@ export function ExploradorPRD({ secciones }: { secciones: typeof prd }) {
         ))}
       </div>
       <div role="tabpanel" id="prd-panel" aria-labelledby={`prd-tab-${s.id}`} key={s.id} className="animate-[aparecer_.35s_ease-out] p-6 md:p-9">
-        <p className="etiqueta">Documento de producto</p>
+        <p className="etiqueta">{en ? "Product document" : "Documento de producto"}</p>
         <h3 className="mt-3 text-3xl">{s.titulo}</h3>
         <p className="mt-2 text-lg text-reina">{s.intro}</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">

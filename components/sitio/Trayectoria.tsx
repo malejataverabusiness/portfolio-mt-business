@@ -1,7 +1,9 @@
-import { experiencia } from "@/content/perfil";
+import { perfilDe } from "@/content/perfil";
+import type { Idioma } from "@/lib/idioma";
 
 // Línea de tiempo completa (Sobre mí y CV).
-export function TrayectoriaCompleta({ compacta = false }: { compacta?: boolean }) {
+export function TrayectoriaCompleta({ compacta = false, idioma = "es" }: { compacta?: boolean; idioma?: Idioma }) {
+  const { experiencia } = perfilDe(idioma);
   return (
     <ol className="relative grid gap-10 border-l border-panal pl-7">
       {experiencia.map((c, i) => (
