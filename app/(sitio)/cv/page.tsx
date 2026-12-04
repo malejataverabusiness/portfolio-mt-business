@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 const descargas = [
-  { href: "/cv/CV-Maria-Alejandra-Tavera-ES.pdf", texto: "CV en español", detalle: "PDF" },
-  { href: "/cv/CV-Maria-Alejandra-Tavera-EN.pdf", texto: "CV in English", detalle: "PDF" },
+  { href: "/descargas/CV-Maria-Alejandra-Tavera-ES.pdf", texto: "CV en español", detalle: "PDF" },
+  { href: "/descargas/CV-Maria-Alejandra-Tavera-EN.pdf", texto: "CV in English", detalle: "PDF" },
 ];
 
 export default function CV() {
