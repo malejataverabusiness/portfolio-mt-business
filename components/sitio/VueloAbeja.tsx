@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Abeja } from "./Abeja";
 
 // La abeja reina vuela por una ruta suave mientras se hace scroll y deja un rastro punteado.
 // Va dentro de un contenedor con data-progreso (Movimiento le da el avance).
@@ -10,7 +11,7 @@ export function VueloAbeja() {
   const capa = useRef<HTMLDivElement>(null);
   const ruta = useRef<SVGPathElement>(null);
   const rastro = useRef<SVGPathElement>(null);
-  const abeja = useRef<HTMLImageElement>(null);
+  const abeja = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const contenedor = capa.current?.closest<HTMLElement>("[data-progreso]");
@@ -49,8 +50,9 @@ export function VueloAbeja() {
         </defs>
         <path ref={ruta} d={RUTA} fill="none" stroke="var(--sello)" strokeOpacity=".45" strokeWidth="1" strokeDasharray="1 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" mask="url(#rastro-vuelo)" />
       </svg>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={abeja} src="/marca/abeja.webp" alt="" width={56} height={37} className="absolute w-14 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-300 drop-shadow-[0_6px_10px_rgba(46,34,38,.18)]" />
+      <div ref={abeja} className="absolute w-16 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-300 drop-shadow-[0_6px_10px_rgba(46,34,38,.18)]">
+        <Abeja className="relative block w-full" />
+      </div>
     </div>
   );
 }

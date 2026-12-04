@@ -521,3 +521,50 @@ body {
   .linea-progreso { scale: 1 1; }
   .panal-trazo path { stroke-dashoffset: 0; }
 }
+
+/* Abeja: alas que aletean y vuelo suave */
+.abeja .ala-izq { transform-origin: 40% 37%; }
+.abeja .ala-der { transform-origin: 60% 37%; }
+@media (prefers-reduced-motion: no-preference) {
+  .abeja .ala { animation: aleteo .09s ease-in-out infinite alternate; }
+  .abeja .ala-der { animation-delay: .045s; }
+  .abeja-ronda { animation: rondar 7s ease-in-out infinite; }
+  @supports (animation-timeline: scroll()) {
+    .abeja-ronda { animation: rondar 7s ease-in-out infinite, irse linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 260px; }
+  }
+}
+@keyframes aleteo { from { scale: 1 1; } to { scale: .45 .9; } }
+@keyframes rondar {
+  0%, 100% { translate: 0 0; rotate: -14deg; }
+  25% { translate: 14px -10px; rotate: 4deg; }
+  50% { translate: 26px 6px; rotate: 18deg; }
+  75% { translate: 8px 12px; rotate: -6deg; }
+}
+@keyframes irse { to { opacity: 0; scale: .6; } }
+
+/* Ventana de código: cursor que parpadea */
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-codigo { animation: parpadeo 1s steps(1) infinite; }
+}
+@keyframes parpadeo { 50% { opacity: 0; } }
+
+/* Cinta de marcas en sentido contrario */
+@media (prefers-reduced-motion: no-preference) {
+  .cinta-pista.inversa { animation-direction: reverse; animation-duration: 70s; }
+}
+
+/* Logo con brillo holográfico */
+.logo-holo { position: relative; display: inline-block; line-height: 0; }
+.logo-holo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url(/marca/palabra-tinta.svg) center / contain no-repeat;
+  mask: url(/marca/palabra-tinta.svg) center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 28%, #f6c6d7 40%, #fdf8f9 46%, #efdce1 50%, #f49cbb 55%, #f6c6d7 60%, transparent 72%);
+  background-size: 260% 100%; background-position: 130% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-holo::after { animation: holo 8s ease-in-out infinite 1.2s; }
+  .logo-holo:hover::after { animation: holo-hover 1.3s ease-out; }
+}
+@keyframes holo { 0%, 60% { background-position: 130% 0; } 90%, 100% { background-position: -30% 0; } }
+@keyframes holo-hover { from { background-position: 130% 0; } to { background-position: -30% 0; } }

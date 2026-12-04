@@ -7,6 +7,8 @@ import { hitos, oficios, sitio } from "@/content/sitio";
 import { conPortada, trabajo } from "@/content/trabajo";
 import { TarjetaProyecto } from "@/components/sitio/TarjetaProyecto";
 import { VueloAbeja } from "@/components/sitio/VueloAbeja";
+import { VentanaCodigo } from "@/components/sitio/VentanaCodigo";
+import { Abeja } from "@/components/sitio/Abeja";
 
 
 const contenedor = "mx-auto w-full max-w-6xl px-4 md:px-8";
@@ -155,16 +157,10 @@ function Retrato() {
           <i className="size-2 rounded-full bg-white/30" />
           <i className="size-2 rounded-full bg-white/30" />
         </div>
-        <code className="block font-mono">
-          <span className="text-[#f6c6d7]">&lt;DesignEngineer</span>
-          <br />
-          &nbsp;&nbsp;desde=<span className="text-[#efdce1]">&quot;2012&quot;</span>
-          <br />
-          &nbsp;&nbsp;oficios=<span className="text-[#efdce1]">{"{3}"}</span>
-          <br />
-          <span className="text-[#f6c6d7]">/&gt;</span>
-        </code>
+        <VentanaCodigo />
       </div>
+      {/* La abeja ronda el retrato al cargar y se va al hacer scroll */}
+      <Abeja className="abeja-ronda absolute -left-10 top-6 w-16" />
       {/* Insignia con hora local */}
       <div className="absolute -right-3 top-14 flex items-center gap-2 rounded-full border border-panal bg-cera/90 px-4 py-2 text-[13px] text-reina shadow-sm backdrop-blur">
         <b className="size-2 rounded-full bg-nectar" aria-hidden />
@@ -175,21 +171,27 @@ function Retrato() {
 }
 
 function Empresas() {
+  const fila = (lista: readonly string[], sentido: "" | "inversa") => (
+    <div className="cinta overflow-hidden">
+      <ul data-sin-rv className={`cinta-pista ${sentido} flex w-max`}>
+        {[...lista, ...lista].map((e, i) => (
+          <li key={i} aria-hidden={i >= lista.length || undefined} className="etiqueta flex items-center gap-8 whitespace-nowrap pr-8 !text-reina/80">
+            {e}
+            <span className="size-1 rounded-full bg-nectar" aria-hidden />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
   return (
     <section aria-labelledby="empresas" className="border-y border-panal">
-      <div className={`${contenedor} flex items-center gap-x-9 py-6`}>
-        <h2 id="empresas" data-sin-rv className="shrink-0 !font-[family-name:var(--font-jost)] text-sm !font-light !text-sello">
+      <div className={`${contenedor} grid items-center gap-x-9 gap-y-3 py-6 md:grid-cols-[auto_1fr]`}>
+        <h2 id="empresas" data-sin-rv className="!font-[family-name:var(--font-jost)] text-sm !font-light !text-sello">
           He trabajado con
         </h2>
-        <div className="cinta min-w-0 flex-1 overflow-hidden">
-          <ul data-sin-rv className="cinta-pista flex w-max gap-x-9">
-            {[...sitio.empresas, ...sitio.empresas].map((e, i) => (
-              <li key={i} aria-hidden={i >= sitio.empresas.length || undefined} className="etiqueta flex items-center gap-9 whitespace-nowrap !text-reina/80">
-                {e}
-                <span className="size-1 rounded-full bg-nectar" aria-hidden />
-              </li>
-            ))}
-          </ul>
+        <div className="grid min-w-0 gap-3">
+          {fila(sitio.empresas, "")}
+          {fila(sitio.marcas, "inversa")}
         </div>
       </div>
     </section>
