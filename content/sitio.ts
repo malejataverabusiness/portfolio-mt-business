@@ -20,6 +20,8 @@ export const sitio = {
     { nombre: "Contacto", href: "/contacto" },
   ],
   empresas: ["Arala", "TiendApp", "Alpina", "Samsung", "SproutLoud", "El Colombiano", "Grupo Éxito", "Yuxi Global"],
+  // Marcas de los proyectos del portafolio (Behance).
+  marcas: ["Fundación Óyeme", "Prolírica de Antioquia", "Cueros Vélez", "Cabaña Alpina", "Corez Inmobiliaria", "Hotel Parnassus", "Boamar Swimwear", "Kaskey", "La Bottega Verde", "Grafty", "Esensi", "+Kotas", "Vista Global", "Copper Home Store", "Eleden", "BBR", "Mascothings", "Nova", "UpCard", "Rethinking Agency", "The Carfest", "Gran Fondo Quindío", "CEFF"],
 } as const;
 
 export type Caso = {

@@ -4,8 +4,11 @@ import { Boton } from "@/components/sitio/Boton";
 import { HoraMedellin } from "@/components/sitio/HoraMedellin";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
 import { hitos, oficios, sitio } from "@/content/sitio";
-import { trabajo } from "@/content/trabajo";
+import { conPortada, trabajo } from "@/content/trabajo";
 import { TarjetaProyecto } from "@/components/sitio/TarjetaProyecto";
+import { VueloAbeja } from "@/components/sitio/VueloAbeja";
+import { VentanaCodigo } from "@/components/sitio/VentanaCodigo";
+import { Abeja } from "@/components/sitio/Abeja";
 
 
 const contenedor = "mx-auto w-full max-w-6xl px-4 md:px-8";
@@ -17,8 +20,11 @@ export default function Inicio() {
   return (
     <>
       <Heroe />
-      <Empresas />
-      <Destacados />
+      <div data-progreso className="relative">
+        <VueloAbeja />
+        <Empresas />
+        <Destacados />
+      </div>
       <Oficios />
       <Trayectoria />
       <Hablemos />
@@ -31,10 +37,12 @@ function Heroe() {
     <section className="relative overflow-hidden">
       <div
         aria-hidden
+        data-parallax="0.3"
         className="pointer-events-none absolute -right-40 -top-48 h-[640px] w-[780px] bg-[radial-gradient(closest-side,rgba(244,156,187,.22),transparent)]"
       />
       <div
         aria-hidden
+        data-parallax="0.22"
         className="pointer-events-none absolute right-6 top-6 hidden grid-cols-9 gap-1 opacity-60 lg:grid"
       >
         {pixeles.split("").map((c, i) => (
@@ -52,7 +60,7 @@ function Heroe() {
         <div>
           <p className="etiqueta">{sitio.rol} · Desde 2012</p>
           <h1 className="mt-6 text-[44px] leading-[1.05] tracking-[-0.01em] sm:text-6xl lg:text-7xl">
-            Diseño, construyo y <span className="enfasis">cuento</span> productos digitales.
+            <Palabras texto="Diseño, construyo y *cuento* productos digitales." />
           </h1>
           <p className="subtitulo mt-6">Entre el diseño y el código</p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
@@ -73,11 +81,48 @@ function Heroe() {
               Agenda 30 min
             </Boton>
           </div>
+          <dl data-sin-rv className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-panal pt-6">
+            {[
+              { n: 10, antes: "+", texto: "años de oficio" },
+              { n: conPortada.length, antes: "", texto: "proyectos publicados" },
+              { n: 3, antes: "", texto: "oficios en una persona" },
+            ].map((d) => (
+              <div key={d.texto}>
+                <dt className="sr-only">{d.texto}</dt>
+                <dd className="font-[family-name:var(--font-prata)] text-4xl text-reina">
+                  {d.antes}
+                  <span data-contar={d.n}>{d.n}</span>
+                </dd>
+                <dd className="mt-1 text-sm text-sello">{d.texto}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <Retrato />
+        <div data-parallax="-0.08">
+          <Retrato />
+        </div>
       </div>
     </section>
+  );
+}
+
+// Título que entra palabra por palabra. *palabra* va en énfasis.
+function Palabras({ texto }: { texto: string }) {
+  return (
+    <>
+      {texto.split(" ").map((w, i) => {
+        const enfasis = w.startsWith("*");
+        const limpia = w.replace(/\*/g, "");
+        return (
+          <span key={i}>
+            <span className="palabra" style={{ "--i": i } as React.CSSProperties}>
+              <span className={enfasis ? "enfasis" : undefined}>{limpia}</span>
+            </span>{" "}
+          </span>
+        );
+      })}
+    </>
   );
 }
 
@@ -106,22 +151,16 @@ function Retrato() {
         className="aspect-[38/50] w-full rounded-t-[190px] rounded-b-[22px] object-cover"
       />
       {/* Ventana de código en vidrio oscuro */}
-      <div className="absolute left-3 bottom-8 w-[230px] rounded-2xl border border-white/15 bg-[rgba(46,34,38,.78)] p-4 text-[12.5px] leading-relaxed text-[#f3e6ea] shadow-[0_24px_40px_-24px_rgba(46,34,38,.7)] backdrop-blur-md sm:-left-14 sm:bottom-10 sm:w-[280px]">
+      <div data-parallax="0.12" className="absolute left-3 bottom-8 w-[230px] rounded-2xl border border-white/15 bg-[rgba(46,34,38,.78)] p-4 text-[12.5px] leading-relaxed text-[#f3e6ea] shadow-[0_24px_40px_-24px_rgba(46,34,38,.7)] backdrop-blur-md sm:-left-14 sm:bottom-10 sm:w-[280px]">
         <div className="mb-3 flex gap-1.5" aria-hidden>
           <i className="size-2 rounded-full bg-[#f6c6d7]" />
           <i className="size-2 rounded-full bg-white/30" />
           <i className="size-2 rounded-full bg-white/30" />
         </div>
-        <code className="block font-mono">
-          <span className="text-[#f6c6d7]">&lt;DesignEngineer</span>
-          <br />
-          &nbsp;&nbsp;desde=<span className="text-[#efdce1]">&quot;2012&quot;</span>
-          <br />
-          &nbsp;&nbsp;oficios=<span className="text-[#efdce1]">{"{3}"}</span>
-          <br />
-          <span className="text-[#f6c6d7]">/&gt;</span>
-        </code>
+        <VentanaCodigo />
       </div>
+      {/* La abeja ronda el retrato al cargar y se va al hacer scroll */}
+      <Abeja className="abeja-ronda absolute -left-10 top-6 w-16" />
       {/* Insignia con hora local */}
       <div className="absolute -right-3 top-14 flex items-center gap-2 rounded-full border border-panal bg-cera/90 px-4 py-2 text-[13px] text-reina shadow-sm backdrop-blur">
         <b className="size-2 rounded-full bg-nectar" aria-hidden />
@@ -132,19 +171,28 @@ function Retrato() {
 }
 
 function Empresas() {
+  const fila = (lista: readonly string[], sentido: "" | "inversa") => (
+    <div className="cinta overflow-hidden">
+      <ul data-sin-rv className={`cinta-pista ${sentido} flex w-max`}>
+        {[...lista, ...lista].map((e, i) => (
+          <li key={i} aria-hidden={i >= lista.length || undefined} className="etiqueta flex items-center gap-8 whitespace-nowrap pr-8 !text-reina/80">
+            {e}
+            <span className="size-1 rounded-full bg-nectar" aria-hidden />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
   return (
     <section aria-labelledby="empresas" className="border-y border-panal">
-      <div className={`${contenedor} flex flex-wrap items-center gap-x-9 gap-y-3 py-6`}>
-        <h2 id="empresas" className="!font-[family-name:var(--font-jost)] text-sm !font-light !text-sello">
+      <div className={`${contenedor} grid items-center gap-x-9 gap-y-3 py-6 md:grid-cols-[auto_1fr]`}>
+        <h2 id="empresas" data-sin-rv className="!font-[family-name:var(--font-jost)] text-sm !font-light !text-sello">
           He trabajado con
         </h2>
-        <ul className="flex flex-wrap gap-x-9 gap-y-3">
-          {sitio.empresas.map((e) => (
-            <li key={e} className="etiqueta !text-reina/80">
-              {e}
-            </li>
-          ))}
-        </ul>
+        <div className="grid min-w-0 gap-3">
+          {fila(sitio.empresas, "")}
+          {fila(sitio.marcas, "inversa")}
+        </div>
       </div>
     </section>
   );
@@ -181,8 +229,9 @@ function Destacados() {
 
 function Oficios() {
   return (
-    <section className="bg-cera/60">
-      <div className={`${contenedor} border-t border-panal py-24 md:py-28`}>
+    <section data-progreso className="relative overflow-hidden bg-cera/60">
+      <PanalFondo />
+      <div className={`${contenedor} relative border-t border-panal py-24 md:py-28`}>
         <p className="etiqueta">Cómo trabajo</p>
         <h2 className="mt-4 text-4xl md:text-5xl">
           Una sola persona, <span className="enfasis">tres</span> oficios
@@ -202,9 +251,29 @@ function Oficios() {
   );
 }
 
+// Celdas de panal que se dibujan solas mientras se recorre la sección.
+function PanalFondo() {
+  const hex = (cx: number, cy: number, r = 46) =>
+    Array.from({ length: 6 }, (_, k) => {
+      const a = (Math.PI / 3) * k + Math.PI / 6;
+      return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+    }).join(" ");
+  const w = 46 * Math.sqrt(3);
+  const celdas: [number, number][] = [];
+  for (let fila = 0; fila < 4; fila++)
+    for (let col = 0; col < 5; col++) if ((fila + col) % 3 !== 1) celdas.push([col * w + (fila % 2) * (w / 2) + 40, fila * 69 + 50]);
+  return (
+    <svg aria-hidden viewBox="0 0 480 330" className="panal-trazo pointer-events-none absolute -right-16 top-6 hidden w-[520px] lg:block">
+      {celdas.map(([x, y], i) => (
+        <path key={i} d={`M${hex(x, y)}Z`} pathLength={1} fill="none" stroke="var(--panal)" strokeWidth="1.2" style={{ "--d": (i * 0.09).toFixed(2) } as React.CSSProperties} />
+      ))}
+    </svg>
+  );
+}
+
 function Trayectoria() {
   return (
-    <section className={`${contenedor} py-24 md:py-28`}>
+    <section data-progreso className={`${contenedor} py-24 md:py-28`}>
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="etiqueta">Trayectoria</p>
@@ -221,13 +290,14 @@ function Trayectoria() {
       </div>
       <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-6 lg:gap-4">
         <span aria-hidden className="absolute left-0 right-0 top-[7px] hidden h-px bg-panal lg:block" />
+        <span aria-hidden className="linea-progreso absolute left-0 right-0 top-[7px] hidden h-px bg-reina lg:block" />
         {hitos.map((h, i) => {
           const actual = i === hitos.length - 1;
           return (
-            <li key={h.anio} className="relative grid gap-2 border-l border-panal pl-5 lg:border-l-0 lg:pl-0 lg:pt-8">
+            <li key={h.anio} data-umbral={((i + 0.5) / hitos.length).toFixed(2)} className="relative grid gap-2 border-l border-panal pl-5 lg:border-l-0 lg:pl-0 lg:pt-8">
               <span
                 aria-hidden
-                className={`absolute -left-[7px] top-1 size-[13px] rounded-full border lg:left-0 lg:top-0 ${
+                className={`hito-punto absolute -left-[7px] top-1 size-[13px] rounded-full border lg:left-0 lg:top-0 ${
                   actual ? "border-reina bg-nectar" : "border-panal bg-petalo"
                 }`}
               />

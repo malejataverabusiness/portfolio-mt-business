@@ -8,7 +8,9 @@ export function Encabezado() {
     <header className="sticky top-0 z-30 border-b border-panal bg-petalo/85 backdrop-blur">
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-6 px-4 md:px-8">
         <Link href="/" aria-label="mtb labs, inicio" className="shrink-0">
-          <Image src="/marca/palabra-tinta.svg" alt="mtb labs" width={118} height={42} priority />
+          <span className="logo-holo">
+            <Image src="/marca/palabra-tinta.svg" alt="mtb labs" width={118} height={42} priority />
+          </span>
         </Link>
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex gap-8 text-[15px] text-reina">
