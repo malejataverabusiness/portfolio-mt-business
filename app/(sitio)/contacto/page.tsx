@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { contenedor, Pendiente } from "@/components/sitio/Caso";
 import { CopiarCorreo } from "@/components/sitio/CopiarCorreo";
-import { HoraMedellin } from "@/components/sitio/HoraMedellin";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
 import { sitio } from "@/content/sitio";
 
@@ -48,7 +47,6 @@ export default function Contacto() {
 
       <div className="mt-14 grid gap-6 lg:grid-cols-2">
         <div className="relative overflow-hidden rounded-[24px] bg-reina p-8 text-cera md:p-10">
-          <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 size-72 bg-[radial-gradient(closest-side,rgba(244,156,187,.28),transparent)]" />
           <IconoPanal icono="calendar_month" fondo="negativo" />
           <h2 className="mt-6 text-3xl !text-cera">Agenda 30 minutos</h2>
           <p className="mt-3 max-w-md leading-relaxed text-flor">
@@ -73,26 +71,17 @@ export default function Contacto() {
               <CopiarCorreo correo={sitio.correo} />
             </div>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="rounded-[24px] border border-panal bg-cera p-6">
-              <p className="etiqueta">En Medellín son las</p>
-              <p className="mt-2 font-[family-name:var(--font-prata)] text-3xl text-reina">
-                <HoraMedellin />
-              </p>
-              <p className="mt-1 text-sm text-sello">{sitio.zona}</p>
-            </div>
-            <div className="rounded-[24px] border border-panal bg-cera p-6">
-              <p className="etiqueta">Redes</p>
-              <ul className="mt-3 grid gap-1.5">
-                {sitio.redes.map((r) => (
-                  <li key={r.nombre}>
-                    <a href={r.url} target="_blank" rel="noreferrer" className="text-reina hover:text-jalea">
-                      {r.nombre}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="rounded-[24px] border border-panal bg-cera p-6">
+            <p className="etiqueta">Redes</p>
+            <ul className="mt-3 grid gap-1.5">
+              {sitio.redes.map((r) => (
+                <li key={r.nombre}>
+                  <a href={r.url} target="_blank" rel="noreferrer" className="text-reina hover:text-jalea">
+                    {r.nombre}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
