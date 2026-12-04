@@ -4,7 +4,7 @@ import { Boton } from "@/components/sitio/Boton";
 import { contenedor } from "@/components/sitio/Caso";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
 import { TrayectoriaCompleta } from "@/components/sitio/Trayectoria";
-import { bio, cifras, comunidad, educacion, habilidades, idiomas } from "@/content/perfil";
+import { bio, comunidad, educacion, habilidades, idiomas } from "@/content/perfil";
 import { sitio } from "@/content/sitio";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function SobreMi() {
         <div>
           <p className="etiqueta">Sobre mí</p>
           <h1 className="mt-5 text-[40px] leading-[1.08] md:text-6xl">
-            Una sola persona, del <span className="enfasis">porqué</span> al código
+            Del <span className="enfasis">porqué</span> al código
           </h1>
           <p className="subtitulo mt-5">Diseño, código e historia en la misma colmena</p>
           <div className="mt-8 grid max-w-2xl gap-5 text-lg leading-relaxed">
@@ -47,19 +47,6 @@ export default function SobreMi() {
         </div>
       </section>
 
-      <section className="border-y border-panal bg-cera/60">
-        <dl className={`${contenedor} grid gap-8 py-12 sm:grid-cols-3`}>
-          {cifras.map((c) => (
-            <div key={c.etiqueta}>
-              <dt className="sr-only">{c.etiqueta}</dt>
-              <dd>
-                <span className="block font-[family-name:var(--font-prata)] text-5xl text-jalea">{c.valor}</span>
-                <span className="mt-2 block text-sello">{c.etiqueta}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
 
       <section id="trayectoria" className={`${contenedor} scroll-mt-24 py-20`}>
         <p className="etiqueta">Trayectoria</p>

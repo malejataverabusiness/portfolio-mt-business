@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Boton } from "@/components/sitio/Boton";
-import { HoraMedellin } from "@/components/sitio/HoraMedellin";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
 import { hitos, oficios, sitio } from "@/content/sitio";
-import { conPortada, trabajo } from "@/content/trabajo";
+import { trabajo } from "@/content/trabajo";
 import { TarjetaProyecto } from "@/components/sitio/TarjetaProyecto";
 import { VueloAbeja } from "@/components/sitio/VueloAbeja";
 import { VentanaCodigo } from "@/components/sitio/VentanaCodigo";
@@ -81,22 +80,6 @@ function Heroe() {
               Agenda 30 min
             </Boton>
           </div>
-          <dl data-sin-rv className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-panal pt-6">
-            {[
-              { n: 10, antes: "+", texto: "años de oficio" },
-              { n: conPortada.length, antes: "", texto: "proyectos publicados" },
-              { n: 3, antes: "", texto: "oficios en una persona" },
-            ].map((d) => (
-              <div key={d.texto}>
-                <dt className="sr-only">{d.texto}</dt>
-                <dd className="font-[family-name:var(--font-prata)] text-4xl text-reina">
-                  {d.antes}
-                  <span data-contar={d.n}>{d.n}</span>
-                </dd>
-                <dd className="mt-1 text-sm text-sello">{d.texto}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <div data-parallax="-0.08">
@@ -161,11 +144,6 @@ function Retrato() {
       </div>
       {/* La abeja ronda el retrato al cargar y se va al hacer scroll */}
       <Abeja className="abeja-ronda absolute -left-10 top-6 w-16" />
-      {/* Insignia con hora local */}
-      <div className="absolute -right-3 top-14 flex items-center gap-2 rounded-full border border-panal bg-cera/90 px-4 py-2 text-[13px] text-reina shadow-sm backdrop-blur">
-        <b className="size-2 rounded-full bg-nectar" aria-hidden />
-        Medellín · <HoraMedellin />
-      </div>
     </div>
   );
 }
@@ -204,8 +182,7 @@ function Destacados() {
     <section id="trabajo" className={`${contenedor} scroll-mt-24 py-24 md:py-28`}>
       <div className="mb-11 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="etiqueta">Trabajo destacado</p>
-          <h2 className="mt-4 text-4xl leading-tight md:text-5xl">
+          <h2 className="text-4xl leading-tight md:text-5xl">
             Casos donde diseño y código <span className="enfasis">van juntos</span>
           </h2>
         </div>
@@ -232,14 +209,13 @@ function Oficios() {
     <section data-progreso className="relative overflow-hidden bg-cera/60">
       <PanalFondo />
       <div className={`${contenedor} relative border-t border-panal py-24 md:py-28`}>
-        <p className="etiqueta">Cómo trabajo</p>
-        <h2 className="mt-4 text-4xl md:text-5xl">
+        <h2 className="text-4xl md:text-5xl">
           Una sola persona, <span className="enfasis">tres</span> oficios
         </h2>
         <p className="subtitulo mt-4">Como en la colmena, cada celda con su propósito</p>
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul className="mt-12 grid gap-10 md:grid-cols-3">
           {oficios.map((o) => (
-            <li key={o.titulo} className="rounded-[20px] border border-panal bg-cera p-8">
+            <li key={o.titulo} className="border-t border-panal pt-8">
               <IconoPanal icono={o.icono} />
               <h3 className="mt-6 text-2xl">{o.titulo}</h3>
               <p className="mt-3 leading-relaxed">{o.texto}</p>
@@ -276,8 +252,7 @@ function Trayectoria() {
     <section data-progreso className={`${contenedor} py-24 md:py-28`}>
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="etiqueta">Trayectoria</p>
-          <h2 className="mt-4 text-4xl md:text-5xl">
+          <h2 className="text-4xl md:text-5xl">
             Desde 2012 <span className="enfasis">construyendo</span>
           </h2>
         </div>
@@ -324,19 +299,13 @@ function Hablemos() {
   return (
     <section className={`${contenedor} pb-24 md:pb-28`}>
       <div className="relative overflow-hidden rounded-[28px] bg-reina px-6 py-16 text-cera md:px-16 md:py-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 size-[420px] bg-[radial-gradient(closest-side,rgba(244,156,187,.28),transparent)]"
-        />
         <div className="relative grid gap-10 md:grid-cols-[1.2fr_.8fr] md:items-end">
           <div>
-            <p className="etiqueta !text-flor">Hablemos</p>
-            <h2 className="mt-4 text-4xl leading-tight !text-cera md:text-5xl">
-              ¿Construimos algo <span className="text-flor">juntos</span>?
+            <h2 className="text-4xl leading-tight !text-cera md:text-5xl">
+              Cuéntame en qué <span className="text-flor">estás trabajando</span>
             </h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-flor">
-              Cuéntame qué estás construyendo. Te respondo con ideas concretas y, si encajamos, agendamos una
-              llamada.
+              Escríbeme o agenda media hora. Te respondo yo.
             </p>
           </div>
           <div className="grid gap-4">
