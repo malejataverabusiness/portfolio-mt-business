@@ -1,5 +1,7 @@
 // Proceso de Santuario, tomado de la documentación del proyecto:
 // documento de producto en Notion, case study en Figma Sites y flowchart en FigJam.
+import { mezclar, type Idioma } from "@/lib/idioma";
+import { arquitecturaEn, documentosEn, nivelesSOSEn, prdEn, principiosEn, recorridoEn, sentirseEn, sistemaEn } from "./en/santuario";
 
 export const documentos = [
   {
@@ -190,3 +192,24 @@ export const sistema = {
     { nombre: "slide-up", detalle: "0,4 s ease-out-expo: aparece y sube 20 px" },
   ],
 };
+
+// Todo el proceso en el idioma pedido.
+export function santuarioDe(idioma: Idioma) {
+  const en = idioma === "en";
+  return {
+    documentos: mezclar(idioma, documentos, documentosEn),
+    principios: mezclar(idioma, principios, principiosEn),
+    sentirse: en ? sentirseEn : sentirse,
+    recorrido: mezclar(idioma, recorrido, recorridoEn),
+    arquitectura: en ? arquitecturaEn : arquitectura,
+    nivelesSOS: en ? nivelesSOSEn : nivelesSOS,
+    prd: mezclar(idioma, prd, prdEn),
+    sistema: en
+      ? {
+          colores: sistema.colores.map((c, i) => ({ ...c, uso: sistemaEn.usos[i] })),
+          tipos: mezclar(idioma, sistema.tipos, sistemaEn.tipos),
+          movimiento: mezclar(idioma, sistema.movimiento, sistemaEn.movimiento),
+        }
+      : sistema,
+  };
+}

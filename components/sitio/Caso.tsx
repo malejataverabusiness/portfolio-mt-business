@@ -1,6 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Enlace as Link } from "@/components/sitio/Enlace";
 import { Boton } from "./Boton";
+import { t, type Idioma } from "@/lib/idioma";
 
 // Piezas compartidas por los casos completos (/trabajo/santuario, /trabajo/tiendapp, …).
 
@@ -16,6 +17,7 @@ export function CasoCabecera({
   intro,
   datos,
   enlace,
+  idioma = "es",
 }: {
   ruta: { nombre: string; href: string }[];
   etiqueta: string;
@@ -24,10 +26,11 @@ export function CasoCabecera({
   intro: string;
   datos: Dato[];
   enlace?: { href: string; texto: string };
+  idioma?: Idioma;
 }) {
   return (
     <header className={`${contenedor} pt-10 md:pt-14`}>
-      <nav aria-label="Ruta" className="text-sm text-sello">
+      <nav aria-label={t(idioma, "Ruta", "Breadcrumb")} className="text-sm text-sello">
         {ruta.map((r, i) => (
           <span key={r.href}>
             {i > 0 && <span aria-hidden> / </span>}
@@ -142,7 +145,7 @@ export function Figura({
   );
 }
 
-export function SiguienteCaso({ href, nombre }: { href: string; nombre: string }) {
+export function SiguienteCaso({ href, nombre, idioma = "es" }: { href: string; nombre: string; idioma?: Idioma }) {
   return (
     <div className={`${contenedor} pb-24`}>
       <div className="flex flex-wrap items-center justify-between gap-6 border-t border-panal pt-8">
@@ -150,10 +153,10 @@ export function SiguienteCaso({ href, nombre }: { href: string; nombre: string }
           <span className="material-symbols-outlined text-[20px]" aria-hidden>
             arrow_back
           </span>
-          Todo el trabajo
+          {t(idioma, "Todo el trabajo", "All work")}
         </Link>
         <Link href={href} className="group text-right">
-          <span className="etiqueta block">Siguiente caso</span>
+          <span className="etiqueta block">{t(idioma, "Siguiente caso", "Next case study")}</span>
           <span className="mt-1 block font-[family-name:var(--font-prata)] text-3xl text-reina group-hover:text-jalea">
             {nombre}
           </span>

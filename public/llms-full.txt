@@ -10,14 +10,14 @@
 - Languages: Spanish (native), English (professional).
 
 ## Case studies
-- [Santuario App](https://www.mtblabs.co/trabajo/santuario): emotional regulation app, designed and built by her.
-- [TiendApp](https://www.mtblabs.co/trabajo/tiendapp): omnichannel sales automation platform.
-- [Petite Driver](https://www.mtblabs.co/trabajo/petite-driver): her automotive culture brand: rebranding, web, social, press and analytics.
-- [Honeycomb](https://www.mtblabs.co/trabajo/honeycomb): the brand and design system behind mtblabs.co.
-- [All work](https://www.mtblabs.co/trabajo)
+- [Santuario App](https://www.mtblabs.co/en/trabajo/santuario): emotional regulation app, designed and built by her.
+- [TiendApp](https://www.mtblabs.co/en/trabajo/tiendapp): omnichannel sales automation platform.
+- [Petite Driver](https://www.mtblabs.co/en/trabajo/petite-driver): her automotive culture brand: rebranding, web, social, press and analytics.
+- [Honeycomb](https://www.mtblabs.co/en/trabajo/honeycomb): the brand and design system behind mtblabs.co.
+- [All work](https://www.mtblabs.co/en/trabajo)
 
 ## Contact
-- CV (Spanish and English PDF): https://www.mtblabs.co/cv
+- CV (Spanish and English PDF): https://www.mtblabs.co/en/cv
 - Email: mt.developerdesigner@gmail.com
 - Book a call: https://cal.com/maria-alejandra-tavera-ie3cqq
 - LinkedIn: https://www.linkedin.com/in/maria-tavera

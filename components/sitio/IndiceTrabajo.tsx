@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { directo } from "@/components/sitio/directo";
-import Link from "next/link";
+import { Enlace as Link, useIdioma } from "@/components/sitio/Enlace";
+import { t as tr } from "@/lib/idioma";
 import { useMemo, useState } from "react";
 import clsx from "clsx";
 import type { Proyecto, Tipo } from "@/content/trabajo";
@@ -21,6 +22,7 @@ function normalizar(t: string) {
 }
 
 export function IndiceTrabajo({ proyectos, tipos }: Props) {
+  const idioma = useIdioma();
   const [tipo, setTipo] = useState<Tipo | "todo">("todo");
   const [busqueda, setBusqueda] = useState("");
   const [vista, setVista] = useState<Vista>("tarjetas");
@@ -40,8 +42,8 @@ export function IndiceTrabajo({ proyectos, tipos }: Props) {
     <div>
       {/* Controles */}
       <div className="flex flex-col gap-5 border-y border-panal py-5 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label="Filtrar por tipo" className="flex flex-wrap gap-2">
-          {([{ id: "todo", nombre: "Todo" }, ...tipos] as const).map((t) => {
+        <div role="group" aria-label={tr(idioma, "Filtrar por tipo", "Filter by type")} className="flex flex-wrap gap-2">
+          {([{ id: "todo", nombre: tr(idioma, "Todo", "All") }, ...tipos] as const).map((t) => {
             const activo = tipo === t.id;
             return (
               <button
@@ -61,7 +63,7 @@ export function IndiceTrabajo({ proyectos, tipos }: Props) {
         </div>
         <div className="flex items-center gap-3">
           <label className="relative flex-1 lg:w-64 lg:flex-none">
-            <span className="sr-only">Buscar proyecto</span>
+            <span className="sr-only">{tr(idioma, "Buscar proyecto", "Search projects")}</span>
             <span
               className="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-sello"
               aria-hidden
@@ -73,15 +75,15 @@ export function IndiceTrabajo({ proyectos, tipos }: Props) {
               type="search"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar: e-commerce, marca, app…"
+              placeholder={tr(idioma, "Buscar: e-commerce, marca, app…", "Search: e-commerce, brand, app…")}
               className="w-full rounded-full border border-panal bg-cera py-2 pl-10 pr-4 text-sm text-tinta placeholder:text-sello/70 focus:border-reina focus:outline-none"
             />
           </label>
-          <div role="group" aria-label="Vista" className="flex rounded-full border border-panal bg-cera p-1">
+          <div role="group" aria-label={tr(idioma, "Vista", "View")} className="flex rounded-full border border-panal bg-cera p-1">
             {(
               [
-                ["tarjetas", "grid_view", "Tarjetas"],
-                ["galeria", "photo_library", "Galería"],
+                ["tarjetas", "grid_view", tr(idioma, "Tarjetas", "Cards")],
+                ["galeria", "photo_library", tr(idioma, "Galería", "Gallery")],
               ] as const
             ).map(([v, icono, nombre]) => (
               <button
@@ -106,15 +108,15 @@ export function IndiceTrabajo({ proyectos, tipos }: Props) {
       </div>
 
       <p className="mt-6 text-sm text-sello" aria-live="polite">
-        {visibles.length === 1 ? "1 proyecto" : `${visibles.length} proyectos`}
+        {visibles.length === 1 ? tr(idioma, "1 proyecto", "1 project") : `${visibles.length} ${tr(idioma, "proyectos", "projects")}`}
       </p>
 
       {visibles.length === 0 ? (
         <div className="mt-10 grid justify-items-center gap-3 rounded-[20px] border border-dashed border-panal p-12 text-center">
           <IconoPanal icono="search_off" />
-          <p className="text-reina">No encontré proyectos con “{busqueda}”.</p>
+          <p className="text-reina">{tr(idioma, "No encontré proyectos con", "No projects match")} “{busqueda}”.</p>
           <button type="button" onClick={() => { setBusqueda(""); setTipo("todo"); }} className="border-b border-panal pb-0.5 text-sm text-reina hover:border-nectar">
-            Ver todo el trabajo
+            {tr(idioma, "Ver todo el trabajo", "See all work")}
           </button>
         </div>
       ) : vista === "tarjetas" ? (

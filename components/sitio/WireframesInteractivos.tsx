@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import { useIdioma } from "./Enlace";
 import type { ElementoWF, PaginaWF } from "@/content/wireframesPetiteDriver";
 import { archivo, bigShoulders, jetbrains } from "./fuentesPetiteDriver";
 
@@ -117,6 +118,7 @@ export function WireframesInteractivos({
   finales: Record<string, string>;
   dominio: string;
 }) {
+  const en = useIdioma() === "en";
   const [actual, setActual] = useState(0);
   const [modo, setModo] = useState<Modo>("wireframe");
   const [nota, setNota] = useState<string | null>(null);
@@ -143,14 +145,14 @@ export function WireframesInteractivos({
 
   const modos: { id: Modo; nombre: string }[] = [
     { id: "wireframe", nombre: "Wireframe" },
-    { id: "comparar", nombre: "Comparar" },
-    { id: "final", nombre: "Diseño final" },
+    { id: "comparar", nombre: en ? "Compare" : "Comparar" },
+    { id: "final", nombre: en ? "Final design" : "Diseño final" },
   ];
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div role="tablist" aria-label="Páginas del sitio" className="flex flex-wrap gap-1.5">
+        <div role="tablist" aria-label={en ? "Site pages" : "Páginas del sitio"} className="flex flex-wrap gap-1.5">
           {paginas.map((x, i) => (
             <button
               key={x.id}
@@ -169,7 +171,7 @@ export function WireframesInteractivos({
             </button>
           ))}
         </div>
-        <div role="radiogroup" aria-label="Qué ver" className="flex rounded-full border border-panal bg-cera p-1">
+        <div role="radiogroup" aria-label={en ? "What to see" : "Qué ver"} className="flex rounded-full border border-panal bg-cera p-1">
           {modos.map((m) => (
             <button
               key={m.id}
@@ -212,7 +214,7 @@ export function WireframesInteractivos({
                 </span>
               </span>
               <span className="hidden shrink-0 text-[12px] uppercase tracking-[0.14em] text-sello sm:block">
-                {modo === "final" ? "En línea" : modo === "comparar" ? "Antes · después" : "Figma"}
+                {modo === "final" ? (en ? "Live" : "En línea") : modo === "comparar" ? (en ? "Before · after" : "Antes · después") : "Figma"}
               </span>
             </div>
           )}
@@ -273,7 +275,7 @@ export function WireframesInteractivos({
                   max={100}
                   value={corte}
                   onChange={(e) => setCorte(Number(e.target.value))}
-                  aria-label="Deslizar entre wireframe y diseño final"
+                  aria-label={en ? "Slide between wireframe and final design" : "Deslizar entre wireframe y diseño final"}
                   className="absolute inset-0 size-full cursor-ew-resize opacity-0"
                 />
               </div>
@@ -281,7 +283,7 @@ export function WireframesInteractivos({
 
             {modo === "final" && (
               <div key={p.id} className="relative animate-[aparecer_.35s_ease-out]" style={{ height: altoVista * escala }}>
-                <Image src={finales[p.id]} alt={`Página ${p.nombre} de ${dominio}`} fill className="object-cover object-top" sizes="(min-width: 1152px) 800px, 100vw" />
+                <Image src={finales[p.id]} alt={en ? `${p.nombre} page of ${dominio}` : `Página ${p.nombre} de ${dominio}`} fill className="object-cover object-top" sizes="(min-width: 1152px) 800px, 100vw" />
               </div>
             )}
           </div>
@@ -308,10 +310,10 @@ export function WireframesInteractivos({
           </ol>
           <p className="mt-5 text-[13px] leading-relaxed text-sello">
             {modo === "wireframe"
-              ? "El wireframe es navegable como el prototipo: el menú y los botones llevan a cada página."
+              ? en ? "The wireframe is clickable like the prototype: the menu and buttons go to each page." : "El wireframe es navegable como el prototipo: el menú y los botones llevan a cada página."
               : modo === "comparar"
-                ? "Arrastra la línea para ver cómo cada bloque del wireframe llegó al diseño final."
-                : "Así quedó la página publicada en petitedriver.com."}
+                ? en ? "Drag the line to see how each wireframe block became the final design." : "Arrastra la línea para ver cómo cada bloque del wireframe llegó al diseño final."
+                : en ? "This is the page as published on petitedriver.com." : "Así quedó la página publicada en petitedriver.com."}
           </p>
         </aside>
       </div>

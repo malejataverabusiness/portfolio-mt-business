@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useIdioma } from "./Enlace";
 
 export type Paso = {
   id: string;
@@ -17,6 +18,7 @@ export type Paso = {
 
 // Recorrido paso a paso de un proceso: pestañas arriba, lámina y explicación abajo.
 export function PasosProceso({ pasos, nombre }: { pasos: Paso[]; nombre: string }) {
+  const en = useIdioma() === "en";
   const [i, setI] = useState(0);
   const p = pasos[i];
   const ir = (n: number) => setI((n + pasos.length) % pasos.length);
@@ -44,23 +46,23 @@ export function PasosProceso({ pasos, nombre }: { pasos: Paso[]; nombre: string 
         </div>
         <div key={`${p.id}-t`} className="animate-[aparecer_.35s_ease-out]">
           <p className="etiqueta tabular-nums">
-            Paso {i + 1} de {pasos.length}
+            {en ? `Step ${i + 1} of ${pasos.length}` : `Paso ${i + 1} de ${pasos.length}`}
           </p>
           <h3 className="mt-3 text-3xl">{p.titulo}</h3>
           <p className="mt-4 text-[17px] leading-relaxed">{p.texto}</p>
           {p.nota && (
             <p className="mt-5 border-l border-jalea/40 pl-4 text-[15px] leading-relaxed text-reina">
-              <span className="etiqueta !text-[11px] block">Lo que cambió</span>
+              <span className="etiqueta !text-[11px] block">{en ? "What changed" : "Lo que cambió"}</span>
               {p.nota}
             </p>
           )}
           <div className="mt-7 flex gap-2">
-            <button onClick={() => ir(i - 1)} aria-label="Paso anterior" className="grid size-11 place-items-center rounded-full border border-panal bg-cera text-reina transition hover:border-nectar">
+            <button onClick={() => ir(i - 1)} aria-label={en ? "Previous step" : "Paso anterior"} className="grid size-11 place-items-center rounded-full border border-panal bg-cera text-reina transition hover:border-nectar">
               <span className="material-symbols-outlined text-[20px]" aria-hidden>
                 arrow_back
               </span>
             </button>
-            <button onClick={() => ir(i + 1)} aria-label="Paso siguiente" className="grid size-11 place-items-center rounded-full bg-reina text-cera transition hover:bg-jalea">
+            <button onClick={() => ir(i + 1)} aria-label={en ? "Next step" : "Paso siguiente"} className="grid size-11 place-items-center rounded-full bg-reina text-cera transition hover:bg-jalea">
               <span className="material-symbols-outlined text-[20px]" aria-hidden>
                 arrow_forward
               </span>

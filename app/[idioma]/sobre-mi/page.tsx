@@ -1,0 +1,152 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Boton } from "@/components/sitio/Boton";
+import { contenedor } from "@/components/sitio/Caso";
+import { IconoPanal } from "@/components/sitio/IconoPanal";
+import { TrayectoriaCompleta } from "@/components/sitio/Trayectoria";
+import { perfilDe } from "@/content/perfil";
+import { esIdioma, meta, t, type Idioma } from "@/lib/idioma";
+import { sitio } from "@/content/sitio";
+
+type Props = { params: Promise<{ idioma: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { idioma: i } = await params;
+  const idioma: Idioma = esIdioma(i) ? i : "es";
+  return meta(idioma, "/sobre-mi", {
+    title: t(idioma, "Sobre mí", "About"),
+    description: t(
+      idioma,
+      "María Alejandra Tavera, Design Engineer en Medellín. Diseño de producto UX/UI y frontend desde 2012: trayectoria, habilidades y formación.",
+      "María Alejandra Tavera, Design Engineer in Medellín, Colombia. UX/UI product design and frontend since 2012: experience, skills and education.",
+    ),
+  });
+}
+
+export default async function SobreMi({ params }: Props) {
+  const { idioma: i } = await params;
+  const idioma: Idioma = esIdioma(i) ? i : "es";
+  const { bio, comunidad, educacion, habilidades, idiomas } = perfilDe(idioma);
+  return (
+    <>
+      <section className={`${contenedor} grid gap-12 pb-16 pt-16 md:grid-cols-[1.25fr_.75fr] md:items-center md:pt-20`}>
+        <div>
+          <p className="etiqueta">{t(idioma, "Sobre mí", "About")}</p>
+          <h1 className="mt-5 text-[40px] leading-[1.08] md:text-6xl">
+            {t(
+              idioma,
+              <>
+                Del <span className="enfasis">porqué</span> al código
+              </>,
+              <>
+                From the <span className="enfasis">why</span> to the code
+              </>,
+            )}
+          </h1>
+          <p className="subtitulo mt-5">{t(idioma, "Diseño, código e historia en la misma colmena", "Design, code and story in the same hive")}</p>
+          <div className="mt-8 grid max-w-2xl gap-5 text-lg leading-relaxed">
+            {bio.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Boton href="/contacto">{t(idioma, "Hablemos", "Let’s talk")}</Boton>
+            <Boton href="/cv" variante="secundario">{t(idioma, "Ver CV", "See résumé")}</Boton>
+          </div>
+        </div>
+        <div className="mx-auto w-full max-w-[340px]">
+          {/* PENDIENTE: foto retrato definitiva */}
+          <Image
+            src="/sitio/maria-arco.jpg"
+            alt={sitio.nombre}
+            width={640}
+            height={840}
+            priority
+            className="aspect-[38/50] w-full rounded-t-[190px] rounded-b-[22px] border border-panal object-cover"
+          />
+        </div>
+      </section>
+
+
+      <section id="trayectoria" className={`${contenedor} scroll-mt-24 py-20`}>
+        <p className="etiqueta">{t(idioma, "Trayectoria", "Experience")}</p>
+        <h2 className="mt-4 text-4xl md:text-5xl">
+          {t(
+            idioma,
+            <>
+              Desde 2012 <span className="enfasis">construyendo</span>
+            </>,
+            <>
+              <span className="enfasis">Building</span> since 2012
+            </>,
+          )}
+        </h2>
+        <div className="mt-12">
+          <TrayectoriaCompleta idioma={idioma} />
+        </div>
+      </section>
+
+      <section className="bg-cera/60">
+        <div className={`${contenedor} border-t border-panal py-20`}>
+          <p className="etiqueta">{t(idioma, "Habilidades", "Skills")}</p>
+          <h2 className="mt-4 text-4xl md:text-5xl">
+            {t(idioma, "Lo que traigo a la ", "What I bring to the ")}
+            <span className="enfasis">{t(idioma, "colmena", "hive")}</span>
+          </h2>
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {habilidades.map((h) => (
+              <li key={h.icono} className="rounded-[20px] border border-panal bg-cera p-6">
+                <IconoPanal icono={h.icono} />
+                <h3 className="mt-4 text-xl">{h.grupo}</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {h.items.map((i) => (
+                    <li key={i} className="rounded-full border border-panal px-3 py-1 text-[13px] text-reina">{i}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={`${contenedor} grid gap-14 py-20 lg:grid-cols-2`}>
+        <div>
+          <p className="etiqueta">{t(idioma, "Comunidad y liderazgo", "Community and leadership")}</p>
+          <ul className="mt-6 grid gap-5">
+            {comunidad.map((c) => (
+              <li key={c.nombre} className="rounded-[20px] border border-panal bg-cera p-6">
+                <p className="etiqueta !text-[11px]">{c.periodo}</p>
+                <h3 className="mt-1 text-xl">{c.nombre}</h3>
+                <p className="mt-1 text-reina">{c.rol}</p>
+                <p className="mt-2 text-[15px] leading-relaxed">{c.texto}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="grid content-start gap-10">
+          <div>
+            <p className="etiqueta">{t(idioma, "Formación", "Education")}</p>
+            <ul className="mt-6 grid gap-4">
+              {educacion.map((e) => (
+                <li key={e.titulo} className="border-b border-panal pb-4">
+                  <p className="text-reina">{e.titulo}</p>
+                  <p className="text-sm text-sello">{e.lugar}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="etiqueta">{t(idioma, "Idiomas", "Languages")}</p>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {idiomas.map((i) => (
+                <li key={i.idioma} className="rounded-full border border-panal bg-cera px-4 py-2 text-reina">
+                  {i.idioma} · <span className="text-sello">{i.nivel}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

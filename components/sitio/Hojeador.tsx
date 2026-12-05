@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import { useIdioma } from "./Enlace";
 
 // Visor de un manual página por página: flechas, teclado, deslizar con el dedo,
 // capítulos, miniaturas, pantalla completa y descarga del PDF.
@@ -23,6 +24,7 @@ export function Hojeador({
   ancho?: number;
   alto?: number;
 }) {
+  const en = useIdioma() === "en";
   const [actual, setActual] = useState(0);
   const [sentido, setSentido] = useState<1 | -1>(1);
   const raiz = useRef<HTMLDivElement>(null);
@@ -69,14 +71,14 @@ export function Hojeador({
     <div
       ref={raiz}
       role="region"
-      aria-roledescription="visor de manual"
-      aria-label="Manual de marca de Petite Driver"
+      aria-roledescription={en ? "manual viewer" : "visor de manual"}
+      aria-label={en ? "Petite Driver brand manual" : "Manual de marca de Petite Driver"}
       tabIndex={0}
       onKeyDown={tecla}
       className="hojeador rounded-[24px] border border-panal bg-cera p-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-jalea md:p-5 [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:justify-center [&:fullscreen]:bg-tinta"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 pb-3">
-        <ul className="flex flex-wrap gap-1.5" aria-label="Capítulos">
+        <ul className="flex flex-wrap gap-1.5" aria-label={en ? "Chapters" : "Capítulos"}>
           {capitulos.map((c) => (
             <li key={c.nombre}>
               <button
@@ -101,8 +103,8 @@ export function Hojeador({
               href={pdf}
               download
               className="grid size-10 place-items-center rounded-full text-reina hover:bg-flor"
-              aria-label="Descargar el manual en PDF"
-              title="Descargar PDF"
+              aria-label={en ? "Download the manual as a PDF" : "Descargar el manual en PDF"}
+              title={en ? "Download PDF" : "Descargar PDF"}
             >
               <span className="material-symbols-outlined text-[22px]" aria-hidden>
                 download
@@ -113,8 +115,8 @@ export function Hojeador({
             type="button"
             onClick={pantallaCompleta}
             className="grid size-10 place-items-center rounded-full text-reina hover:bg-flor"
-            aria-label="Ver en pantalla completa"
-            title="Pantalla completa"
+            aria-label={en ? "View full screen" : "Ver en pantalla completa"}
+            title={en ? "Full screen" : "Pantalla completa"}
           >
             <span className="material-symbols-outlined text-[22px]" aria-hidden>
               fullscreen
@@ -137,7 +139,7 @@ export function Hojeador({
         <div key={actual} className={sentido === 1 ? "hoja-adelante" : "hoja-atras"}>
           <Image
             src={pagina.src}
-            alt={`Página ${actual + 1}: ${pagina.titulo}`}
+            alt={`${en ? "Page" : "Página"} ${actual + 1}: ${pagina.titulo}`}
             width={ancho}
             height={alto}
             draggable={false}
@@ -157,7 +159,7 @@ export function Hojeador({
           type="button"
           onClick={() => ir(actual - 1)}
           disabled={actual === 0}
-          aria-label="Página anterior"
+          aria-label={en ? "Previous page" : "Página anterior"}
           className="absolute inset-y-0 left-0 grid w-1/5 place-items-center text-cera opacity-0 transition-opacity hover:opacity-100 focus-visible:opacity-100 disabled:hidden"
         >
           <span className="grid size-12 place-items-center rounded-full bg-tinta/60 backdrop-blur">
@@ -170,7 +172,7 @@ export function Hojeador({
           type="button"
           onClick={() => ir(actual + 1)}
           disabled={actual === total - 1}
-          aria-label="Página siguiente"
+          aria-label={en ? "Next page" : "Página siguiente"}
           className="absolute inset-y-0 right-0 grid w-1/5 place-items-center text-cera opacity-0 transition-opacity hover:opacity-100 focus-visible:opacity-100 disabled:hidden"
         >
           <span className="grid size-12 place-items-center rounded-full bg-tinta/60 backdrop-blur">
@@ -191,7 +193,7 @@ export function Hojeador({
           <span className="material-symbols-outlined text-[18px]" aria-hidden>
             arrow_back
           </span>
-          Anterior
+          {en ? "Previous" : "Anterior"}
         </button>
         <p className="text-center text-sm text-sello" aria-live="polite">
           <span className="text-reina">{pagina.titulo}</span>
@@ -206,20 +208,20 @@ export function Hojeador({
           disabled={actual === total - 1}
           className="inline-flex items-center gap-1 rounded-full border border-panal px-4 py-2 text-sm text-reina transition-colors hover:border-nectar disabled:opacity-40"
         >
-          Siguiente
+          {en ? "Next" : "Siguiente"}
           <span className="material-symbols-outlined text-[18px]" aria-hidden>
             arrow_forward
           </span>
         </button>
       </div>
 
-      <ol ref={tira} className="mt-4 flex gap-2 overflow-x-auto pb-2" aria-label="Todas las páginas">
+      <ol ref={tira} className="mt-4 flex gap-2 overflow-x-auto pb-2" aria-label={en ? "All pages" : "Todas las páginas"}>
         {paginas.map((p, i) => (
           <li key={p.src} className="shrink-0">
             <button
               type="button"
               onClick={() => ir(i)}
-              aria-label={`Ir a la página ${i + 1}: ${p.titulo}`}
+              aria-label={`${en ? "Go to page" : "Ir a la página"} ${i + 1}: ${p.titulo}`}
               aria-current={i === actual ? "page" : undefined}
               className={clsx(
                 "block w-[112px] overflow-hidden rounded-md border-2 transition-all",

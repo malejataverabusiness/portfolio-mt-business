@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Enlace as Link, useIdioma } from "@/components/sitio/Enlace";
 import { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import type { Entrada } from "@/content/laboratorio";
@@ -13,7 +13,7 @@ type Props = {
 };
 
 const vacias = new Set(
-  "que como con para por los las del una uno unos unas has hecho haces sabes tienes tiene experiencia trabajo trabajado alguna algun sobre cual cuales donde cuando eres esta este esto esos esas proyectos proyecto mas muy tus sus".split(" "),
+  "que como con para por los las del una uno unos unas has hecho haces sabes tienes tiene experiencia trabajo trabajado alguna algun sobre cual cuales donde cuando eres esta este esto esos esas proyectos proyecto mas muy tus sus the and have you your with any did does what which where when are is in of for know experience project projects work worked".split(" "),
 );
 
 function normalizar(t: string) {
@@ -54,6 +54,7 @@ function crearReconocimiento(): Reconocimiento | null {
 }
 
 export function Laboratorio({ conocimiento, sinonimos, sugerencias }: Props) {
+  const en = useIdioma() === "en";
   const [texto, setTexto] = useState("");
   const [pregunta, setPregunta] = useState("");
   const [escuchando, setEscuchando] = useState(false);
@@ -100,7 +101,7 @@ export function Laboratorio({ conocimiento, sinonimos, sugerencias }: Props) {
     }
     const r = crearReconocimiento();
     if (!r) return;
-    r.lang = "es-CO";
+    r.lang = en ? "en-US" : "es-CO";
     r.interimResults = false;
     r.onresult = (e) => preguntar(e.results[0][0].transcript);
     r.onend = () => setEscuchando(false);
@@ -121,13 +122,13 @@ export function Laboratorio({ conocimiento, sinonimos, sugerencias }: Props) {
         className="flex items-center gap-2 rounded-full border border-panal bg-cera p-2 pl-5 shadow-[0_24px_40px_-34px_rgba(46,34,38,.5)] focus-within:border-jalea"
       >
         <label htmlFor="pregunta" className="sr-only">
-          Tu pregunta
+          {en ? "Your question" : "Tu pregunta"}
         </label>
         <input
           id="pregunta"
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
-          placeholder="Pregunta por una habilidad, un rol o un tipo de proyecto"
+          placeholder={en ? "Ask about a skill, a role or a type of project" : "Pregunta por una habilidad, un rol o un tipo de proyecto"}
           className="min-w-0 flex-1 bg-transparent py-2 text-reina placeholder:text-sello/80 focus:outline-none"
         />
         {conVoz && (
@@ -135,7 +136,7 @@ export function Laboratorio({ conocimiento, sinonimos, sugerencias }: Props) {
             type="button"
             onClick={dictar}
             aria-pressed={escuchando}
-            aria-label={escuchando ? "Dejar de escuchar" : "Preguntar con la voz"}
+            aria-label={escuchando ? (en ? "Stop listening" : "Dejar de escuchar") : en ? "Ask by voice" : "Preguntar con la voz"}
             className={clsx(
               "grid size-11 shrink-0 place-items-center rounded-full border transition-colors",
               escuchando ? "border-jalea bg-flor text-jalea" : "border-panal text-reina hover:border-nectar",
@@ -147,7 +148,7 @@ export function Laboratorio({ conocimiento, sinonimos, sugerencias }: Props) {
           </button>
         )}
         <button type="submit" className="shrink-0 rounded-full bg-reina px-5 py-3 text-sm text-cera transition-colors hover:bg-jalea">
-          Preguntar
+          {en ? "Ask" : "Preguntar"}
         </button>
       </form>
 
@@ -169,13 +170,14 @@ export function Laboratorio({ conocimiento, sinonimos, sugerencias }: Props) {
           <div className="flex flex-col gap-5 rounded-[24px] border border-panal bg-cera p-8 sm:flex-row sm:items-start">
             <IconoPanal icono="help" />
             <div>
-              <h2 className="text-2xl">No lo tengo en el portafolio</h2>
+              <h2 className="text-2xl">{en ? "It’s not in my portfolio" : "No lo tengo en el portafolio"}</h2>
               <p className="mt-2 max-w-xl leading-relaxed">
-                Sobre “{pregunta}” no encuentro nada en mis proyectos ni en mi trayectoria, y prefiero no adivinar. Si es
-                importante para tu equipo, escríbeme y lo hablamos.
+                {en
+                  ? `I can’t find anything about “${pregunta}” in my projects or experience, and I’d rather not guess. If it matters to your team, write to me and we’ll talk.`
+                  : `Sobre “${pregunta}” no encuentro nada en mis proyectos ni en mi trayectoria, y prefiero no adivinar. Si es importante para tu equipo, escríbeme y lo hablamos.`}
               </p>
               <Link href="/contacto" className="mt-4 inline-flex items-center gap-1 text-jalea hover:text-reina">
-                Ir a contacto
+                {en ? "Go to contact" : "Ir a contacto"}
                 <span className="material-symbols-outlined text-[18px]" aria-hidden>
                   arrow_forward
                 </span>
@@ -189,31 +191,32 @@ export function Laboratorio({ conocimiento, sinonimos, sugerencias }: Props) {
             <p className="font-[family-name:var(--font-prata)] text-2xl leading-snug text-reina md:text-3xl">
               {respuesta.habilidades.length > 0 ? (
                 <>
-                  Sí. Trabajo con <span className="enfasis">{respuesta.habilidades.slice(0, 4).map((h) => h.titulo).join(", ")}</span>
-                  {respuesta.experiencia.length + respuesta.proyectos.length > 0 && ", y aquí está dónde lo he aplicado."}
+                  {en ? "Yes. I work with " : "Sí. Trabajo con "}
+                  <span className="enfasis">{respuesta.habilidades.slice(0, 4).map((h) => h.titulo).join(", ")}</span>
+                  {respuesta.experiencia.length + respuesta.proyectos.length > 0 && (en ? ", and here’s where I’ve applied it." : ", y aquí está dónde lo he aplicado.")}
                 </>
               ) : (
-                <>Esto es lo que encontré en mi trabajo sobre “{pregunta}”.</>
+                <>{en ? `Here’s what I found in my work about “${pregunta}”.` : `Esto es lo que encontré en mi trabajo sobre “${pregunta}”.`}</>
               )}
             </p>
 
             <div className="grid gap-6 lg:grid-cols-2">
               {respuesta.experiencia.length > 0 && (
-                <Bloque titulo="En mi trayectoria" icono="work_history">
+                <Bloque titulo={en ? "In my experience" : "En mi trayectoria"} icono="work_history">
                   {respuesta.experiencia.map((e) => (
                     <Fila key={e.titulo} e={e} />
                   ))}
                 </Bloque>
               )}
               {respuesta.proyectos.length > 0 && (
-                <Bloque titulo="Proyectos" icono="hexagon">
+                <Bloque titulo={en ? "Projects" : "Proyectos"} icono="hexagon">
                   {respuesta.proyectos.map((e) => (
                     <Fila key={e.titulo} e={e} />
                   ))}
                 </Bloque>
               )}
               {respuesta.formacion.length > 0 && (
-                <Bloque titulo="Formación" icono="school">
+                <Bloque titulo={en ? "Education" : "Formación"} icono="school">
                   {respuesta.formacion.map((e) => (
                     <Fila key={e.titulo} e={e} />
                   ))}

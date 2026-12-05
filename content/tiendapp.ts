@@ -1,4 +1,6 @@
 // Caso TiendApp: plataforma y sus 5 productos. Textos tomados del sitio anterior, ajustados a primera persona.
+import type { Idioma } from "@/lib/idioma";
+import { productosEn, tiendappEn } from "./en/tiendapp";
 export type Funcion = { icono: string; titulo: string; texto: string };
 
 export type ProductoTiendApp = {
@@ -136,3 +138,26 @@ export const productos: ProductoTiendApp[] = [
     ],
   },
 ];
+
+// Caso y productos en el idioma pedido.
+export function tiendappDe(idioma: Idioma) {
+  if (idioma !== "en") return tiendapp;
+  return {
+    ...tiendapp,
+    ...tiendappEn,
+    responsabilidades: tiendapp.responsabilidades.map((r, i) => ({ ...r, ...tiendappEn.responsabilidades[i] })),
+  };
+}
+
+export function productosDe(idioma: Idioma): ProductoTiendApp[] {
+  if (idioma !== "en") return productos;
+  return productos.map((p, i) => {
+    const { alt, funciones, ...en } = productosEn[i];
+    return {
+      ...p,
+      ...en,
+      imagen: { ...p.imagen, alt },
+      funciones: p.funciones.map((f, k) => ({ ...f, ...funciones[k] })),
+    };
+  });
+}

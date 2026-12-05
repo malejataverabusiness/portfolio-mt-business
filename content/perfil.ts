@@ -1,4 +1,6 @@
 // Trayectoria, habilidades y formación. Fuente: CV maestro 2026 (rebranding/cv_es.html).
+import { mezclar, type Idioma } from "@/lib/idioma";
+import { bioEn, comunidadEn, educacionEn, experienciaEn, habilidadesEn, idiomasEn } from "./en/perfil";
 export const bio = [
   "Soy Design Engineer: investigo, diseño la interfaz, la construyo en código de producción y la comunico. Trabajo desde 2012 entre el diseño y el código, convirtiendo necesidades de negocio en productos digitales que la gente entiende y usa.",
   "He entregado más de 100 sitios y 20 aplicaciones para marcas como Samsung y Alpina, y lideré UI/UX y frontend de productos B2B y B2C en TiendApp. Vengo de la publicidad y la producción multimedia, por eso me importa tanto cómo se cuenta un producto como cómo funciona.",
@@ -125,3 +127,16 @@ export const idiomas = [
   { idioma: "Español", nivel: "Nativo" },
   { idioma: "Inglés", nivel: "Profesional (B2)" },
 ];
+
+// Todo el perfil en el idioma pedido.
+
+export function perfilDe(idioma: Idioma) {
+  return {
+    bio: idioma === "en" ? bioEn : bio,
+    experiencia: mezclar(idioma, experiencia, experienciaEn),
+    comunidad: mezclar(idioma, comunidad, comunidadEn),
+    habilidades: mezclar(idioma, habilidades, habilidadesEn as Partial<(typeof habilidades)[number]>[]),
+    educacion: mezclar(idioma, educacion, educacionEn),
+    idiomas: mezclar(idioma, idiomas, idiomasEn),
+  };
+}

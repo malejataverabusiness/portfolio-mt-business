@@ -1,8 +1,7 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { sitioUrl } from "@/lib/idioma";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mtblabs.com";
-
   return {
     rules: [
       {
@@ -24,6 +23,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${sitioUrl}/sitemap.xml`,
+    host: sitioUrl,
   };
 }
