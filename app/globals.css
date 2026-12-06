@@ -568,3 +568,39 @@ body {
 }
 @keyframes holo { 0%, 60% { background-position: 130% 0; } 90%, 100% { background-position: -30% 0; } }
 @keyframes holo-hover { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+
+/* Avatar que acompaña el scroll (components/sitio/AvatarCompania.tsx) */
+.avatar-cuerpo {
+  position: relative;
+  margin-right: max(8px, calc((100vw - 72rem) / 2 - 230px));
+  width: 210px;
+  height: min(62vh, 420px);
+}
+.avatar-flota { position: absolute; inset: 0; }
+.avatar-cuerpo .avatar-pose {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; object-position: bottom center;
+  filter: drop-shadow(0 14px 18px rgba(90, 58, 69, .16));
+}
+.avatar-pose { opacity: 0; transition: opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1); transform: translateY(8px) scale(.985); }
+.avatar-pose.is-activa { opacity: 1; transform: none; }
+.avatar-circulo {
+  position: relative; overflow: hidden;
+  width: 76px; height: 76px; margin: 0 16px 16px 0;
+  border-radius: 9999px; background: var(--flor);
+  box-shadow: inset 0 0 0 1px var(--panal), 0 8px 20px rgba(90, 58, 69, .14);
+}
+.avatar-circulo .avatar-pose {
+  position: absolute; left: 50%; top: -3%;
+  width: 250%; max-width: none; height: auto; translate: -50% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-flota { animation: avatar-respira 6s ease-in-out infinite; transform-origin: bottom center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-pose { transition: none; transform: none; }
+}
+@keyframes avatar-respira {
+  0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
+  50% { transform: translateY(-6px) rotate(-.6deg) scaleY(1.006); }
+}

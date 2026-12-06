@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Documento } from "@/components/raiz/Documento";
 import { Encabezado } from "@/components/sitio/Encabezado";
 import { Movimiento } from "@/components/sitio/Movimiento";
+import { AvatarCompania } from "@/components/sitio/AvatarCompania";
 import { Pie } from "@/components/sitio/Pie";
 import { esIdioma, idiomas, sitioUrl, t, type Idioma } from "@/lib/idioma";
 import { sitio } from "@/content/sitio";
@@ -86,6 +87,7 @@ export default async function SitioLayout({ children, params }: Props) {
         <main className="flex-1">{children}</main>
         <Pie idioma={idioma} />
         <Movimiento />
+        <AvatarCompania />
       </div>
     </Documento>
   );
