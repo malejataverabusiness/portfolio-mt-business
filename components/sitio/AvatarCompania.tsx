@@ -71,7 +71,8 @@ export function AvatarCompania() {
               height={1256}
               loading={p === pose ? "eager" : "lazy"}
               decoding="async"
-              className={`avatar-pose ${p === pose ? "is-activa" : ""}`}
+              data-pose={p}
+            className={`avatar-pose ${p === pose ? "is-activa" : ""}`}
             />
           ))}
         </div>
@@ -88,6 +89,7 @@ export function AvatarCompania() {
             height={1256}
             loading="lazy"
             decoding="async"
+            data-pose={p}
             className={`avatar-pose ${p === pose ? "is-activa" : ""}`}
           />
         ))}

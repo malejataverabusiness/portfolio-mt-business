@@ -604,3 +604,5 @@ body {
   0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
   50% { transform: translateY(-6px) rotate(-.6deg) scaleY(1.006); }
 }
+.avatar-circulo .avatar-pose[data-pose="trabajo"] { left: 72%; }
+.avatar-circulo .avatar-pose[data-pose="casos"] { left: 52%; }
