@@ -25,11 +25,11 @@ function poseDeRuta(ruta: string): Pose {
 
 export function AvatarCompania() {
   const ruta = usePathname();
-  const [pose, setPose] = useState<Pose>(() => poseDeRuta(ruta));
+  const [seccion, setSeccion] = useState<{ ruta: string; pose: Pose } | null>(null);
+  const pose: Pose = seccion?.ruta === ruta ? seccion.pose : poseDeRuta(ruta);
 
   useEffect(() => {
     const base = poseDeRuta(ruta);
-    setPose(base);
     const secciones = Array.from(document.querySelectorAll<HTMLElement>("main [data-avatar]"));
     if (!secciones.length) return;
 
@@ -38,17 +38,15 @@ export function AvatarCompania() {
       const linea = window.innerHeight * 0.45;
       let actual: Pose = base;
       for (const s of secciones) {
-        const caja = s.getBoundingClientRect();
-        if (caja.top <= linea && esPose(s.dataset.avatar)) actual = s.dataset.avatar;
+        if (s.getBoundingClientRect().top <= linea && esPose(s.dataset.avatar)) actual = s.dataset.avatar;
       }
-      setPose(actual);
+      setSeccion({ ruta, pose: actual });
     };
-    let marco = 0;
+    let marco = requestAnimationFrame(elegir);
     const alScroll = () => {
       cancelAnimationFrame(marco);
       marco = requestAnimationFrame(elegir);
     };
-    elegir();
     window.addEventListener("scroll", alScroll, { passive: true });
     window.addEventListener("resize", alScroll);
     return () => {
