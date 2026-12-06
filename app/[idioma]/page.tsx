@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { EscenaAvatar } from "@/components/sitio/EscenaAvatar";
+import { escena } from "@/content/escenas";
 import { Enlace as Link } from "@/components/sitio/Enlace";
 import { Boton } from "@/components/sitio/Boton";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
@@ -37,6 +39,7 @@ export default async function Inicio({ params }: Props) {
   return (
     <>
       <Heroe idioma={idioma} />
+      <EscenaAvatar {...escena("inicio", idioma)} />
       <div data-progreso className="relative">
         <VueloAbeja />
         <Empresas idioma={idioma} />
@@ -53,7 +56,7 @@ type I = { idioma: Idioma };
 
 function Heroe({ idioma }: I) {
   return (
-    <section data-avatar="inicio" className="relative overflow-hidden">
+    <section className="relative overflow-hidden">
       <div
         aria-hidden
         data-parallax="0.3"
@@ -185,7 +188,7 @@ function Empresas({ idioma }: I) {
     </div>
   );
   return (
-    <section data-avatar="trabajo" aria-labelledby="empresas" className="border-y border-panal">
+    <section aria-labelledby="empresas" className="border-y border-panal">
       <div className={`${contenedor} grid items-center gap-x-9 gap-y-3 py-6 md:grid-cols-[auto_1fr]`}>
         <h2 id="empresas" data-sin-rv className="!font-[family-name:var(--font-jost)] text-sm !font-light !text-sello">
           {t(idioma, "He trabajado con", "I’ve worked with")}
@@ -202,7 +205,7 @@ function Empresas({ idioma }: I) {
 function Destacados({ idioma }: I) {
   const destacados = trabajoDe(idioma).filter((p) => p.caso && p.imagen).slice(0, 3);
   return (
-    <section data-avatar="casos" id="trabajo" className={`${contenedor} scroll-mt-24 py-24 md:py-28`}>
+    <section id="trabajo" className={`${contenedor} scroll-mt-24 py-24 md:py-28`}>
       <div className="mb-11 flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 className="text-4xl leading-tight md:text-5xl">
@@ -230,7 +233,7 @@ function Destacados({ idioma }: I) {
 
 function Oficios({ idioma }: I) {
   return (
-    <section data-avatar="sobre-mi" data-progreso className="relative overflow-hidden bg-cera/60">
+    <section data-progreso className="relative overflow-hidden bg-cera/60">
       <PanalFondo />
       <div className={`${contenedor} relative border-t border-panal py-24 md:py-28`}>
         <h2 className="text-4xl md:text-5xl">
@@ -331,7 +334,7 @@ function Trayectoria({ idioma }: I) {
 
 function Hablemos({ idioma }: I) {
   return (
-    <section data-avatar="contacto" className={`${contenedor} pb-24 md:pb-28`}>
+    <section className={`${contenedor} pb-24 md:pb-28`}>
       <div className="relative overflow-hidden rounded-[28px] bg-reina px-6 py-16 text-cera md:px-16 md:py-20">
         <div className="relative grid gap-10 md:grid-cols-[1.2fr_.8fr] md:items-end">
           <div>

@@ -1,0 +1,181 @@
+"use client";
+
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { useRef } from "react";
+import { Abeja } from "./Abeja";
+
+// Escena por capas: María (muñeca 3D) fundida con el fondo y objetos que flotan alrededor.
+// La sección se queda fija mientras se hace scroll; los objetos salen desde detrás de ella,
+// cada uno a su velocidad, y al subir vuelven a su lugar (la animación va ligada al scroll).
+// Con "reducir movimiento" se ve la composición final, quieta.
+
+export type Objeto =
+  | { tipo: "icono"; icono: string; etiqueta?: string }
+  | { tipo: "tarjeta"; titulo: string; lineas?: number; icono?: string }
+  | { tipo: "chip"; texto: string; icono?: string }
+  | { tipo: "hexagono"; relleno?: boolean }
+  | { tipo: "colores" }
+  | { tipo: "abeja" }
+  | { tipo: "codigo"; texto: string };
+
+export type Capa = {
+  objeto: Objeto;
+  // Posición final, en % del escenario (centro del objeto).
+  x: number;
+  y: number;
+  // Más profundidad = se mueve más y se ve más grande/cerca.
+  profundidad: number;
+  giro?: number;
+  ancho?: number;
+};
+
+type Props = {
+  avatar: string;
+  alt: string;
+  capas: Capa[];
+  leyenda?: string;
+};
+
+export function EscenaAvatar({ avatar, alt, capas, leyenda }: Props) {
+  const zona = useRef<HTMLElement>(null);
+  const quieto = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: zona, offset: ["start end", "end start"] });
+  // Suaviza el scroll para que el movimiento se sienta como en Apple, sin saltos.
+  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+
+  const escala = useTransform(p, [0.15, 0.5, 0.85], [0.94, 1, 1.03]);
+  const subir = useTransform(p, [0.15, 0.5, 0.85], [40, 0, -30]);
+  const halo = useTransform(p, [0.15, 0.5], [0.4, 1]);
+
+  return (
+    <section ref={zona} aria-label={alt} className="escena-avatar relative h-[180vh] md:h-[210vh]">
+      <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
+        <div className="relative aspect-[4/5] h-[86dvh] max-h-[880px] max-w-[94vw] md:aspect-[16/11] md:h-[82dvh]">
+          {/* Halo suave detrás: funde la figura con el fondo del sitio */}
+          <motion.div aria-hidden style={quieto ? undefined : { opacity: halo }} className="escena-halo absolute inset-0" />
+
+          {capas
+            .filter((c) => c.profundidad < 0)
+            .map((c, i) => (
+              <CapaFlotante key={`a${i}`} capa={c} p={p} quieto={!!quieto} indice={i} />
+            ))}
+
+          <motion.div
+            style={quieto ? undefined : { scale: escala, y: subir }}
+            className="absolute inset-x-0 bottom-0 mx-auto h-full w-full md:w-[62%]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={avatar} alt={alt} className="escena-figura size-full object-contain object-bottom" draggable={false} />
+          </motion.div>
+
+          {capas
+            .filter((c) => c.profundidad >= 0)
+            .map((c, i) => (
+              <CapaFlotante key={`d${i}`} capa={c} p={p} quieto={!!quieto} indice={i + 3} />
+            ))}
+
+          {leyenda && <p className="escena-leyenda absolute bottom-6 left-0 right-0 text-center">{leyenda}</p>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CapaFlotante({ capa, p, quieto, indice }: { capa: Capa; p: MotionValue<number>; quieto: boolean; indice: number }) {
+  const prof = capa.profundidad;
+  const fuerza = 0.6 + Math.abs(prof);
+  // Empiezan juntos detrás de la figura (centro) y salen a su lugar; luego siguen derivando.
+  const dx = 50 - capa.x;
+  const dy = 55 - capa.y;
+  const x = useTransform(p, [0.12, 0.48, 0.9], [`${dx * 1.6}%`, "0%", `${-dx * 0.25 * fuerza}%`]);
+  const y = useTransform(p, [0.12, 0.48, 0.9], [`${dy * 1.6}%`, "0%", `${-28 * fuerza}%`]);
+  const escala = useTransform(p, [0.12, 0.48], [0.4, 1]);
+  const opacidad = useTransform(p, [0.12, 0.3], [0, 1]);
+  const giro = useTransform(p, [0.12, 0.48, 0.9], [(capa.giro ?? 0) - 24, capa.giro ?? 0, (capa.giro ?? 0) + 10 * Math.sign(prof || 1)]);
+
+  return (
+    <motion.div
+      className="absolute"
+      style={{
+        left: `${capa.x}%`,
+        top: `${capa.y}%`,
+        width: capa.ancho ? `${capa.ancho}%` : undefined,
+        translateX: "-50%",
+        translateY: "-50%",
+        zIndex: prof < 0 ? 0 : 2,
+        filter: prof < 0 ? `blur(${Math.min(3, -prof * 1.5)}px)` : undefined,
+        ...(quieto ? { rotate: capa.giro ?? 0 } : { x, y, scale: escala, opacity: opacidad, rotate: giro }),
+      }}
+    >
+      <div className="escena-flota" style={{ animationDelay: `${-indice * 0.9}s`, animationDuration: `${5 + (indice % 3)}s` }}>
+        <Pieza objeto={capa.objeto} />
+      </div>
+    </motion.div>
+  );
+}
+
+function Pieza({ objeto }: { objeto: Objeto }) {
+  switch (objeto.tipo) {
+    case "icono":
+      return (
+        <span className="escena-hex">
+          <span className="material-symbols-outlined" aria-hidden>
+            {objeto.icono}
+          </span>
+          {objeto.etiqueta && <span className="sr-only">{objeto.etiqueta}</span>}
+        </span>
+      );
+    case "tarjeta":
+      return (
+        <div className="escena-vidrio escena-tarjeta">
+          <p className="flex items-center gap-2 text-sm text-reina">
+            {objeto.icono && (
+              <span className="material-symbols-outlined text-[18px]" aria-hidden>
+                {objeto.icono}
+              </span>
+            )}
+            {objeto.titulo}
+          </p>
+          {Array.from({ length: objeto.lineas ?? 3 }).map((_, i) => (
+            <i key={i} className="mt-2 block h-2 rounded-full bg-flor" style={{ width: `${92 - i * 18}%` }} />
+          ))}
+        </div>
+      );
+    case "chip":
+      return (
+        <span className="escena-vidrio escena-chip">
+          {objeto.icono && (
+            <span className="material-symbols-outlined text-[18px]" aria-hidden>
+              {objeto.icono}
+            </span>
+          )}
+          {objeto.texto}
+        </span>
+      );
+    case "hexagono":
+      return (
+        <svg viewBox="0 0 100 115" className="w-16 md:w-20" aria-hidden>
+          <path
+            d="M50 2 L97 29 L97 86 L50 113 L3 86 L3 29 Z"
+            fill={objeto.relleno ? "var(--flor)" : "none"}
+            stroke="var(--sello)"
+            strokeOpacity=".5"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      );
+    case "colores":
+      return (
+        <span className="escena-vidrio flex gap-2 rounded-full p-2">
+          {["#F9EFF1", "#EFDCE1", "#F49CBB", "#7A5A66", "#5A3A45"].map((c) => (
+            <i key={c} className="block size-5 rounded-full ring-1 ring-black/5" style={{ background: c }} />
+          ))}
+        </span>
+      );
+    case "abeja":
+      return <Abeja className="block w-14 drop-shadow-[0_6px_10px_rgba(46,34,38,.18)] md:w-16" />;
+    case "codigo":
+      return <code className="escena-vidrio escena-chip font-mono text-[13px]">{objeto.texto}</code>;
+  }
+}

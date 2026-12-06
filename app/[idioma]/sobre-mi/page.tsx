@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { EscenaAvatar } from "@/components/sitio/EscenaAvatar";
+import { escena } from "@/content/escenas";
 import Image from "next/image";
 import { Boton } from "@/components/sitio/Boton";
 import { contenedor } from "@/components/sitio/Caso";
@@ -66,6 +68,7 @@ export default async function SobreMi({ params }: Props) {
           />
         </div>
       </section>
+      <EscenaAvatar {...escena("sobre-mi", idioma)} />
 
 
       <section id="trayectoria" className={`${contenedor} scroll-mt-24 py-20`}>
