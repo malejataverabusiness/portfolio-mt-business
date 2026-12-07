@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { EscenaAvatar } from "@/components/sitio/EscenaAvatar";
+import { escena } from "@/content/escenas";
 import { IndiceTrabajo } from "@/components/sitio/IndiceTrabajo";
 import { conPortadaDe, tiposDe } from "@/content/trabajo";
 import { esIdioma, meta, t, type Idioma } from "@/lib/idioma";
@@ -37,6 +39,9 @@ export default async function Trabajo({ params }: Props) {
           "The full case studies come first, where I walk through the process from start to finish. Below is the archive: websites, brands and pieces that show the craft.",
         )}
       </p>
+      <div className="-mx-4 md:-mx-8">
+        <EscenaAvatar {...escena("trabajo", idioma)} />
+      </div>
       <div className="mt-12">
         <IndiceTrabajo proyectos={conPortadaDe(idioma)} tipos={tiposDe(idioma)} />
       </div>

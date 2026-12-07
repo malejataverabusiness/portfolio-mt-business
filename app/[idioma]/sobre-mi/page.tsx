@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { EscenaAvatar } from "@/components/sitio/EscenaAvatar";
+import { escena } from "@/content/escenas";
 import { Boton } from "@/components/sitio/Boton";
 import { contenedor } from "@/components/sitio/Caso";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
 import { TrayectoriaCompleta } from "@/components/sitio/Trayectoria";
 import { perfilDe } from "@/content/perfil";
 import { esIdioma, meta, t, type Idioma } from "@/lib/idioma";
-import { sitio } from "@/content/sitio";
 
 type Props = { params: Promise<{ idioma: string }> };
 
@@ -29,7 +29,8 @@ export default async function SobreMi({ params }: Props) {
   const { bio, comunidad, educacion, habilidades, idiomas } = perfilDe(idioma);
   return (
     <>
-      <section className={`${contenedor} grid gap-12 pb-16 pt-16 md:grid-cols-[1.25fr_.75fr] md:items-center md:pt-20`}>
+      <EscenaAvatar {...escena("sobre-mi", idioma)} />
+      <section className={`${contenedor} pb-16 pt-4`}>
         <div>
           <p className="etiqueta">{t(idioma, "Sobre mí", "About")}</p>
           <h1 className="mt-5 text-[40px] leading-[1.08] md:text-6xl">
@@ -53,17 +54,6 @@ export default async function SobreMi({ params }: Props) {
             <Boton href="/contacto">{t(idioma, "Hablemos", "Let’s talk")}</Boton>
             <Boton href="/cv" variante="secundario">{t(idioma, "Ver CV", "See résumé")}</Boton>
           </div>
-        </div>
-        <div className="mx-auto w-full max-w-[340px]">
-          {/* PENDIENTE: foto retrato definitiva */}
-          <Image
-            src="/sitio/maria-arco.jpg"
-            alt={sitio.nombre}
-            width={640}
-            height={840}
-            priority
-            className="aspect-[38/50] w-full rounded-t-[190px] rounded-b-[22px] border border-panal object-cover"
-          />
         </div>
       </section>
 

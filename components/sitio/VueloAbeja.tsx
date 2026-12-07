@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 import { Abeja } from "./Abeja";
 
-// La abeja reina vuela por una ruta suave mientras se hace scroll y deja un rastro punteado.
-// Va dentro de un contenedor con data-progreso (Movimiento le da el avance).
-const RUTA = "M 955 8 C 990 90, 995 180, 975 260 S 935 460, 960 560 S 820 672, 620 668 S 260 650, 30 676";
+// La abeja reina vuela por el margen derecho mientras se hace scroll y deja un rastro punteado.
+// Siempre está a la altura de la mitad de la pantalla: aparece cuando su zona se ve y nunca se adelanta.
+const RUTA = "M 950 6 C 995 110, 905 220, 950 330 S 995 520, 935 600 S 885 676, 915 694";
 
 export function VueloAbeja() {
   const capa = useRef<HTMLDivElement>(null);
@@ -14,30 +14,54 @@ export function VueloAbeja() {
   const abeja = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const contenedor = capa.current?.closest<HTMLElement>("[data-progreso]");
     const camino = ruta.current;
-    if (!contenedor || !camino || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const caja = capa.current;
+    if (!caja || !camino || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const largo = camino.getTotalLength();
+    // Tabla largo -> altura, para ubicar la abeja según la altura visible en pantalla.
+    const muestras = Array.from({ length: 241 }, (_, i) => {
+      const l = (largo * i) / 240;
+      return { l, y: camino.getPointAtLength(l).y };
+    });
+    let pendiente = false;
 
-    const pintar = (p: number) => {
-      const k = Math.min(1, Math.max(0, (p - 0.02) / 0.85));
-      const a = camino.getPointAtLength(largo * k);
-      const b = camino.getPointAtLength(Math.min(largo, largo * k + 4));
-      const caja = capa.current!.getBoundingClientRect();
-      // Ángulo en pantalla (la ruta se estira con el contenedor). La abeja mira hacia arriba en la imagen.
-      const dx = ((b.x - a.x) / 1000) * caja.width;
-      const dy = ((b.y - a.y) / 700) * caja.height;
-      const giro = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+    const pintar = () => {
+      pendiente = false;
+      const r = caja.getBoundingClientRect();
+      const objetivo = ((window.innerHeight * 0.5 - r.top) / r.height) * 700;
       const el = abeja.current!;
+      if (objetivo < 6 || objetivo > 694) {
+        el.style.opacity = "0";
+        rastro.current!.style.strokeDashoffset = objetivo < 6 ? "1" : "0";
+        return;
+      }
+      let m = muestras.find((x) => x.y >= objetivo) ?? muestras[muestras.length - 1];
+      if (!m) m = muestras[0];
+      const k = m.l / largo;
+      const a = camino.getPointAtLength(m.l);
+      const b = camino.getPointAtLength(Math.min(largo, m.l + 4));
+      const dx = ((b.x - a.x) / 1000) * r.width;
+      const dy = ((b.y - a.y) / 700) * r.height;
+      const giro = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
       el.style.left = `${a.x / 10}%`;
       el.style.top = `${(a.y / 700) * 100}%`;
       el.style.rotate = `${giro.toFixed(1)}deg`;
-      el.style.opacity = k <= 0 || k >= 1 ? "0" : "1";
+      el.style.opacity = "1";
       rastro.current!.style.strokeDashoffset = String(1 - k);
     };
-    const alProgreso = (e: Event) => pintar((e as CustomEvent<number>).detail);
-    contenedor.addEventListener("progreso", alProgreso);
-    return () => contenedor.removeEventListener("progreso", alProgreso);
+    const alMover = () => {
+      if (!pendiente) {
+        pendiente = true;
+        requestAnimationFrame(pintar);
+      }
+    };
+    pintar();
+    window.addEventListener("scroll", alMover, { passive: true });
+    window.addEventListener("resize", alMover);
+    return () => {
+      window.removeEventListener("scroll", alMover);
+      window.removeEventListener("resize", alMover);
+    };
   }, []);
 
   return (

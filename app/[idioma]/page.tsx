@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { EscenaAvatar } from "@/components/sitio/EscenaAvatar";
+import { escena } from "@/content/escenas";
 import { Enlace as Link } from "@/components/sitio/Enlace";
 import { Boton } from "@/components/sitio/Boton";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
@@ -44,6 +46,7 @@ export default async function Inicio({ params }: Props) {
       </div>
       <Oficios idioma={idioma} />
       <Trayectoria idioma={idioma} />
+      <EscenaAvatar {...escena("inicio", idioma)} />
       <Hablemos idioma={idioma} />
     </>
   );
@@ -147,14 +150,13 @@ function Retrato({ idioma }: I) {
           maskComposite: "exclude",
         }}
       />
-      {/* PENDIENTE: foto retrato definitiva */}
-      <Image
-        src="/sitio/maria-arco.jpg"
+            <Image
+        src="/sitio/maria-avatar.webp"
         alt="María Alejandra Tavera"
-        width={640}
-        height={840}
+        width={1136}
+        height={1408}
         priority
-        className="aspect-[38/50] w-full rounded-t-[190px] rounded-b-[22px] object-cover"
+        className="aspect-[38/50] w-full rounded-t-[190px] rounded-b-[22px] object-cover object-top"
       />
       {/* Ventana de código en vidrio oscuro */}
       <div data-parallax="0.12" className="absolute left-3 bottom-8 w-[230px] rounded-2xl border border-white/15 bg-[rgba(46,34,38,.78)] p-4 text-[12.5px] leading-relaxed text-[#f3e6ea] shadow-[0_24px_40px_-24px_rgba(46,34,38,.7)] backdrop-blur-md sm:-left-14 sm:bottom-10 sm:w-[280px]">

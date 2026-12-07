@@ -63,7 +63,7 @@ export default async function SitioLayout({ children, params }: Props) {
       "Design Engineer in Medellín, Colombia. UX/UI product design, frontend development and brand content since 2012.",
     ),
     url: sitioUrl,
-    image: `${sitioUrl}/sitio/maria-arco.jpg`,
+    image: `${sitioUrl}/sitio/maria-avatar.webp`,
     address: { "@type": "PostalAddress", addressLocality: "Medellín", addressCountry: "CO" },
     knowsLanguage: ["es", "en"],
     knowsAbout: ["UX/UI design", "Product design", "Design systems", "Frontend development", "React", "Next.js", "TypeScript", "WordPress", "Brand identity", "Digital marketing"],

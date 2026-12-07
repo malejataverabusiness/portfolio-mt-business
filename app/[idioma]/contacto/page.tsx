@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { EscenaAvatar } from "@/components/sitio/EscenaAvatar";
+import { escena } from "@/content/escenas";
+import { FormularioContacto } from "@/components/sitio/FormularioContacto";
 import { Enlace as Link } from "@/components/sitio/Enlace";
 import { contenedor, Pendiente } from "@/components/sitio/Caso";
 import { CopiarCorreo } from "@/components/sitio/CopiarCorreo";
@@ -82,6 +85,7 @@ export default async function Contacto({ params }: Props) {
       </h1>
       <p className="subtitulo mt-5">{t(idioma, "Desde Medellín, 100% remoto", "From Medellín, 100% remote")}</p>
 
+
       <div className="mt-14 grid gap-6 lg:grid-cols-2">
         <div className="relative overflow-hidden rounded-[24px] bg-reina p-8 text-cera md:p-10">
           <IconoPanal icono="calendar_month" fondo="negativo" />
@@ -122,6 +126,12 @@ export default async function Contacto({ params }: Props) {
           </div>
         </div>
       </div>
+
+      <div className="-mx-4 md:-mx-8">
+        <EscenaAvatar {...escena("contacto", idioma)} />
+      </div>
+
+      <FormularioContacto idioma={idioma} correo={sitio.correo} />
 
       <div className="mt-24 grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
         <div>

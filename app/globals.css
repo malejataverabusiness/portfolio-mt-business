@@ -568,3 +568,80 @@ body {
 }
 @keyframes holo { 0%, 60% { background-position: 130% 0; } 90%, 100% { background-position: -30% 0; } }
 @keyframes holo-hover { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+
+/* Escena por capas con el avatar (components/sitio/EscenaAvatar.tsx) */
+.escena-halo {
+  background: radial-gradient(48% 52% at 50% 50%, rgba(244, 156, 187, .14), rgba(244, 156, 187, 0) 72%);
+}
+.escena-figura {
+  /* Se funde con el fondo: desvanecido largo y suave abajo (curva tipo ease) y a los lados */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,.92) 66%, rgba(0,0,0,.72) 74%, rgba(0,0,0,.45) 82%, rgba(0,0,0,.2) 90%, rgba(0,0,0,.05) 96%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+          mask-image:
+    linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,.92) 66%, rgba(0,0,0,.72) 74%, rgba(0,0,0,.45) 82%, rgba(0,0,0,.2) 90%, rgba(0,0,0,.05) 96%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+  user-select: none;
+}
+/* Imágenes de cuerpo completo: no necesitan desvanecido, solo una sombra suave en el piso */
+.escena-figura.is-completa { -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 18px 24px rgba(90, 58, 69, .14)); }
+.escena-vidrio {
+  background: rgba(253, 248, 249, .62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+          backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 18px 40px rgba(90, 58, 69, .12);
+  color: var(--reina);
+}
+.escena-tarjeta { width: clamp(150px, 16vw, 230px); border-radius: 18px; padding: 14px 16px 16px; }
+.escena-chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border-radius: 9999px; padding: 8px 14px; font-size: 14px; }
+.escena-hex {
+  display: grid; place-items: center;
+  width: clamp(52px, 5vw, 72px); aspect-ratio: 100 / 115;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(160deg, var(--cera), var(--flor));
+  color: var(--reina);
+  box-shadow: 0 10px 24px rgba(90, 58, 69, .14);
+}
+.escena-hex .material-symbols-outlined { font-size: clamp(22px, 2.2vw, 30px); }
+.escena-leyenda { font-family: var(--font-italiana); font-size: 24px; color: var(--sello); }
+@media (prefers-reduced-motion: no-preference) {
+  .escena-flota { animation: escena-flotar 6s ease-in-out infinite; }
+}
+@keyframes escena-flotar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+.escena-pixeles i {
+  position: absolute; width: clamp(10px, 1.1vw, 16px); aspect-ratio: 1;
+  background: linear-gradient(135deg, #f6c6d7, #efe3f2 45%, #e9d6ee 60%, #fbe3ea);
+  background-size: 200% 200%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6);
+  opacity: .7;
+}
+.escena-pixeles i.is-nectar { background-image: linear-gradient(135deg, #f49cbb, #f6c6d7 50%, #efe3f2); opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .escena-pixeles i { animation: pixel-holo 5.5s ease-in-out infinite; }
+}
+@keyframes pixel-holo {
+  0%, 100% { background-position: 0% 0%; opacity: .25; transform: scale(.85); }
+  50% { background-position: 100% 100%; opacity: .85; transform: scale(1); }
+}
+.escena-panel { width: clamp(170px, 17vw, 250px); border-radius: 20px; padding: 14px 16px 16px; border: 1px solid rgba(244, 156, 187, .35); }
+.escena-panel-hex {
+  display: grid; place-items: center; flex: none; width: 28px; aspect-ratio: 100 / 115;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: linear-gradient(160deg, var(--cera), var(--flor)); color: var(--reina);
+}
+.escena-panel-hex .material-symbols-outlined { font-size: 16px; }
+.escena-objeto { filter: drop-shadow(0 22px 28px rgba(90, 58, 69, .18)); user-select: none; }
+/* El avatar "respira": leve balanceo continuo, además del movimiento con el scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .escena-figura[data-vive] { transform-origin: 50% 100%; animation: avatar-respira 5.2s ease-in-out infinite; }
+}
+@keyframes avatar-respira {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  30% { transform: translateY(-4px) rotate(-.35deg) scale(1.006); }
+  65% { transform: translateY(-2px) rotate(.3deg) scale(1.003); }
+}
