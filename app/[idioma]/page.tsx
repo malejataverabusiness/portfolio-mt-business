@@ -204,7 +204,7 @@ function Empresas({ idioma }: I) {
 function Destacados({ idioma }: I) {
   const destacados = trabajoDe(idioma).filter((p) => p.caso && p.imagen).slice(0, 3);
   return (
-    <section id="trabajo" className={`${contenedor} scroll-mt-24 py-24 md:py-28`}>
+    <section id="trabajo" className={`${contenedor} scroll-mt-24 py-16 md:py-28`}>
       <div className="mb-11 flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 className="text-4xl leading-tight md:text-5xl">
@@ -234,7 +234,7 @@ function Oficios({ idioma }: I) {
   return (
     <section data-progreso className="relative overflow-hidden bg-cera/60">
       <PanalFondo />
-      <div className={`${contenedor} relative border-t border-panal py-24 md:py-28`}>
+      <div className={`${contenedor} relative border-t border-panal py-16 md:py-28`}>
         <h2 className="text-4xl md:text-5xl">
           {t(idioma, "Una sola persona, ", "One person, ")}
           <span className="enfasis">{t(idioma, "tres", "three")}</span>
@@ -277,7 +277,7 @@ function PanalFondo() {
 
 function Trayectoria({ idioma }: I) {
   return (
-    <section data-progreso className={`${contenedor} py-24 md:py-28`}>
+    <section data-progreso className={`${contenedor} py-16 md:py-28`}>
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 className="text-4xl md:text-5xl">
@@ -333,7 +333,7 @@ function Trayectoria({ idioma }: I) {
 
 function Hablemos({ idioma }: I) {
   return (
-    <section className={`${contenedor} pb-24 md:pb-28`}>
+    <section className={`${contenedor} pb-16 md:pb-28`}>
       <div className="relative overflow-hidden rounded-[28px] bg-reina px-6 py-16 text-cera md:px-16 md:py-20">
         <div className="relative grid gap-10 md:grid-cols-[1.2fr_.8fr] md:items-end">
           <div>

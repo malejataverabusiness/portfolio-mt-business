@@ -30,27 +30,47 @@ export default async function SobreMi({ params }: Props) {
   return (
     <>
       <EscenaAvatar {...escena("sobre-mi", idioma)} />
-      <section className={`${contenedor} pb-16 pt-4`}>
-        <div>
-          <p className="etiqueta">{t(idioma, "Sobre mí", "About")}</p>
-          <h1 className="mt-5 text-[40px] leading-[1.08] md:text-6xl">
-            {t(
-              idioma,
-              <>
-                Del <span className="enfasis">porqué</span> al código
-              </>,
-              <>
-                From the <span className="enfasis">why</span> to the code
-              </>,
-            )}
-          </h1>
-          <p className="subtitulo mt-5">{t(idioma, "Diseño, código e historia en la misma colmena", "Design, code and story in the same hive")}</p>
-          <div className="mt-8 grid max-w-2xl gap-5 text-lg leading-relaxed">
-            {bio.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+      {/* Intro en dos columnas: título y botones a la izquierda, historia y datos a la derecha.
+          En celular se lee en orden: título, historia, datos, botones. */}
+      <section className={`${contenedor} pb-14 pt-2 md:pb-20`}>
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
+          <div className="lg:col-span-5 lg:row-start-1">
+            <p className="etiqueta">{t(idioma, "Sobre mí", "About")}</p>
+            <h1 className="mt-5 text-[40px] leading-[1.08] md:text-6xl">
+              {t(
+                idioma,
+                <>
+                  Del <span className="enfasis">porqué</span> al código
+                </>,
+                <>
+                  From the <span className="enfasis">why</span> to the code
+                </>,
+              )}
+            </h1>
+            <p className="subtitulo mt-5">{t(idioma, "Diseño, código e historia en la misma colmena", "Design, code and story in the same hive")}</p>
           </div>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-panal lg:pl-12 lg:pt-10">
+            <div className="grid gap-5 text-lg leading-relaxed">
+              {bio.map((p, n) => (
+                <p key={p} className={n === 0 ? "text-xl leading-relaxed text-reina" : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
+            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-panal pt-6">
+              {[
+                ["10+", t(idioma, "Años de oficio", "Years of craft")],
+                ["100+", t(idioma, "Sitios entregados", "Websites delivered")],
+                ["20+", t(idioma, "Aplicaciones", "Apps")],
+              ].map(([valor, etiqueta]) => (
+                <div key={valor} className="flex flex-col-reverse gap-1">
+                  <dt className="text-[13px] leading-snug text-sello">{etiqueta}</dt>
+                  <dd className="text-3xl text-reina md:text-4xl" style={{ fontFamily: "var(--font-titulo)" }}>{valor}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="flex flex-wrap gap-4 lg:col-span-5 lg:row-start-2 lg:self-end">
             <Boton href="/contacto">{t(idioma, "Hablemos", "Let’s talk")}</Boton>
             <Boton href="/cv" variante="secundario">{t(idioma, "Ver CV", "See résumé")}</Boton>
           </div>
@@ -58,32 +78,38 @@ export default async function SobreMi({ params }: Props) {
       </section>
 
 
-      <section id="trayectoria" className={`${contenedor} scroll-mt-24 py-20`}>
-        <p className="etiqueta">{t(idioma, "Trayectoria", "Experience")}</p>
-        <h2 className="mt-4 text-4xl md:text-5xl">
-          {t(
-            idioma,
-            <>
-              Desde 2012 <span className="enfasis">construyendo</span>
-            </>,
-            <>
-              <span className="enfasis">Building</span> since 2012
-            </>,
-          )}
-        </h2>
-        <div className="mt-12">
-          <TrayectoriaCompleta idioma={idioma} />
+      <section id="trayectoria" className={`${contenedor} scroll-mt-24 py-14 md:py-20`}>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <p className="etiqueta">{t(idioma, "Trayectoria", "Experience")}</p>
+              <h2 className="mt-4 text-4xl md:text-5xl">
+                {t(
+                  idioma,
+                  <>
+                    Desde 2012 <span className="enfasis">construyendo</span>
+                  </>,
+                  <>
+                    <span className="enfasis">Building</span> since 2012
+                  </>,
+                )}
+              </h2>
+            </div>
+          </div>
+          <div className="lg:col-span-8">
+            <TrayectoriaCompleta idioma={idioma} />
+          </div>
         </div>
       </section>
 
       <section className="bg-cera/60">
-        <div className={`${contenedor} border-t border-panal py-20`}>
+        <div className={`${contenedor} border-t border-panal py-14 md:py-20`}>
           <p className="etiqueta">{t(idioma, "Habilidades", "Skills")}</p>
           <h2 className="mt-4 text-4xl md:text-5xl">
             {t(idioma, "Lo que traigo a la ", "What I bring to the ")}
             <span className="enfasis">{t(idioma, "colmena", "hive")}</span>
           </h2>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-3">
             {habilidades.map((h) => (
               <li key={h.icono} className="rounded-[20px] border border-panal bg-cera p-6">
                 <IconoPanal icono={h.icono} />
@@ -99,7 +125,7 @@ export default async function SobreMi({ params }: Props) {
         </div>
       </section>
 
-      <section className={`${contenedor} grid gap-14 py-20 lg:grid-cols-2`}>
+      <section className={`${contenedor} grid gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-14`}>
         <div>
           <p className="etiqueta">{t(idioma, "Comunidad y liderazgo", "Community and leadership")}</p>
           <ul className="mt-6 grid gap-5">
