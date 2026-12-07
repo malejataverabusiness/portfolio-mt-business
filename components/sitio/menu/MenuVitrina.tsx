@@ -136,7 +136,7 @@ export function MenuVitrina({ total }: { total: number }) {
                     <Link href={a.href} className="group flex items-center justify-between py-4 font-[family-name:var(--font-prata)] text-xl text-reina">
                       {t(idioma, a.nombre.es, a.nombre.en)}
                       <span className="material-symbols-outlined text-[18px] text-sello transition-transform group-hover:translate-x-1 group-hover:text-reina" aria-hidden>
-                        {a.externo ? "north_east" : "arrow_forward"}
+                        {a.externo ? "arrow_outward" : "arrow_forward"}
                       </span>
                     </Link>
                   </li>

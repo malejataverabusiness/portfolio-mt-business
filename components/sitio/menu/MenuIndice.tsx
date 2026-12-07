@@ -126,7 +126,7 @@ export function MenuIndice() {
                 <li key={a.href} className="border-b border-panal">
                   <Link href={a.href} className="flex items-center justify-between py-3 text-reina hover:text-jalea">
                     {t(idioma, a.nombre.es, a.nombre.en)}
-                    <span className="material-symbols-outlined text-[17px] text-sello" aria-hidden>{a.externo ? "north_east" : "arrow_forward"}</span>
+                    <span className="material-symbols-outlined text-[17px] text-sello" aria-hidden>{a.externo ? "arrow_outward" : "arrow_forward"}</span>
                   </Link>
                 </li>
               ))}
