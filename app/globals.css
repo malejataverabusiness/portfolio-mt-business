@@ -569,6 +569,14 @@ body {
 @keyframes holo { 0%, 60% { background-position: 130% 0; } 90%, 100% { background-position: -30% 0; } }
 @keyframes holo-hover { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 
+/* Responsive: una grilla sin columnas declaradas crea una columna "auto" que crece hasta el
+   ancho de su contenido más largo (un correo, una etiqueta en una línea) y se sale de la pantalla.
+   Por defecto, una sola columna que nunca pasa del ancho disponible. Las clases grid-cols-* de
+   Tailwind (capa utilities) siguen mandando. */
+@layer base {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Escena por capas con el avatar (components/sitio/EscenaAvatar.tsx) */
 .escena-halo {
   background: radial-gradient(48% 52% at 50% 50%, rgba(244, 156, 187, .14), rgba(244, 156, 187, 0) 72%);

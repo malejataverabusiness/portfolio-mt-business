@@ -334,7 +334,7 @@ function Trayectoria({ idioma }: I) {
 function Hablemos({ idioma }: I) {
   return (
     <section className={`${contenedor} pb-16 md:pb-28`}>
-      <div className="relative overflow-hidden rounded-[28px] bg-reina px-6 py-16 text-cera md:px-16 md:py-20">
+      <div className="relative overflow-hidden rounded-[28px] bg-reina px-5 py-12 text-cera sm:px-6 sm:py-16 md:px-16 md:py-20">
         <div className="relative grid gap-10 md:grid-cols-[1.2fr_.8fr] md:items-end">
           <div>
             <h2 className="text-[30px] leading-tight !text-cera sm:text-4xl md:text-5xl">
@@ -357,12 +357,12 @@ function Hablemos({ idioma }: I) {
             </Link>
             <a
               href={`mailto:${sitio.correo}`}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-cera transition hover:border-nectar"
+              className="inline-flex min-w-0 items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-3.5 text-[14px] text-cera transition hover:border-nectar sm:px-6 sm:text-base"
             >
-              <span className="material-symbols-outlined text-[20px]" aria-hidden>
+              <span className="material-symbols-outlined shrink-0 text-[20px]" aria-hidden>
                 mail
               </span>
-              {sitio.correo}
+              <span className="min-w-0 truncate">{sitio.correo}</span>
             </a>
           </div>
         </div>
