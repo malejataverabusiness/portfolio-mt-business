@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 // El cotizador no aparece en el menú; se llega desde Contacto. Usa la marca 2027 vía .cotizador.
 export default function CotizarLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Documento lang="es">
+    <Documento lang="es" todosLosIconos>
       <div className="cotizador relative flex min-h-screen w-full flex-col">{children}</div>
     </Documento>
   );
