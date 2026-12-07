@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EscenaAvatar } from "@/components/sitio/EscenaAvatar";
 import { escena } from "@/content/escenas";
+import { Abeja } from "@/components/sitio/Abeja";
 import { Boton } from "@/components/sitio/Boton";
 import { contenedor } from "@/components/sitio/Caso";
 import { IconoPanal } from "@/components/sitio/IconoPanal";
@@ -77,6 +78,56 @@ export default async function SobreMi({ params }: Props) {
         </div>
       </section>
 
+      <section id="nombre" className="scroll-mt-24">
+        <div className={`${contenedor} grid gap-12 border-t border-panal py-20 lg:grid-cols-[1fr_auto] lg:items-center`}>
+          <div>
+            <p className="etiqueta">{t(idioma, "Por qué mtb labs", "Why mtb labs")}</p>
+            <h2 className="mt-4 text-4xl md:text-5xl">
+              {t(
+                idioma,
+                <>
+                  Dilo en voz alta: em·ti·<span className="enfasis">bee</span>
+                </>,
+                <>
+                  Say it out loud: em·ti·<span className="enfasis">bee</span>
+                </>,
+              )}
+            </h2>
+            <p className="subtitulo mt-5">{t(idioma, "Mi nombre, con una abeja escondida", "My name, with a bee hidden inside")}</p>
+            <div className="mt-8 grid max-w-2xl gap-5 text-lg leading-relaxed">
+              {t(
+                idioma,
+                <>
+                  <p>
+                    Hace años esta marca nació como MT Business, y la B era de <em>business</em>. Un día la dije en inglés y
+                    escuché otra cosa: em-ti-bee. <em>Bee</em>, abeja. Desde entonces mtb es María Tavera + bee.
+                  </p>
+                  <p>
+                    La abeja no está de adorno: investiga antes de construir, trabaja con orden y deja todo mejor de lo que
+                    lo encontró. Labs es el laboratorio donde pruebo, mido y vuelvo a intentar. Una sola persona, con
+                    método de colmena.
+                  </p>
+                </>,
+                <>
+                  <p>
+                    Years ago this brand started as MT Business, and the B stood for <em>business</em>. One day I said it
+                    out loud in English and heard something else: em-ti-bee. A bee. Since then, mtb has meant María
+                    Tavera + bee.
+                  </p>
+                  <p>
+                    The bee isn’t decoration: it researches before it builds, works with order and leaves everything
+                    better than it found it. Labs is the lab where I test, measure and try again. One person, working
+                    like a hive.
+                  </p>
+                </>,
+              )}
+            </div>
+          </div>
+          <div aria-hidden className="hidden w-36 shrink-0 lg:block">
+            <Abeja className="relative w-full" />
+          </div>
+        </div>
+      </section>
 
       <section id="trayectoria" className={`${contenedor} scroll-mt-24 py-14 md:py-20`}>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
