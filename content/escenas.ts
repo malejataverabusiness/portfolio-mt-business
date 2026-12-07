@@ -20,7 +20,6 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
         alt: t(idioma, "María saludando", "María waving hello"),
         leyenda: t(idioma, "Hola, soy María", "Hi, I’m María"),
         capas: [
-          { objeto: { tipo: "imagen", src: obj("macbook"), ancho: 360 }, x: 80, y: 30, profundidad: 0.5, giro: -6 },
           { objeto: { tipo: "panel", titulo: "UX/UI", icono: "design_services", items: [t(idioma, "Investigación", "Research"), "Wireframes", t(idioma, "Prototipos", "Prototypes")] }, x: 15, y: 30, profundidad: 0.6, giro: -4 },
           { objeto: { tipo: "panel", titulo: "Frontend", icono: "code", items: ["React · Next.js", "TypeScript · JavaScript", "HTML · CSS · PHP"] }, x: 84, y: 72, profundidad: 0.7, giro: 4 },
           { objeto: { tipo: "panel", titulo: t(idioma, "Contenido", "Content"), icono: "movie", items: ["Reels", t(idioma, "Carruseles", "Carousels"), t(idioma, "Marca", "Branding")] }, x: 13, y: 76, profundidad: 0.4, giro: 3 },
@@ -40,8 +39,7 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
           { objeto: { tipo: "panel", titulo: t(idioma, "2 · Cera", "2 · Wax"), detalle: t(idioma, "Diseño", "I design"), icono: "dashboard", items: ["Wireframes", "UI · Design system"] }, x: 86, y: 30, profundidad: 0.7, giro: 5 },
           { objeto: { tipo: "panel", titulo: t(idioma, "3 · Miel", "3 · Honey"), detalle: t(idioma, "Construyo", "I build"), icono: "code", items: ["React · Next.js", t(idioma, "Accesible y rápido", "Accessible and fast")] }, x: 66, y: 64, profundidad: 0.4, giro: -3 },
           { objeto: { tipo: "panel", titulo: t(idioma, "4 · Danza", "4 · Dance"), detalle: t(idioma, "Cuento", "I tell"), icono: "campaign", items: [t(idioma, "Caso y contenido", "Case and content")] }, x: 88, y: 78, profundidad: 0.6, giro: 4 },
-          { objeto: { tipo: "imagen", src: obj("macbook"), ancho: 300 }, x: 16, y: 22, profundidad: -0.5, giro: 8 },
-          { objeto: { tipo: "imagen", src: obj("boligrafo"), ancho: 170 }, x: 52, y: 92, profundidad: 0.3, giro: -10 },
+          { objeto: { tipo: "imagen", src: obj("boligrafo"), ancho: 170 }, x: 11, y: 48, profundidad: 0.3, giro: -10 },
         ],
       };
     case "casos":
@@ -54,7 +52,6 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
           { objeto: { tipo: "chip", texto: "Santuario", icono: "spa" }, x: 14, y: 24, profundidad: 0.6, giro: -4 },
           { objeto: { tipo: "chip", texto: "TiendApp", icono: "storefront" }, x: 86, y: 22, profundidad: 0.5, giro: 5 },
           { objeto: { tipo: "chip", texto: "Petite Driver", icono: "directions_car" }, x: 84, y: 70, profundidad: 0.7, giro: -3 },
-          { objeto: { tipo: "imagen", src: obj("macbook"), ancho: 320 }, x: 16, y: 66, profundidad: 0.4, giro: 4 },
         ],
       };
     case "sobre-mi":
@@ -81,7 +78,6 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
         capas: [
           { objeto: { tipo: "panel", titulo: t(idioma, "Agenda", "Book a call"), icono: "calendar_month", items: [t(idioma, "Videollamada", "Video call"), "Cal.com"] }, x: 15, y: 28, profundidad: 0.6, giro: -4 },
           { objeto: { tipo: "panel", titulo: t(idioma, "Escríbeme", "Write to me"), icono: "mail", items: [t(idioma, "Formulario o correo", "Form or email"), t(idioma, "Respondo en menos de 24 h", "I reply within 24 h")] }, x: 85, y: 30, profundidad: 0.7, giro: 5 },
-          { objeto: { tipo: "imagen", src: obj("macbook"), ancho: 320 }, x: 84, y: 74, profundidad: 0.4, giro: -5 },
           { objeto: { tipo: "abeja" }, x: 20, y: 72, profundidad: 0.4, giro: 16 },
           { objeto: { tipo: "imagen", src: obj("perla"), ancho: 40 }, x: 50, y: 6, profundidad: -0.8, giro: 4 },
         ],
