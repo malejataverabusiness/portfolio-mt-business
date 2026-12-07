@@ -39,10 +39,11 @@ type Props = {
   foco?: number;
   alt: string;
   capas: Capa[];
+  // Ya no se muestra (a María no le gustan textos bajo la imagen); se conserva por compatibilidad.
   leyenda?: string;
 };
 
-export function EscenaAvatar({ avatar, foco = 50, alt, capas, leyenda }: Props) {
+export function EscenaAvatar({ avatar, foco = 50, alt, capas }: Props) {
   const zona = useRef<HTMLElement>(null);
   const quieto = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: zona, offset: ["start end", "end start"] });
@@ -85,7 +86,6 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, leyenda }: Props) 
               <CapaFlotante key={`d${i}`} capa={c} p={p} quieto={!!quieto} indice={i + 3} />
             ))}
 
-          {leyenda && <p className="escena-leyenda absolute bottom-6 left-0 right-0 text-center">{leyenda}</p>}
         </div>
       </div>
     </section>
