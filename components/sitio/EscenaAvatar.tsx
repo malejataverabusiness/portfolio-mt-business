@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 import { Abeja } from "./Abeja";
 
@@ -56,11 +56,26 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, completa }: Props)
   const subir = useTransform(p, [0, 0.2, 0.95], [30, 0, -24]);
   const halo = useTransform(p, [0, 0.2], [0.4, 1]);
   const pixelesY = useTransform(p, [0, 1], ["6%", "-10%"]);
+  // Mouse: cada capa se corre un poco según su profundidad (efecto de profundidad al mover el cursor).
+  const mxBase = useMotionValue(0);
+  const myBase = useMotionValue(0);
+  const mx = useSpring(mxBase, { stiffness: 120, damping: 18 });
+  const my = useSpring(myBase, { stiffness: 120, damping: 18 });
+  const mover = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (quieto || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mxBase.set(((e.clientX - r.left) / r.width - 0.5) * 2);
+    myBase.set(((e.clientY - r.top) / r.height - 0.5) * 2);
+  };
+  const soltar = () => {
+    mxBase.set(0);
+    myBase.set(0);
+  };
 
   return (
     <section ref={zona} aria-label={alt} className="escena-avatar relative h-[115vh] md:h-[125vh]">
       <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
-        <div className="relative aspect-[4/5] w-[94vw] max-w-[520px] md:aspect-[16/9] md:w-[min(92vw,1280px,140dvh)] md:max-w-none">
+        <div onPointerMove={mover} onPointerLeave={soltar} className="relative aspect-[4/5] w-[94vw] max-w-[520px] md:aspect-[16/9] md:w-[min(92vw,1280px,140dvh)] md:max-w-none">
           {/* Halo suave detrás: funde la figura con el fondo del sitio */}
           <motion.div aria-hidden style={quieto ? undefined : { opacity: halo }} className="escena-halo absolute inset-0" />
 
@@ -71,7 +86,7 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, completa }: Props)
           {capas
             .filter((c) => c.profundidad < 0)
             .map((c, i) => (
-              <CapaFlotante key={`a${i}`} capa={c} p={p} quieto={!!quieto} indice={i} />
+              <CapaFlotante key={`a${i}`} capa={c} p={p} mx={mx} my={my} quieto={!!quieto} indice={i} />
             ))}
 
           <motion.div
@@ -101,7 +116,7 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, completa }: Props)
           {capas
             .filter((c) => c.profundidad >= 0)
             .map((c, i) => (
-              <CapaFlotante key={`d${i}`} capa={c} p={p} quieto={!!quieto} indice={i + 3} />
+              <CapaFlotante key={`d${i}`} capa={c} p={p} mx={mx} my={my} quieto={!!quieto} indice={i + 3} />
             ))}
 
         </div>
@@ -110,7 +125,10 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, completa }: Props)
   );
 }
 
-function CapaFlotante({ capa, p, quieto, indice }: { capa: Capa; p: MotionValue<number>; quieto: boolean; indice: number }) {
+function CapaFlotante({ capa, p, mx, my, quieto, indice }: { capa: Capa; p: MotionValue<number>; mx: MotionValue<number>; my: MotionValue<number>; quieto: boolean; indice: number }) {
+  const cerca = 10 + Math.abs(capa.profundidad) * 18;
+  const ratonX = useTransform(mx, (v) => v * cerca * Math.sign(capa.profundidad || 1));
+  const ratonY = useTransform(my, (v) => v * cerca * 0.7 * Math.sign(capa.profundidad || 1));
   const prof = capa.profundidad;
   const fuerza = 0.6 + Math.abs(prof);
   // Empiezan juntos detrás de la figura (centro) y salen a su lugar; luego siguen derivando.
@@ -137,9 +155,18 @@ function CapaFlotante({ capa, p, quieto, indice }: { capa: Capa; p: MotionValue<
         ...(quieto ? { rotate: capa.giro ?? 0 } : { x, y, scale: escala, opacity: opacidad, rotate: giro }),
       }}
     >
-      <div className="escena-flota" style={{ animationDelay: `${-indice * 0.9}s`, animationDuration: `${5 + (indice % 3)}s` }}>
-        <Pieza objeto={capa.objeto} />
-      </div>
+      <motion.div style={quieto ? undefined : { x: ratonX, y: ratonY }}>
+        <div className="escena-flota" style={{ animationDelay: `${-indice * 0.9}s`, animationDuration: `${5 + (indice % 3)}s` }}>
+          {/* Al pasar el mouse: se acerca, gira un poco y rebota */}
+          <motion.div
+            whileHover={quieto ? undefined : { scale: 1.08, rotate: (indice % 2 ? 1 : -1) * 4, y: -6 }}
+            transition={{ type: "spring", stiffness: 300, damping: 14 }}
+            className="escena-reactivo"
+          >
+            <Pieza objeto={capa.objeto} />
+          </motion.div>
+        </div>
+      </motion.div>
     </motion.div>
   );
 }

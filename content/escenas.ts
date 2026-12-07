@@ -62,7 +62,7 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
         alt: t(idioma, "María con un frasco de miel", "María holding a jar of honey"),
         leyenda: t(idioma, "Desde 2012", "Since 2012"),
         capas: [
-          { objeto: { tipo: "panel", titulo: t(idioma, "Formación", "Education"), icono: "school", items: ["SENA · 2014", "U. Luis Amigó · 2021", "EAFIT · 2022", t(idioma, "Análisis de datos · en curso", "Data analysis · in progress")] }, x: 16, y: 34, profundidad: 0.6, giro: -3 },
+          { objeto: { tipo: "panel", titulo: t(idioma, "Formación", "Education"), icono: "school", items: [t(idioma, "SENA · Multimedia 2014", "SENA · Multimedia 2014"), t(idioma, "U. Luis Amigó · Publicidad 2021", "U. Luis Amigó · Advertising 2021"), t(idioma, "U. EAFIT · Marketing Digital 2022", "U. EAFIT · Digital Marketing 2022"), t(idioma, "U. EAFIT · Análisis de datos en curso", "U. EAFIT · Data analysis, in progress"), t(idioma, "DevOps · en curso", "DevOps · in progress")] }, x: 16, y: 34, profundidad: 0.6, giro: -3 },
           { objeto: { tipo: "panel", titulo: t(idioma, "Oficios", "Crafts"), icono: "hive", items: ["UX/UI", "Frontend", t(idioma, "Diseño gráfico", "Graphic design"), "Marketing", t(idioma, "Audiovisual", "Video")] }, x: 85, y: 40, profundidad: 0.5, giro: 4 },
           { objeto: { tipo: "imagen", src: obj("brazalete"), ancho: 130 }, x: 22, y: 78, profundidad: 0.4, giro: -12 },
           { objeto: { tipo: "imagen", src: obj("perla"), ancho: 46 }, x: 80, y: 80, profundidad: 0.3, giro: 8 },

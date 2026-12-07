@@ -39,7 +39,6 @@ export default async function Inicio({ params }: Props) {
   return (
     <>
       <Heroe idioma={idioma} />
-      <EscenaAvatar {...escena("inicio", idioma)} />
       <div data-progreso className="relative">
         <VueloAbeja />
         <Empresas idioma={idioma} />
@@ -47,6 +46,7 @@ export default async function Inicio({ params }: Props) {
       </div>
       <Oficios idioma={idioma} />
       <Trayectoria idioma={idioma} />
+      <EscenaAvatar {...escena("inicio", idioma)} />
       <Hablemos idioma={idioma} />
     </>
   );
