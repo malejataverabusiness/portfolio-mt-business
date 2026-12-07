@@ -73,8 +73,10 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, completa }: Props)
   };
 
   return (
-    <section ref={zona} aria-label={alt} className="escena-avatar relative h-[115vh] md:h-[125vh]">
-      <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
+    // Antes la escena se quedaba fija 115–125vh y dejaba mucho vacío arriba y abajo (sobre todo en celular).
+    // Ahora ocupa solo su propio alto; la animación sigue ligada al scroll mientras pasa por la pantalla.
+    <section ref={zona} aria-label={alt} className="escena-avatar relative overflow-hidden py-2 md:py-6">
+      <div className="flex items-center justify-center">
         <div onPointerMove={mover} onPointerLeave={soltar} className="relative aspect-[4/5] w-[94vw] max-w-[520px] md:aspect-[16/9] md:w-[min(92vw,1280px,140dvh)] md:max-w-none">
           {/* Halo suave detrás: funde la figura con el fondo del sitio */}
           <motion.div aria-hidden style={quieto ? undefined : { opacity: halo }} className="escena-halo absolute inset-0" />

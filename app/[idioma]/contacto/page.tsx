@@ -77,7 +77,7 @@ export default async function Contacto({ params }: Props) {
   const idioma: Idioma = esIdioma(i) ? i : "es";
   const preguntas = idioma === "en" ? preguntasEn : preguntasEs;
   return (
-    <section className={`${contenedor} pb-24 pt-16 md:pt-20`}>
+    <section className={`${contenedor} pb-16 pt-10 md:pb-24 md:pt-20`}>
       <p className="etiqueta">{t(idioma, "Contacto", "Contact")}</p>
       <h1 className="mt-5 max-w-3xl text-[40px] leading-[1.08] md:text-6xl">
         {t(idioma, "Hablemos de lo que estás ", "Let’s talk about what you’re ")}
@@ -133,7 +133,7 @@ export default async function Contacto({ params }: Props) {
 
       <FormularioContacto idioma={idioma} correo={sitio.correo} />
 
-      <div className="mt-24 grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+      <div className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-[.7fr_1.3fr]">
         <div>
           <p className="etiqueta">{t(idioma, "Preguntas frecuentes", "FAQ")}</p>
           <h2 className="mt-4 text-4xl">

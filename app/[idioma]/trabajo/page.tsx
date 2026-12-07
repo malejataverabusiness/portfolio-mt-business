@@ -24,7 +24,7 @@ export default async function Trabajo({ params }: Props) {
   const { idioma: i } = await params;
   const idioma: Idioma = esIdioma(i) ? i : "es";
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 pb-24 pt-16 md:px-8 md:pt-20">
+    <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-10 md:px-8 md:pb-24 md:pt-20">
       <p className="etiqueta">{t(idioma, "Trabajo", "Work")}</p>
       <h1 className="mt-5 max-w-3xl text-[40px] leading-[1.08] md:text-6xl">
         {t(idioma, "Más de 10 años de ", "More than 10 years of ")}
@@ -42,7 +42,7 @@ export default async function Trabajo({ params }: Props) {
       <div className="-mx-4 md:-mx-8">
         <EscenaAvatar {...escena("trabajo", idioma)} />
       </div>
-      <div className="mt-12">
+      <div className="mt-6 md:mt-12">
         <IndiceTrabajo proyectos={conPortadaDe(idioma)} tipos={tiposDe(idioma)} />
       </div>
     </section>
