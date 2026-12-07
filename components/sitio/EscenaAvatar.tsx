@@ -43,18 +43,23 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, leyenda }: Props) 
   const quieto = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: zona, offset: ["start end", "end start"] });
   // Suaviza el scroll para que el movimiento se sienta como en Apple, sin saltos.
-  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+  const p = useSpring(scrollYProgress, { stiffness: 180, damping: 30, mass: 0.3 });
 
-  const escala = useTransform(p, [0.15, 0.5, 0.85], [0.94, 1, 1.03]);
-  const subir = useTransform(p, [0.15, 0.5, 0.85], [40, 0, -30]);
-  const halo = useTransform(p, [0.15, 0.5], [0.4, 1]);
+  const escala = useTransform(p, [0.04, 0.3, 0.95], [0.95, 1, 1.03]);
+  const subir = useTransform(p, [0.04, 0.3, 0.95], [30, 0, -24]);
+  const halo = useTransform(p, [0.04, 0.3], [0.4, 1]);
+  const pixelesY = useTransform(p, [0, 1], ["6%", "-10%"]);
 
   return (
-    <section ref={zona} aria-label={alt} className="escena-avatar relative h-[180vh] md:h-[210vh]">
+    <section ref={zona} aria-label={alt} className="escena-avatar relative h-[135vh] md:h-[150vh]">
       <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
         <div className="relative aspect-[4/5] w-[94vw] max-w-[520px] md:aspect-[16/9] md:w-[min(92vw,1280px,140dvh)] md:max-w-none">
           {/* Halo suave detrás: funde la figura con el fondo del sitio */}
           <motion.div aria-hidden style={quieto ? undefined : { opacity: halo }} className="escena-halo absolute inset-0" />
+
+          <motion.div aria-hidden style={quieto ? undefined : { y: pixelesY }} className="absolute inset-0">
+            <PixelesHolo />
+          </motion.div>
 
           {capas
             .filter((c) => c.profundidad < 0)
@@ -89,11 +94,11 @@ function CapaFlotante({ capa, p, quieto, indice }: { capa: Capa; p: MotionValue<
   // Empiezan juntos detrás de la figura (centro) y salen a su lugar; luego siguen derivando.
   const dx = 50 - capa.x;
   const dy = 55 - capa.y;
-  const x = useTransform(p, [0.12, 0.48, 0.9], [`${dx * 1.6}%`, "0%", `${-dx * 0.25 * fuerza}%`]);
-  const y = useTransform(p, [0.12, 0.48, 0.9], [`${dy * 1.6}%`, "0%", `${-28 * fuerza}%`]);
-  const escala = useTransform(p, [0.12, 0.48], [0.4, 1]);
-  const opacidad = useTransform(p, [0.12, 0.3], [0, 1]);
-  const giro = useTransform(p, [0.12, 0.48, 0.9], [(capa.giro ?? 0) - 24, capa.giro ?? 0, (capa.giro ?? 0) + 10 * Math.sign(prof || 1)]);
+  const x = useTransform(p, [0.04, 0.3, 0.95], [`${dx * 1.6}%`, "0%", `${-dx * 0.25 * fuerza}%`]);
+  const y = useTransform(p, [0.04, 0.3, 0.95], [`${dy * 1.6}%`, "0%", `${-28 * fuerza}%`]);
+  const escala = useTransform(p, [0.04, 0.3], [0.4, 1]);
+  const opacidad = useTransform(p, [0.04, 0.16], [0, 1]);
+  const giro = useTransform(p, [0.04, 0.3, 0.95], [(capa.giro ?? 0) - 24, capa.giro ?? 0, (capa.giro ?? 0) + 10 * Math.sign(prof || 1)]);
 
   return (
     <motion.div
@@ -180,4 +185,31 @@ function Pieza({ objeto }: { objeto: Objeto }) {
     case "codigo":
       return <code className="escena-vidrio escena-chip font-mono text-[13px]">{objeto.texto}</code>;
   }
+}
+
+// Cuadritos holográficos del fondo del sitio: titilan detrás de la escena.
+const PATRON = [
+  "..xx.n....xx..",
+  ".x.nx......x.n",
+  "x.n........xx.",
+  ".x..........x.",
+  "..n........n..",
+  ".x..........x.",
+];
+function PixelesHolo() {
+  return (
+    <div className="escena-pixeles absolute inset-[4%_2%_18%]">
+      {PATRON.flatMap((fila, y) =>
+        fila.split("").map((c, x) =>
+          c === "." ? null : (
+            <i
+              key={`${x}-${y}`}
+              className={c === "n" ? "is-nectar" : undefined}
+              style={{ left: `${(x / (fila.length - 1)) * 100}%`, top: `${(y / (PATRON.length - 1)) * 100}%`, animationDelay: `${-((x * 7 + y * 13) % 11) * 0.45}s` }}
+            />
+          ),
+        ),
+      )}
+    </div>
+  );
 }

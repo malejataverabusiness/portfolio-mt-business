@@ -610,3 +610,18 @@ body {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-10px) rotate(1.5deg); }
 }
+.escena-pixeles i {
+  position: absolute; width: clamp(10px, 1.1vw, 16px); aspect-ratio: 1;
+  background: linear-gradient(135deg, #f6c6d7, #efe3f2 45%, #e9d6ee 60%, #fbe3ea);
+  background-size: 200% 200%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6);
+  opacity: .7;
+}
+.escena-pixeles i.is-nectar { background-image: linear-gradient(135deg, #f49cbb, #f6c6d7 50%, #efe3f2); opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .escena-pixeles i { animation: pixel-holo 5.5s ease-in-out infinite; }
+}
+@keyframes pixel-holo {
+  0%, 100% { background-position: 0% 0%; opacity: .25; transform: scale(.85); }
+  50% { background-position: 100% 100%; opacity: .85; transform: scale(1); }
+}
