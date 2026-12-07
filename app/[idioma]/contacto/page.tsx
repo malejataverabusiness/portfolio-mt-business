@@ -127,7 +127,7 @@ export default async function Contacto({ params }: Props) {
         </div>
       </div>
 
-      <div className="-mx-4 md:-mx-8">
+      <div className="-mx-4 mt-10 md:-mx-8 md:mt-14">
         <EscenaAvatar {...escena("contacto", idioma)} />
       </div>
 

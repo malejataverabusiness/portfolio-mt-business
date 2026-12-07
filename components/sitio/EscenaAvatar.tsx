@@ -75,7 +75,7 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, completa }: Props)
   return (
     // Antes la escena se quedaba fija 115–125vh y dejaba mucho vacío arriba y abajo (sobre todo en celular).
     // Ahora ocupa solo su propio alto; la animación sigue ligada al scroll mientras pasa por la pantalla.
-    <section ref={zona} aria-label={alt} className="escena-avatar relative overflow-hidden py-2 md:py-6">
+    <section ref={zona} aria-label={alt} className="escena-avatar relative overflow-hidden py-4 md:py-6">
       <div className="flex items-center justify-center">
         <div onPointerMove={mover} onPointerLeave={soltar} className="relative aspect-[4/5] w-[94vw] max-w-[520px] md:aspect-[16/9] md:w-[min(92vw,1280px,140dvh)] md:max-w-none">
           {/* Halo suave detrás: funde la figura con el fondo del sitio */}
@@ -143,16 +143,23 @@ function CapaFlotante({ capa, p, mx, my, quieto, indice }: { capa: Capa; p: Moti
   const giro = useTransform(p, [0.02, 0.2, 0.95], [(capa.giro ?? 0) - 24, capa.giro ?? 0, (capa.giro ?? 0) + 10 * Math.sign(prof || 1)]);
 
   return (
+    // Posición: en escritorio, centrada en (x, y). En celular se pega al borde más cercano
+    // para no tapar la cara (ver .escena-capa en globals.css). Los paneles y tarjetas no salen en celular.
+    <div
+      className={["panel", "tarjeta", "codigo"].includes(capa.objeto.tipo) ? "escena-capa absolute hidden md:block" : "escena-capa absolute"}
+      style={
+        {
+          "--x": `${capa.x}%`,
+          "--xm": capa.x < 50 ? "3%" : "97%",
+          "--txm": capa.x < 50 ? "0%" : "-100%",
+          top: `${capa.y}%`,
+          width: capa.ancho ? `${capa.ancho}%` : undefined,
+          zIndex: prof < 0 ? 0 : 2,
+        } as React.CSSProperties
+      }
+    >
     <motion.div
-      // En celular los paneles de texto taparían la cara: ahí solo flotan los objetos.
-      className={capa.objeto.tipo === "panel" ? "absolute hidden md:block" : "absolute"}
       style={{
-        left: `${capa.x}%`,
-        top: `${capa.y}%`,
-        width: capa.ancho ? `${capa.ancho}%` : undefined,
-        translateX: "-50%",
-        translateY: "-50%",
-        zIndex: prof < 0 ? 0 : 2,
         filter: prof < 0 ? `blur(${Math.min(3, -prof * 1.5)}px)` : undefined,
         ...(quieto ? { rotate: capa.giro ?? 0 } : { x, y, scale: escala, opacity: opacidad, rotate: giro }),
       }}
@@ -170,6 +177,7 @@ function CapaFlotante({ capa, p, mx, my, quieto, indice }: { capa: Capa; p: Moti
         </div>
       </motion.div>
     </motion.div>
+    </div>
   );
 }
 

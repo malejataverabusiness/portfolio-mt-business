@@ -16,7 +16,7 @@ export function TarjetaProyecto({ p, compacta = false }: { p: Proyecto; compacta
   return (
     <Link
       href={p.href}
-      className={`group flex h-full flex-col overflow-hidden rounded-[22px] ${fila ? "max-sm:flex-row max-sm:rounded-[18px]" : ""} border border-panal bg-cera transition-[border-color,box-shadow] duration-300 hover:border-nectar hover:shadow-[0_30px_50px_-40px_rgba(46,34,38,.6)]`}
+      className={`group flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] ${fila ? "max-sm:flex-row max-sm:rounded-[18px]" : ""} border border-panal bg-cera transition-[border-color,box-shadow] duration-300 hover:border-nectar hover:shadow-[0_30px_50px_-40px_rgba(46,34,38,.6)]`}
     >
       <div className={`relative ${fila ? "max-sm:w-[38%] max-sm:shrink-0" : ""}`}>
         {p.imagen ? (
@@ -38,8 +38,8 @@ export function TarjetaProyecto({ p, compacta = false }: { p: Proyecto; compacta
         )}
       </div>
       <div className={`flex min-w-0 flex-1 flex-col p-6 pt-5 ${fila ? "max-sm:p-4" : ""}`}>
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="etiqueta truncate !text-[11px]">{p.categoria}</p>
+        <div className="flex min-w-0 items-baseline justify-between gap-3">
+          <p className="etiqueta min-w-0 truncate !text-[11px]">{p.categoria}</p>
           {p.anio && <span className="etiqueta shrink-0 !text-[11px] tabular-nums">{p.anio}</span>}
         </div>
         <h3 className={`mt-2 line-clamp-2 leading-snug ${fila ? "text-[19px] sm:text-[22px]" : "text-[22px]"}`}>{p.nombre}</h3>
