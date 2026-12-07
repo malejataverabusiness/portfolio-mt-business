@@ -30,6 +30,20 @@ export function MenuVitrina({ total }: { total: number }) {
     return () => window.removeEventListener("keydown", esc);
   }, []);
 
+  // Cierra todo al elegir un enlace (también si es la misma página o un ancla).
+  const cerrar = () => {
+    if (espera.current) clearTimeout(espera.current);
+    setAbierto(null);
+    setMovil(false);
+  };
+  useEffect(() => {
+    document.documentElement.style.overflow = movil ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [movil]);
+  const enlaceDe = (a: { href: string; hrefEn?: string }) => (idioma === "en" && a.hrefEn ? a.hrefEn : a.href);
+
   const abrir = (href: string | null) => {
     if (espera.current) clearTimeout(espera.current);
     espera.current = setTimeout(() => setAbierto(href), href ? 90 : 160);
@@ -40,7 +54,7 @@ export function MenuVitrina({ total }: { total: number }) {
     <header className="sticky top-0 z-30" onMouseLeave={() => abrir(null)}>
       <div className="relative z-10 border-b border-panal bg-petalo/90 backdrop-blur">
         <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-6 px-4 md:px-8">
-          <Link href="/" aria-label={t(idioma, "mtb labs, inicio", "mtb labs, home")} className="shrink-0">
+          <Link href="/" onClick={cerrar} aria-label={t(idioma, "mtb labs, inicio", "mtb labs, home")} className="shrink-0">
             <Image src="/marca/palabra-tinta.svg" alt="mtb labs" width={118} height={42} priority />
           </Link>
           <nav aria-label={t(idioma, "Principal", "Main")} className="hidden md:block">
@@ -51,6 +65,7 @@ export function MenuVitrina({ total }: { total: number }) {
                   <li key={s.href} onMouseEnter={() => abrir(s.href)}>
                     <Link
                       href={s.href}
+                      onClick={cerrar}
                       aria-expanded={abierto === s.href}
                       onFocus={() => setAbierto(s.href)}
                       className={clsx(
@@ -72,7 +87,9 @@ export function MenuVitrina({ total }: { total: number }) {
           <div className="flex items-center gap-3">
             <SelectorIdioma compacto />
             <div className="hidden sm:block">
-              <Boton href="/contacto">{t(idioma, "Hablemos", "Let’s talk")}</Boton>
+              <span onClick={cerrar}>
+                <Boton href="/contacto">{t(idioma, "Hablemos", "Let’s talk")}</Boton>
+              </span>
             </div>
             <button
               type="button"
@@ -104,7 +121,7 @@ export function MenuVitrina({ total }: { total: number }) {
               <p className="mt-3 font-[family-name:var(--font-italiana)] text-[26px] leading-snug text-reina">
                 {t(idioma, seccion.descripcion.es, seccion.descripcion.en)}
               </p>
-              <Link href={seccion.href} className="group mt-auto inline-flex items-center gap-2 pt-6 text-[15px] text-reina">
+              <Link href={seccion.href} onClick={cerrar} className="group mt-auto inline-flex items-center gap-2 pt-6 text-[15px] text-reina">
                 <span className="border-b border-panal pb-0.5 group-hover:border-nectar">
                   {seccion.href === "/trabajo" ? t(idioma, `Ver los ${total} proyectos`, `See all ${total} projects`) : t(idioma, "Ir a la página", "Go to page")}
                 </span>
@@ -116,7 +133,7 @@ export function MenuVitrina({ total }: { total: number }) {
               <ul className="grid grid-cols-3 gap-5">
                 {casosMenu.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/trabajo/${c.slug}`} className="group block">
+                    <Link href={`/trabajo/${c.slug}`} onClick={cerrar} className="group block">
                       <span className="block overflow-hidden rounded-[14px] border border-panal bg-flor">
                         <Image src={c.src} alt="" width={480} height={300} className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                       </span>
@@ -133,7 +150,7 @@ export function MenuVitrina({ total }: { total: number }) {
               <ul className="grid grid-cols-2 gap-x-10 gap-y-1 self-start">
                 {seccion.atajos.map((a) => (
                   <li key={a.href} className="border-b border-panal">
-                    <Link href={a.href} className="group flex items-center justify-between py-4 font-[family-name:var(--font-prata)] text-xl text-reina">
+                    <Link href={enlaceDe(a)} onClick={cerrar} className="group flex items-center justify-between py-4 font-[family-name:var(--font-prata)] text-xl text-reina">
                       {t(idioma, a.nombre.es, a.nombre.en)}
                       <span className="material-symbols-outlined text-[18px] text-sello transition-transform group-hover:translate-x-1 group-hover:text-reina" aria-hidden>
                         {a.externo ? "arrow_outward" : "arrow_forward"}
@@ -157,11 +174,15 @@ export function MenuVitrina({ total }: { total: number }) {
                 {t(idioma, s.nombre.es, s.nombre.en)}
                 <span className="material-symbols-outlined text-sello transition-transform group-open:rotate-180" aria-hidden>expand_more</span>
               </summary>
+              <Link href={s.href} onClick={cerrar} className="-mt-2 mb-3 inline-flex items-center gap-1.5 text-[15px] text-reina">
+                {s.href === "/trabajo" ? t(idioma, `Ver los ${total} proyectos`, `See all ${total} projects`) : t(idioma, "Ir a la página", "Go to page")}
+                <span className="material-symbols-outlined text-[17px]" aria-hidden>arrow_forward</span>
+              </Link>
               {s.href === "/trabajo" ? (
-                <ul className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-5">
+                <ul className="flex snap-x gap-3 overflow-x-auto pb-5">
                   {casosMenu.map((c) => (
                     <li key={c.slug} className="w-[62%] shrink-0 snap-start">
-                      <Link href={`/trabajo/${c.slug}`}>
+                      <Link href={`/trabajo/${c.slug}`} onClick={cerrar}>
                         <Image src={c.src} alt="" width={320} height={200} className="aspect-[16/10] w-full rounded-xl border border-panal object-cover" />
                         <span className="mt-2 block text-[15px] text-reina">{c.nombre}</span>
                       </Link>
@@ -172,14 +193,14 @@ export function MenuVitrina({ total }: { total: number }) {
                 <ul className="pb-4">
                   {s.atajos.map((a) => (
                     <li key={a.href}>
-                      <Link href={a.href} className="block py-2 text-sello">{t(idioma, a.nombre.es, a.nombre.en)}</Link>
+                      <Link href={enlaceDe(a)} onClick={cerrar} className="block py-2 text-sello">{t(idioma, a.nombre.es, a.nombre.en)}</Link>
                     </li>
                   ))}
                 </ul>
               )}
             </details>
           ))}
-          <Link href="/contacto" className="mt-8 block rounded-full bg-reina py-3.5 text-center text-cera">
+          <Link href="/contacto" onClick={cerrar} className="mt-8 block rounded-full bg-reina py-3.5 text-center text-cera">
             {t(idioma, "Hablemos", "Let’s talk")}
           </Link>
         </div>

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Documento } from "@/components/raiz/Documento";
 import { Encabezado } from "@/components/sitio/Encabezado";
-import { MenuPrueba } from "@/components/sitio/menu/MenuPrueba";
-import { conPortada } from "@/content/trabajo";
 import { Movimiento } from "@/components/sitio/Movimiento";
 import { Pie } from "@/components/sitio/Pie";
 import { esIdioma, idiomas, sitioUrl, t, type Idioma } from "@/lib/idioma";
@@ -84,7 +82,7 @@ export default async function SitioLayout({ children, params }: Props) {
   return (
     <Documento lang={idioma} esquemas={[persona, web]}>
       <div className="sitio flex min-h-dvh w-full flex-col">
-        <MenuPrueba actual={<Encabezado idioma={idioma} />} total={conPortada.length} />
+        <Encabezado />
         <main className="flex-1">{children}</main>
         <Pie idioma={idioma} />
         <Movimiento />

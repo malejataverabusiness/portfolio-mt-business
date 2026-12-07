@@ -1,7 +1,7 @@
 // Menú principal del sitio 2027: secciones, su descripción corta y sus atajos.
 type Texto = { es: string; en: string };
 
-export type Atajo = { nombre: Texto; href: string; nota?: Texto; externo?: boolean };
+export type Atajo = { nombre: Texto; href: string; hrefEn?: string; nota?: Texto; externo?: boolean };
 export type Seccion = {
   nombre: Texto;
   href: string;
@@ -40,7 +40,7 @@ export const secciones: Seccion[] = [
     descripcion: { es: "Experiencia, estudios y PDF descargable", en: "Experience, education and a downloadable PDF" },
     atajos: [
       { nombre: { es: "Ver en la web", en: "View online" }, href: "/cv" },
-      { nombre: { es: "Descargar PDF", en: "Download PDF" }, href: "/descargas/CV-Maria-Alejandra-Tavera-ES.pdf", externo: true },
+      { nombre: { es: "Descargar PDF", en: "Download PDF" }, href: "/descargas/CV-Maria-Alejandra-Tavera-ES.pdf", hrefEn: "/descargas/CV-Maria-Alejandra-Tavera-EN.pdf", externo: true },
     ],
   },
   {
