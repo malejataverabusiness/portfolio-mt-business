@@ -585,6 +585,20 @@ body {
           mask-composite: intersect;
   user-select: none;
 }
+/* Celular: la imagen se recorta a los lados, así que solo se desvanece abajo (como en escritorio). */
+@media (max-width: 767px) {
+  .escena-figura {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,.92) 66%, rgba(0,0,0,.72) 74%, rgba(0,0,0,.45) 82%, rgba(0,0,0,.2) 90%, rgba(0,0,0,.05) 96%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,.92) 66%, rgba(0,0,0,.72) 74%, rgba(0,0,0,.45) 82%, rgba(0,0,0,.2) 90%, rgba(0,0,0,.05) 96%, transparent 100%);
+  }
+  .escena-chip { font-size: 12px; padding: 6px 10px; gap: 4px; }
+  .escena-chip .material-symbols-outlined { font-size: 15px !important; }
+}
+/* Posición de cada objeto flotante: centrado en escritorio, pegado al borde en celular. */
+.escena-capa { left: var(--x); translate: -50% -50%; }
+@media (max-width: 767px) {
+  .escena-capa { left: var(--xm); translate: var(--txm) -50%; }
+}
 /* Imágenes de cuerpo completo: no necesitan desvanecido, solo una sombra suave en el piso */
 .escena-figura.is-completa { -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 18px 24px rgba(90, 58, 69, .14)); }
 .escena-vidrio {

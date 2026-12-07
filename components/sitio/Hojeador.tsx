@@ -183,19 +183,19 @@ export function Hojeador({
         </button>
       </div>
 
-      <div className="flex items-center justify-between gap-4 px-1 pt-4">
+      <div className="flex items-center justify-between gap-2 px-1 pt-4 sm:gap-4">
         <button
           type="button"
           onClick={() => ir(actual - 1)}
           disabled={actual === 0}
-          className="inline-flex items-center gap-1 rounded-full border border-panal px-4 py-2 text-sm text-reina transition-colors hover:border-nectar disabled:opacity-40"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-panal px-3 py-2 text-sm text-reina transition-colors hover:border-nectar disabled:opacity-40 sm:px-4"
         >
           <span className="material-symbols-outlined text-[18px]" aria-hidden>
             arrow_back
           </span>
-          {en ? "Previous" : "Anterior"}
+          <span className="max-sm:sr-only">{en ? "Previous" : "Anterior"}</span>
         </button>
-        <p className="text-center text-sm text-sello" aria-live="polite">
+        <p className="min-w-0 text-center text-sm text-sello" aria-live="polite">
           <span className="text-reina">{pagina.titulo}</span>
           <span className="mx-2" aria-hidden>
             ·
@@ -206,9 +206,9 @@ export function Hojeador({
           type="button"
           onClick={() => ir(actual + 1)}
           disabled={actual === total - 1}
-          className="inline-flex items-center gap-1 rounded-full border border-panal px-4 py-2 text-sm text-reina transition-colors hover:border-nectar disabled:opacity-40"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-panal px-3 py-2 text-sm text-reina transition-colors hover:border-nectar disabled:opacity-40 sm:px-4"
         >
-          {en ? "Next" : "Siguiente"}
+          <span className="max-sm:sr-only">{en ? "Next" : "Siguiente"}</span>
           <span className="material-symbols-outlined text-[18px]" aria-hidden>
             arrow_forward
           </span>

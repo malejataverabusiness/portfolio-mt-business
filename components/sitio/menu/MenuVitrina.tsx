@@ -37,9 +37,11 @@ export function MenuVitrina({ total }: { total: number }) {
     setMovil(false);
   };
   useEffect(() => {
-    document.documentElement.style.overflow = movil ? "hidden" : "";
+    // Bloquea el scroll en <body>, no en <html>: con overflow en <html> el body (overflow-x hidden)
+    // se volvía su propio contenedor de scroll y el encabezado sticky se perdía con el botón de cerrar.
+    document.body.style.overflow = movil ? "hidden" : "";
     return () => {
-      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
     };
   }, [movil]);
   const enlaceDe = (a: { href: string; hrefEn?: string }) => (idioma === "en" && a.hrefEn ? a.hrefEn : a.href);
@@ -167,7 +169,7 @@ export function MenuVitrina({ total }: { total: number }) {
 
       {/* Celular: hoja con acordeones y casos en imagen */}
       {movil && (
-        <div className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-cera px-5 pb-10 pt-4 md:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto overscroll-contain bg-cera px-5 pb-10 pt-4 md:hidden">
           {secciones.map((s) => (
             <details key={s.href} className="group border-b border-panal" open={s.href === "/trabajo"}>
               <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-[family-name:var(--font-prata)] text-2xl text-reina [&::-webkit-details-marker]:hidden">

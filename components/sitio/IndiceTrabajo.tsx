@@ -120,9 +120,9 @@ export function IndiceTrabajo({ proyectos, tipos }: Props) {
           </button>
         </div>
       ) : vista === "tarjetas" ? (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {visibles.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="min-w-0">
               <Tarjeta p={p} compacta />
             </li>
           ))}

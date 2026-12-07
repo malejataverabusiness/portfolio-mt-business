@@ -337,7 +337,7 @@ function Hablemos({ idioma }: I) {
       <div className="relative overflow-hidden rounded-[28px] bg-reina px-6 py-16 text-cera md:px-16 md:py-20">
         <div className="relative grid gap-10 md:grid-cols-[1.2fr_.8fr] md:items-end">
           <div>
-            <h2 className="text-4xl leading-tight !text-cera md:text-5xl">
+            <h2 className="text-[30px] leading-tight !text-cera sm:text-4xl md:text-5xl">
               {t(idioma, "Cuéntame en qué ", "Tell me what ")}
               <span className="text-flor">{t(idioma, "estás trabajando", "you’re working on")}</span>
             </h2>
