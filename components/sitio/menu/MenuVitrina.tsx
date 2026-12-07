@@ -88,7 +88,8 @@ export function MenuVitrina({ total }: { total: number }) {
           </nav>
           <div className="flex items-center gap-3">
             <SelectorIdioma compacto />
-            <div className="hidden sm:block">
+            {/* En tablet (md) el menú de escritorio ya ocupa la barra: el botón vuelve en lg */}
+            <div className="hidden sm:block md:hidden lg:block">
               <span onClick={cerrar}>
                 <Boton href="/contacto">{t(idioma, "Hablemos", "Let’s talk")}</Boton>
               </span>
