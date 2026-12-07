@@ -82,7 +82,7 @@ export default async function SitioLayout({ children, params }: Props) {
   return (
     <Documento lang={idioma} esquemas={[persona, web]}>
       <div className="sitio flex min-h-dvh w-full flex-col">
-        <Encabezado idioma={idioma} />
+        <Encabezado />
         <main className="flex-1">{children}</main>
         <Pie idioma={idioma} />
         <Movimiento />
