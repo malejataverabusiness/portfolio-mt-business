@@ -67,7 +67,7 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, leyenda }: Props) 
             className="absolute inset-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={avatar} alt={alt} width={1680} height={944} style={{ objectPosition: `${foco}% 100%` }} className="escena-figura size-full object-cover md:object-contain" draggable={false} />
+            <img src={avatar} srcSet={`${avatar} 1680w, ${avatar.replace(".webp", "@2x.webp")} 3360w`} sizes="(min-width: 768px) min(92vw, 1280px), 210vw" alt={alt} width={1680} height={944} style={{ objectPosition: `${foco}% 100%` }} className="escena-figura size-full object-cover md:object-contain" draggable={false} />
           </motion.div>
 
           {capas
