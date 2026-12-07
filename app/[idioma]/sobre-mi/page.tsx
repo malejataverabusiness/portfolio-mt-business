@@ -57,14 +57,13 @@ export default async function SobreMi({ params }: Props) {
           </div>
         </div>
         <div className="mx-auto w-full max-w-[340px]">
-          {/* PENDIENTE: foto retrato definitiva */}
-          <Image
-            src="/sitio/maria-arco.jpg"
+                    <Image
+            src="/sitio/maria-avatar.webp"
             alt={sitio.nombre}
-            width={640}
-            height={840}
+            width={1136}
+            height={1408}
             priority
-            className="aspect-[38/50] w-full rounded-t-[190px] rounded-b-[22px] border border-panal object-cover"
+            className="aspect-[38/50] w-full rounded-t-[190px] rounded-b-[22px] border border-panal object-cover object-top"
           />
         </div>
       </section>

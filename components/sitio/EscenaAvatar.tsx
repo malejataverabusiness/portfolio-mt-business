@@ -16,7 +16,11 @@ export type Objeto =
   | { tipo: "hexagono"; relleno?: boolean }
   | { tipo: "colores" }
   | { tipo: "abeja" }
-  | { tipo: "codigo"; texto: string };
+  | { tipo: "codigo"; texto: string }
+  // Objeto 3D recortado (MacBook Air oro rosa, joyas, etc.). ancho en px de escritorio.
+  | { tipo: "imagen"; src: string; ancho: number; sombra?: boolean }
+  // Panel de interfaz en vidrio con texto real del tema de la página.
+  | { tipo: "panel"; titulo: string; detalle?: string; items: string[]; icono?: string };
 
 export type Capa = {
   objeto: Objeto;
@@ -45,13 +49,13 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, leyenda }: Props) 
   // Suaviza el scroll para que el movimiento se sienta como en Apple, sin saltos.
   const p = useSpring(scrollYProgress, { stiffness: 180, damping: 30, mass: 0.3 });
 
-  const escala = useTransform(p, [0.04, 0.3, 0.95], [0.95, 1, 1.03]);
-  const subir = useTransform(p, [0.04, 0.3, 0.95], [30, 0, -24]);
-  const halo = useTransform(p, [0.04, 0.3], [0.4, 1]);
+  const escala = useTransform(p, [0, 0.2, 0.95], [0.95, 1, 1.03]);
+  const subir = useTransform(p, [0, 0.2, 0.95], [30, 0, -24]);
+  const halo = useTransform(p, [0, 0.2], [0.4, 1]);
   const pixelesY = useTransform(p, [0, 1], ["6%", "-10%"]);
 
   return (
-    <section ref={zona} aria-label={alt} className="escena-avatar relative h-[135vh] md:h-[150vh]">
+    <section ref={zona} aria-label={alt} className="escena-avatar relative h-[115vh] md:h-[125vh]">
       <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
         <div className="relative aspect-[4/5] w-[94vw] max-w-[520px] md:aspect-[16/9] md:w-[min(92vw,1280px,140dvh)] md:max-w-none">
           {/* Halo suave detrás: funde la figura con el fondo del sitio */}
@@ -72,7 +76,7 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas, leyenda }: Props) 
             className="absolute inset-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={avatar} srcSet={`${avatar} 1680w, ${avatar.replace(".webp", "@2x.webp")} 3360w`} sizes="(min-width: 768px) min(92vw, 1280px), 210vw" alt={alt} width={1680} height={944} style={{ objectPosition: `${foco}% 100%` }} className="escena-figura size-full object-cover md:object-contain" draggable={false} />
+            <img data-vive src={avatar} srcSet={`${avatar} 1680w, ${avatar.replace(".webp", "@2x.webp")} 3360w`} sizes="(min-width: 768px) min(92vw, 1280px), 210vw" alt={alt} width={1680} height={944} style={{ objectPosition: `${foco}% 100%` }} className="escena-figura size-full object-cover md:object-contain" draggable={false} />
           </motion.div>
 
           {capas
@@ -94,15 +98,16 @@ function CapaFlotante({ capa, p, quieto, indice }: { capa: Capa; p: MotionValue<
   // Empiezan juntos detrás de la figura (centro) y salen a su lugar; luego siguen derivando.
   const dx = 50 - capa.x;
   const dy = 55 - capa.y;
-  const x = useTransform(p, [0.04, 0.3, 0.95], [`${dx * 1.6}%`, "0%", `${-dx * 0.25 * fuerza}%`]);
-  const y = useTransform(p, [0.04, 0.3, 0.95], [`${dy * 1.6}%`, "0%", `${-28 * fuerza}%`]);
-  const escala = useTransform(p, [0.04, 0.3], [0.4, 1]);
-  const opacidad = useTransform(p, [0.04, 0.16], [0, 1]);
-  const giro = useTransform(p, [0.04, 0.3, 0.95], [(capa.giro ?? 0) - 24, capa.giro ?? 0, (capa.giro ?? 0) + 10 * Math.sign(prof || 1)]);
+  const x = useTransform(p, [0.02, 0.2, 0.95], [`${dx * 1.6}%`, "0%", `${-dx * 0.25 * fuerza}%`]);
+  const y = useTransform(p, [0.02, 0.2, 0.95], [`${dy * 1.6}%`, "0%", `${-28 * fuerza}%`]);
+  const escala = useTransform(p, [0.02, 0.2], [0.4, 1]);
+  const opacidad = useTransform(p, [0.02, 0.1], [0, 1]);
+  const giro = useTransform(p, [0.02, 0.2, 0.95], [(capa.giro ?? 0) - 24, capa.giro ?? 0, (capa.giro ?? 0) + 10 * Math.sign(prof || 1)]);
 
   return (
     <motion.div
-      className="absolute"
+      // En celular los paneles de texto taparían la cara: ahí solo flotan los objetos.
+      className={capa.objeto.tipo === "panel" ? "absolute hidden md:block" : "absolute"}
       style={{
         left: `${capa.x}%`,
         top: `${capa.y}%`,
@@ -184,6 +189,40 @@ function Pieza({ objeto }: { objeto: Objeto }) {
       return <Abeja className="block w-14 drop-shadow-[0_6px_10px_rgba(46,34,38,.18)] md:w-16" />;
     case "codigo":
       return <code className="escena-vidrio escena-chip font-mono text-[13px]">{objeto.texto}</code>;
+    case "imagen":
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={objeto.src}
+          alt=""
+          aria-hidden
+          draggable={false}
+          className="escena-objeto block h-auto max-w-none"
+          style={{ width: `clamp(${Math.round(objeto.ancho * 0.45)}px, ${(objeto.ancho / 14).toFixed(1)}vw, ${objeto.ancho}px)` }}
+        />
+      );
+    case "panel":
+      return (
+        <div className="escena-vidrio escena-panel">
+          <p className="flex items-center gap-2">
+            {objeto.icono && (
+              <span className="escena-panel-hex" aria-hidden>
+                <span className="material-symbols-outlined">{objeto.icono}</span>
+              </span>
+            )}
+            <span className="font-[family-name:var(--font-prata)] text-[15px] leading-tight text-reina md:text-[17px]">{objeto.titulo}</span>
+          </p>
+          {objeto.detalle && <p className="mt-1 text-[12px] font-light text-sello">{objeto.detalle}</p>}
+          <ul className="mt-3 space-y-1.5">
+            {objeto.items.map((it) => (
+              <li key={it} className="flex items-center gap-2 text-[12.5px] font-light text-tinta md:text-[13.5px]">
+                <i aria-hidden className="block size-1.5 rotate-45 bg-[#F49CBB]" />
+                {it}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
   }
 }
 
