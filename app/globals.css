@@ -577,8 +577,10 @@ body {
 }
 .escena-figura {
   /* Se funde con el fondo: sin borde de recorte abajo ni a los lados */
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-          mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 97%), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(to bottom, #000 70%, transparent 97%), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
   filter: drop-shadow(0 24px 40px rgba(90, 58, 69, .12));
   user-select: none;
 }

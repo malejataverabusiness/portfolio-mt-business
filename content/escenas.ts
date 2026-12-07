@@ -6,7 +6,7 @@ import { t, type Idioma } from "@/lib/idioma";
 
 export type Pagina = "inicio" | "trabajo" | "casos" | "sobre-mi" | "contacto";
 
-type Escena = { avatar: string; alt: string; leyenda: string; capas: Capa[] };
+type Escena = { avatar: string; foco: number; alt: string; leyenda: string; capas: Capa[] };
 
 export function escena(pagina: Pagina, idioma: Idioma): Escena {
   const avatar = `/sitio/escenas/${pagina}.webp`;
@@ -14,6 +14,7 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
     case "inicio":
       return {
         avatar,
+        foco: 45,
         alt: t(idioma, "María en su estudio, saludando", "María in her studio, waving hello"),
         leyenda: t(idioma, "Hola, soy María", "Hi, I’m María"),
         capas: [
@@ -29,20 +30,22 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
     case "trabajo":
       return {
         avatar,
+        foco: 30,
         alt: t(idioma, "María explicando un diseño frente a una pantalla", "María explaining a design in front of a screen"),
         leyenda: t(idioma, "Así llevo una idea a producto", "How I take an idea to product"),
         capas: [
-          { objeto: { tipo: "tarjeta", titulo: t(idioma, "Investigación", "Research"), icono: "search", lineas: 3 }, x: 16, y: 24, profundidad: 0.5, giro: -5 },
-          { objeto: { tipo: "tarjeta", titulo: "Wireframe", icono: "dashboard", lineas: 2 }, x: 84, y: 20, profundidad: 0.7, giro: 6 },
-          { objeto: { tipo: "tarjeta", titulo: "UI", icono: "palette", lineas: 3 }, x: 86, y: 62, profundidad: 0.4, giro: -3 },
-          { objeto: { tipo: "codigo", texto: "<Boton variante=\"reina\" />" }, x: 18, y: 72, profundidad: 0.8, giro: 4 },
-          { objeto: { tipo: "hexagono", relleno: true }, x: 50, y: 8, profundidad: -1, giro: 10 },
-          { objeto: { tipo: "icono", icono: "touch_app", etiqueta: "Prototipo" }, x: 70, y: 86, profundidad: 0.6, giro: -8 },
+          { objeto: { tipo: "tarjeta", titulo: t(idioma, "Investigación", "Research"), icono: "search", lineas: 3 }, x: 68, y: 22, profundidad: 0.5, giro: -5 },
+          { objeto: { tipo: "tarjeta", titulo: "Wireframe", icono: "dashboard", lineas: 2 }, x: 88, y: 30, profundidad: 0.7, giro: 6 },
+          { objeto: { tipo: "tarjeta", titulo: "UI", icono: "palette", lineas: 3 }, x: 74, y: 58, profundidad: 0.4, giro: -3 },
+          { objeto: { tipo: "codigo", texto: "<Boton variante=\"reina\" />" }, x: 86, y: 80, profundidad: 0.8, giro: 4 },
+          { objeto: { tipo: "hexagono", relleno: true }, x: 8, y: 14, profundidad: -1, giro: 10 },
+          { objeto: { tipo: "icono", icono: "touch_app", etiqueta: "Prototipo" }, x: 60, y: 86, profundidad: 0.6, giro: -8 },
         ],
       };
     case "casos":
       return {
         avatar,
+        foco: 50,
         alt: t(idioma, "María trabajando en su MacBook", "María working on her MacBook"),
         leyenda: t(idioma, "Casos de principio a fin", "Case studies, start to finish"),
         capas: [
@@ -57,6 +60,7 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
     case "sobre-mi":
       return {
         avatar,
+        foco: 48,
         alt: t(idioma, "María en su laboratorio, con un frasco de miel", "María in her lab, holding a jar of honey"),
         leyenda: t(idioma, "Desde 2012 construyendo", "Building since 2012"),
         capas: [
@@ -71,6 +75,7 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
     case "contacto":
       return {
         avatar,
+        foco: 42,
         alt: t(idioma, "María con una taza, invitando a conversar", "María with a cup, inviting you to talk"),
         leyenda: t(idioma, "Hablemos", "Let’s talk"),
         capas: [

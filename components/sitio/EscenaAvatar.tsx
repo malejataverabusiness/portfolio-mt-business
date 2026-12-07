@@ -31,12 +31,14 @@ export type Capa = {
 
 type Props = {
   avatar: string;
+  // Punto horizontal (%) que se conserva cuando la escena se recorta en pantallas angostas.
+  foco?: number;
   alt: string;
   capas: Capa[];
   leyenda?: string;
 };
 
-export function EscenaAvatar({ avatar, alt, capas, leyenda }: Props) {
+export function EscenaAvatar({ avatar, foco = 50, alt, capas, leyenda }: Props) {
   const zona = useRef<HTMLElement>(null);
   const quieto = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: zona, offset: ["start end", "end start"] });
@@ -50,7 +52,7 @@ export function EscenaAvatar({ avatar, alt, capas, leyenda }: Props) {
   return (
     <section ref={zona} aria-label={alt} className="escena-avatar relative h-[180vh] md:h-[210vh]">
       <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
-        <div className="relative aspect-[4/5] h-[86dvh] max-h-[880px] max-w-[94vw] md:aspect-[16/11] md:h-[82dvh]">
+        <div className="relative aspect-[4/5] w-[94vw] max-w-[520px] md:aspect-[16/9] md:w-[min(92vw,1280px,140dvh)] md:max-w-none">
           {/* Halo suave detrás: funde la figura con el fondo del sitio */}
           <motion.div aria-hidden style={quieto ? undefined : { opacity: halo }} className="escena-halo absolute inset-0" />
 
@@ -62,10 +64,10 @@ export function EscenaAvatar({ avatar, alt, capas, leyenda }: Props) {
 
           <motion.div
             style={quieto ? undefined : { scale: escala, y: subir }}
-            className="absolute inset-x-0 bottom-0 mx-auto h-full w-full md:w-[62%]"
+            className="absolute inset-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={avatar} alt={alt} className="escena-figura size-full object-contain object-bottom" draggable={false} />
+            <img src={avatar} alt={alt} width={1680} height={944} style={{ objectPosition: `${foco}% 100%` }} className="escena-figura size-full object-cover md:object-contain" draggable={false} />
           </motion.div>
 
           {capas
