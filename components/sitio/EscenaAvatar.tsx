@@ -37,13 +37,15 @@ type Props = {
   avatar: string;
   // Punto horizontal (%) que se conserva cuando la escena se recorta en pantallas angostas.
   foco?: number;
+  // Imagen vertical de cuerpo completo (no se recorta ni se desvanece): ancho/alto en px.
+  completa?: { ancho: number; alto: number };
   alt: string;
   capas: Capa[];
   // Ya no se muestra (a María no le gustan textos bajo la imagen); se conserva por compatibilidad.
   leyenda?: string;
 };
 
-export function EscenaAvatar({ avatar, foco = 50, alt, capas }: Props) {
+export function EscenaAvatar({ avatar, foco = 50, alt, capas, completa }: Props) {
   const zona = useRef<HTMLElement>(null);
   const quieto = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: zona, offset: ["start end", "end start"] });
@@ -76,8 +78,24 @@ export function EscenaAvatar({ avatar, foco = 50, alt, capas }: Props) {
             style={quieto ? undefined : { scale: escala, y: subir }}
             className="absolute inset-0"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img data-vive src={avatar} srcSet={`${avatar} 1680w, ${avatar.replace(".webp", "@2x.webp")} 3360w`} sizes="(min-width: 768px) min(92vw, 1280px), 210vw" alt={alt} width={1680} height={944} style={{ objectPosition: `${foco}% 100%` }} className="escena-figura size-full object-cover md:object-contain" draggable={false} />
+            {completa ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                data-vive
+                src={avatar}
+                srcSet={`${avatar} ${completa.ancho}w, ${avatar.replace(".webp", "@2x.webp")} ${completa.ancho * 2}w`}
+                sizes="(min-width: 768px) 46vh, 70vw"
+                alt={alt}
+                width={completa.ancho}
+                height={completa.alto}
+                className="escena-figura is-completa absolute bottom-[2%] h-[96%] w-auto max-w-none -translate-x-1/2"
+                style={{ left: `${foco}%` }}
+                draggable={false}
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img data-vive src={avatar} srcSet={`${avatar} 1680w, ${avatar.replace(".webp", "@2x.webp")} 3360w`} sizes="(min-width: 768px) min(92vw, 1280px), 210vw" alt={alt} width={1680} height={944} style={{ objectPosition: `${foco}% 100%` }} className="escena-figura size-full object-cover md:object-contain" draggable={false} />
+            )}
           </motion.div>
 
           {capas

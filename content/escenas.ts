@@ -6,7 +6,7 @@ import { t, type Idioma } from "@/lib/idioma";
 
 export type Pagina = "inicio" | "trabajo" | "casos" | "sobre-mi" | "contacto";
 
-type Escena = { avatar: string; foco: number; alt: string; leyenda: string; capas: Capa[] };
+type Escena = { avatar: string; foco: number; alt: string; leyenda: string; capas: Capa[]; completa?: { ancho: number; alto: number } };
 
 const obj = (n: string) => `/sitio/escenas/objetos/${n}.webp`;
 
@@ -15,9 +15,10 @@ export function escena(pagina: Pagina, idioma: Idioma): Escena {
   switch (pagina) {
     case "inicio":
       return {
-        avatar,
-        foco: 45,
-        alt: t(idioma, "María saludando", "María waving hello"),
+        avatar: "/sitio/escenas/inicio-sentada.webp",
+        completa: { ancho: 1088, alto: 1456 },
+        foco: 50,
+        alt: t(idioma, "María sentada en una silla de escritorio", "María sitting on a desk chair"),
         leyenda: t(idioma, "Hola, soy María", "Hi, I’m María"),
         capas: [
           { objeto: { tipo: "panel", titulo: "UX/UI", icono: "design_services", items: [t(idioma, "Investigación", "Research"), "Wireframes", t(idioma, "Prototipos", "Prototypes")] }, x: 15, y: 30, profundidad: 0.6, giro: -4 },
