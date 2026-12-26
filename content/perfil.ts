@@ -4,7 +4,7 @@ import { bioEn, comunidadEn, educacionEn, experienciaEn, habilidadesEn, idiomasE
 export const bio = [
   "Soy Design Engineer: investigo, diseño la interfaz, la construyo en código de producción y la comunico. Trabajo desde 2012 entre el diseño y el código, convirtiendo necesidades de negocio en productos digitales que la gente entiende y usa.",
   "He entregado más de 100 sitios y 20 aplicaciones para marcas como Samsung y Alpina, y lideré UI/UX y frontend de productos B2B y B2C en TiendApp. Vengo de la publicidad y la producción multimedia, por eso me importa tanto cómo se cuenta un producto como cómo funciona.",
-  "Vivo en Medellín. Lidero la comunidad local de la Interaction Design Foundation y, como voluntaria, la recuperación de Arala.",
+  "Vivo en Medellín. Lidero la comunidad local de la Interaction Design Foundation y en 2026 lideré, como voluntaria, la recuperación de Arala.",
 ];
 
 export const cifras = [
@@ -29,16 +29,6 @@ export const experiencia: Cargo[] = [
       "Diseño y construyo productos web de punta a punta, de la investigación y la interfaz al código en producción.",
       "Creo sistemas de diseño, componentes reutilizables y arquitecturas frontend en React, Next.js y TypeScript.",
       "Uso flujos de diseño a código asistidos por IA e integro sitios con CMS, CRM y ERP.",
-    ],
-  },
-  {
-    empresa: "Petite Driver",
-    periodo: "2021 – hoy",
-    rol: "Creadora de contenido y directora de marca",
-    logros: [
-      "Construí sola toda la marca: identidad, manual, sitio web en React, correo, redes y contenido audiovisual.",
-      "Planeo, grabo y edito el contenido, y desarrollo colaboraciones con marcas.",
-      "Acreditada como medio digital de prensa en el Salón Internacional del Automóvil de Bogotá 2026.",
     ],
   },
   {
@@ -115,9 +105,9 @@ export const comunidad = [
   },
   {
     nombre: "Mentes a la Obra · Arala",
-    periodo: "Ago 2026 – hoy",
+    periodo: "Ago 2026 – Dic 2026",
     rol: "Project Manager voluntaria",
-    texto: "Lidero la recuperación de Arala, marca colombiana afectada por el terremoto de 2026: diagnóstico, hoja de ruta y equipo voluntario.",
+    texto: "Lideré la recuperación de Arala, marca colombiana afectada por el terremoto de 2026: diagnóstico, hoja de ruta y equipo voluntario.",
   },
 ];
 

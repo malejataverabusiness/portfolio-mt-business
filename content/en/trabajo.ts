@@ -12,7 +12,7 @@ export const tarjetasEn: Record<string, { nombre?: string; categoria: string; re
   santuario: { categoria: "Personal project · Mobile app", resumen: "An emotional refuge on your phone: immediate regulation, a private journal and warm company, from research to code." },
   tiendapp: { categoria: "SaaS · Lead Design Engineer", resumen: "Omnichannel sales automation platform: website, e-commerce, PIM, BI reports and the sales rep super app." },
   "petite-driver": { categoria: "Personal project · Brand and web", resumen: "Rebranding, brand manual, website, reels, press and analytics for my car culture platform." },
-  arala: { categoria: "Strategy and product · current job", resumen: "As a volunteer, I lead the recovery of Arala, a Colombian brand hit by the 2026 earthquake." },
+  arala: { categoria: "Strategy and product · volunteer work", resumen: "As a volunteer, I led the recovery of Arala, a Colombian brand hit by the 2026 earthquake." },
   honeycomb: { categoria: "Design system · personal project", resumen: "Concept, queen bee, color, type, icons and components of the system this site is built with." },
   grafty: { categoria: "Mobile app · UX/UI", resumen: "App concept for collaborative whiteboards and live illustration between creative teams." },
   "diseno-seccion-perfil": { nombre: "User profile", categoria: "Web and mobile · UX/UI", resumen: "Architecture and design of the profile section of a collaborative platform for creatives." },
