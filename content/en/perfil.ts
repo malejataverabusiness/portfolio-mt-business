@@ -98,7 +98,7 @@ export const educacionEn = [
   { titulo: "Bachelor’s in Advertising" },
   { titulo: "Multimedia Production Technologist" },
   { titulo: "Diploma in Digital Marketing" },
-  { titulo: "Data Analysis (in progress)" },
+  { titulo: "Data Analysis (coursework completed, graduation pending)" },
   { titulo: "AI for Designers (in progress)" },
   { titulo: "DevOps Program (in progress)" },
 ];

@@ -124,7 +124,7 @@ export const educacion = [
   { titulo: "Profesional en Publicidad", lugar: "Universidad Católica Luis Amigó" },
   { titulo: "Tecnóloga en Producción Multimedia", lugar: "SENA" },
   { titulo: "Diplomado en Marketing Digital", lugar: "EAFIT" },
-  { titulo: "Análisis de Datos (en curso)", lugar: "EAFIT" },
+  { titulo: "Análisis de Datos (clases terminadas, grado pendiente)", lugar: "EAFIT" },
   { titulo: "AI for Designers (en curso)", lugar: "Interaction Design Foundation" },
   { titulo: "Programa DevOps (en curso)", lugar: "EPAM School of Digital Engineering" },
 ];
