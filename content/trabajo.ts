@@ -87,8 +87,8 @@ const nuevos: Record<string, Omit<Proyecto, "slug" | "tipo">> = {
   },
   arala: {
     nombre: "Arala",
-    categoria: "Estrategia y producto · trabajo actual",
-    resumen: "Lidero como voluntaria la recuperación de Arala, marca colombiana afectada por el terremoto de 2026.",
+    categoria: "Estrategia y producto · voluntariado",
+    resumen: "Lideré como voluntaria la recuperación de Arala, marca colombiana afectada por el terremoto de 2026.",
     href: "/trabajo/arala",
     caso: true,
     destacado: true,

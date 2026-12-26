@@ -27,7 +27,7 @@ export default async function Trabajo({ params }: Props) {
     <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-10 md:px-8 md:pb-24 md:pt-20">
       <p className="etiqueta">{t(idioma, "Trabajo", "Work")}</p>
       <h1 className="mt-5 max-w-3xl text-[40px] leading-[1.08] md:text-6xl">
-        {t(idioma, "Más de 10 años de ", "More than 10 years of ")}
+        {t(idioma, "14 años de ", "14 years of ")}
         <span className="enfasis">{t(idioma, "producto", "product")}</span>
         {t(idioma, ", web y marca", ", web and brand")}
       </h1>

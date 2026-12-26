@@ -60,11 +60,11 @@ export default async function SobreMi({ params }: Props) {
             </div>
             <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-panal pt-6">
               {[
-                ["10+", t(idioma, "Años de oficio", "Years of craft")],
+                ["14", t(idioma, "Años de experiencia digital", "Years of digital experience")],
                 ["100+", t(idioma, "Sitios entregados", "Websites delivered")],
                 ["20+", t(idioma, "Aplicaciones", "Apps")],
               ].map(([valor, etiqueta]) => (
-                <div key={valor} className="flex flex-col-reverse gap-1">
+                <div key={valor} className="flex flex-col-reverse justify-end gap-1">
                   <dt className="text-[13px] leading-snug text-sello">{etiqueta}</dt>
                   <dd className="text-3xl text-reina md:text-4xl" style={{ fontFamily: "var(--font-titulo)" }}>{valor}</dd>
                 </div>

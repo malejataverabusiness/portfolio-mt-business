@@ -98,5 +98,5 @@ export const hitos = [
   { anio: { es: "2018", en: "2018" }, lugar: "Samsung", rol: { es: "Contenido y frontend e-commerce", en: "E-commerce content and frontend" } },
   { anio: { es: "2020", en: "2020" }, lugar: "Alpina", rol: { es: "Frontend senior y UI", en: "Senior frontend and UI" } },
   { anio: { es: "2022", en: "2022" }, lugar: "TiendApp", rol: { es: "Lead Design Engineer", en: "Lead Design Engineer" } },
-  { anio: { es: "Hoy", en: "Today" }, lugar: "mtb labs · Arala", rol: { es: "Design Engineer", en: "Design Engineer" } },
+  { anio: { es: "Hoy", en: "Today" }, lugar: "mtb labs", rol: { es: "Design Engineer", en: "Design Engineer" } },
 ];

@@ -4,7 +4,7 @@ import { bioEn, comunidadEn, educacionEn, experienciaEn, habilidadesEn, idiomasE
 export const bio = [
   "Soy Design Engineer: investigo, diseño la interfaz, la construyo en código de producción y la comunico. Trabajo desde 2012 entre el diseño y el código, convirtiendo necesidades de negocio en productos digitales que la gente entiende y usa.",
   "He entregado más de 100 sitios y 20 aplicaciones para marcas como Samsung y Alpina, y lideré UI/UX y frontend de productos B2B y B2C en TiendApp. Vengo de la publicidad y la producción multimedia, por eso me importa tanto cómo se cuenta un producto como cómo funciona.",
-  "Vivo en Medellín. Lidero la comunidad local de la Interaction Design Foundation y, como voluntaria, la recuperación de Arala.",
+  "Vivo en Medellín. Lidero la comunidad local de la Interaction Design Foundation y en 2026 lideré, como voluntaria, la recuperación de Arala.",
 ];
 
 export const cifras = [
@@ -43,6 +43,12 @@ export const experiencia: Cargo[] = [
     ],
   },
   {
+    empresa: "Freelance",
+    periodo: "Mar 2022 – Sep 2022",
+    rol: "Diseñadora y desarrolladora web",
+    logros: ["Diseñé y desarrollé sitios web e identidades corporativas para marcas, del concepto visual al lanzamiento."],
+  },
+  {
     empresa: "Alpina · vía Julius Connected 2 Grow",
     periodo: "Mar 2020 – Feb 2022",
     rol: "Líder frontend y diseñadora UI",
@@ -69,7 +75,7 @@ export const experiencia: Cargo[] = [
   },
   {
     empresa: "ITA LATAM · El Colombiano",
-    periodo: "Feb 2015 – Sep 2018",
+    periodo: "Feb 2015 – Abr 2018",
     rol: "Líder frontend y diseñadora UI",
     logros: [
       "Diseñé y desarrollé sitios y e-commerce para clientes de varias industrias, del recorrido de usuario a producción.",
@@ -99,9 +105,9 @@ export const comunidad = [
   },
   {
     nombre: "Mentes a la Obra · Arala",
-    periodo: "Ago 2026 – hoy",
+    periodo: "Ago 2026 – Dic 2026",
     rol: "Project Manager voluntaria",
-    texto: "Lidero la recuperación de Arala, marca colombiana afectada por el terremoto de 2026: diagnóstico, hoja de ruta y equipo voluntario.",
+    texto: "Lideré la recuperación de Arala, marca colombiana afectada por el terremoto de 2026: diagnóstico, hoja de ruta y equipo voluntario.",
   },
 ];
 
@@ -119,7 +125,7 @@ export const educacion = [
   { titulo: "Tecnóloga en Producción Multimedia", lugar: "SENA" },
   { titulo: "Diplomado en Marketing Digital", lugar: "EAFIT" },
   { titulo: "Análisis de Datos (en curso)", lugar: "EAFIT" },
-  { titulo: "Product Designer + AI (en curso)", lugar: "Interaction Design Foundation" },
+  { titulo: "AI for Designers (en curso)", lugar: "Interaction Design Foundation" },
   { titulo: "Programa DevOps (en curso)", lugar: "EPAM School of Digital Engineering" },
 ];
 

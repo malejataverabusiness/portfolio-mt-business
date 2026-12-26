@@ -2,7 +2,7 @@
 export const bioEn = [
   "I’m a Design Engineer: I research, design the interface, build it in production code and communicate it. Since 2012 I’ve worked between design and code, turning business needs into digital products people understand and use.",
   "I’ve delivered more than 100 websites and 20 apps for brands like Samsung and Alpina, and I led UI/UX and frontend for B2B and B2C products at TiendApp. I come from advertising and multimedia production, so I care as much about how a product is told as about how it works.",
-  "I live in Medellín, Colombia. I lead the local Interaction Design Foundation community and, as a volunteer, the recovery of Arala.",
+  "I live in Medellín, Colombia. I lead the local Interaction Design Foundation community, and in 2026 I led the recovery of Arala as a volunteer.",
 ];
 
 export const experienciaEn = [
@@ -24,6 +24,11 @@ export const experienciaEn = [
       "Developed interfaces in React and React Native with a focus on accessibility, performance and design fidelity.",
       "Mentored designers and frontend developers and set standards for UX, components and code quality.",
     ],
+  },
+  {
+    periodo: "Mar 2022 – Sep 2022",
+    rol: "Web Designer and Developer",
+    logros: ["Designed and developed websites and corporate identities for brands, from visual concept to launch."],
   },
   {
     periodo: "Mar 2020 – Feb 2022",
@@ -48,7 +53,7 @@ export const experienciaEn = [
     ],
   },
   {
-    periodo: "Feb 2015 – Sep 2018",
+    periodo: "Feb 2015 – Apr 2018",
     rol: "Frontend Lead and UI Designer",
     logros: [
       "Designed and developed websites and e-commerce for clients in several industries, from user journey to production.",
@@ -74,9 +79,9 @@ export const comunidadEn = [
     texto: "I lead the local UX and product design community: events, workshops and talks.",
   },
   {
-    periodo: "Aug 2026 – present",
+    periodo: "Aug 2026 – Dec 2026",
     rol: "Volunteer Project Manager",
-    texto: "I lead the recovery of Arala, a Colombian brand hit by the 2026 earthquake: diagnosis, roadmap and volunteer team.",
+    texto: "I led the recovery of Arala, a Colombian brand hit by the 2026 earthquake: diagnosis, roadmap and volunteer team.",
   },
 ];
 
@@ -94,7 +99,7 @@ export const educacionEn = [
   { titulo: "Multimedia Production Technologist" },
   { titulo: "Diploma in Digital Marketing" },
   { titulo: "Data Analysis (in progress)" },
-  { titulo: "Product Designer + AI (in progress)" },
+  { titulo: "AI for Designers (in progress)" },
   { titulo: "DevOps Program (in progress)" },
 ];
 

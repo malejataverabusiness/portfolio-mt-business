@@ -88,8 +88,8 @@ function Heroe({ idioma }: I) {
           <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
             {t(
               idioma,
-              `Soy ${sitio.nombre}. Investigo, diseño la interfaz, la programo y me aseguro de que la gente la entienda. Más de 10 años haciéndolo para producto, e-commerce y marcas.`,
-              `I’m ${sitio.nombre}. I research, design the interface, code it and make sure people understand it. More than 10 years doing it for products, e-commerce and brands.`,
+              `Soy ${sitio.nombre}. Investigo, diseño la interfaz, la programo y me aseguro de que la gente la entienda. 14 años de experiencia digital en producto, e-commerce y marcas.`,
+              `I’m ${sitio.nombre}. I research, design the interface, code it and make sure people understand it. 14 years of digital experience across products, e-commerce and brands.`,
             )}
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
