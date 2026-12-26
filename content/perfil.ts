@@ -126,7 +126,6 @@ export const educacion = [
   { titulo: "Diplomado en Marketing Digital", lugar: "EAFIT" },
   { titulo: "Análisis de Datos (clases terminadas, grado pendiente)", lugar: "EAFIT" },
   { titulo: "AI for Designers (en curso)", lugar: "Interaction Design Foundation" },
-  { titulo: "Programa DevOps (en curso)", lugar: "EPAM School of Digital Engineering" },
 ];
 
 export const idiomas = [

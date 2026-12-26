@@ -100,7 +100,6 @@ export const educacionEn = [
   { titulo: "Diploma in Digital Marketing" },
   { titulo: "Data Analysis (coursework completed, graduation pending)" },
   { titulo: "AI for Designers (in progress)" },
-  { titulo: "DevOps Program (in progress)" },
 ];
 
 export const idiomasEn = [
