@@ -16,6 +16,15 @@ export const experienciaEn = [
     ],
   },
   {
+    periodo: "2021 – present",
+    rol: "Content Creator and Brand Director",
+    logros: [
+      "Built the entire brand on my own: identity, guidelines, React website, email, social media and video content.",
+      "I plan, shoot and edit the content, and develop collaborations with brands.",
+      "Accredited as digital press at the Bogotá International Auto Show 2026.",
+    ],
+  },
+  {
     periodo: "Nov 2022 – Sep 2025",
     rol: "Product Design and Frontend Lead",
     logros: [
@@ -24,6 +33,11 @@ export const experienciaEn = [
       "Developed interfaces in React and React Native with a focus on accessibility, performance and design fidelity.",
       "Mentored designers and frontend developers and set standards for UX, components and code quality.",
     ],
+  },
+  {
+    periodo: "Mar 2022 – Sep 2022",
+    rol: "Web Designer and Developer",
+    logros: ["Designed and developed websites and corporate identities for brands, from visual concept to launch."],
   },
   {
     periodo: "Mar 2020 – Feb 2022",
@@ -94,7 +108,7 @@ export const educacionEn = [
   { titulo: "Multimedia Production Technologist" },
   { titulo: "Diploma in Digital Marketing" },
   { titulo: "Data Analysis (in progress)" },
-  { titulo: "Product Designer + AI (in progress)" },
+  { titulo: "AI for Designers (in progress)" },
   { titulo: "DevOps Program (in progress)" },
 ];
 

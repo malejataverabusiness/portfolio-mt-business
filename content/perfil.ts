@@ -32,6 +32,16 @@ export const experiencia: Cargo[] = [
     ],
   },
   {
+    empresa: "Petite Driver",
+    periodo: "2021 – hoy",
+    rol: "Creadora de contenido y directora de marca",
+    logros: [
+      "Construí sola toda la marca: identidad, manual, sitio web en React, correo, redes y contenido audiovisual.",
+      "Planeo, grabo y edito el contenido, y desarrollo colaboraciones con marcas.",
+      "Acreditada como medio digital de prensa en el Salón Internacional del Automóvil de Bogotá 2026.",
+    ],
+  },
+  {
     empresa: "TiendApp",
     periodo: "Nov 2022 – Sep 2025",
     rol: "Líder de diseño de producto y frontend",
@@ -41,6 +51,12 @@ export const experiencia: Cargo[] = [
       "Desarrollé interfaces en React y React Native con foco en accesibilidad, rendimiento y fidelidad al diseño.",
       "Mentoreé a diseñadores y desarrolladores frontend y definí estándares de UX, componentes y calidad de código.",
     ],
+  },
+  {
+    empresa: "Freelance",
+    periodo: "Mar 2022 – Sep 2022",
+    rol: "Diseñadora y desarrolladora web",
+    logros: ["Diseñé y desarrollé sitios web e identidades corporativas para marcas, del concepto visual al lanzamiento."],
   },
   {
     empresa: "Alpina · vía Julius Connected 2 Grow",
@@ -119,7 +135,7 @@ export const educacion = [
   { titulo: "Tecnóloga en Producción Multimedia", lugar: "SENA" },
   { titulo: "Diplomado en Marketing Digital", lugar: "EAFIT" },
   { titulo: "Análisis de Datos (en curso)", lugar: "EAFIT" },
-  { titulo: "Product Designer + AI (en curso)", lugar: "Interaction Design Foundation" },
+  { titulo: "AI for Designers (en curso)", lugar: "Interaction Design Foundation" },
   { titulo: "Programa DevOps (en curso)", lugar: "EPAM School of Digital Engineering" },
 ];
 
