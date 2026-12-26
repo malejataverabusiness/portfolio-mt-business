@@ -69,7 +69,7 @@ export const experiencia: Cargo[] = [
   },
   {
     empresa: "ITA LATAM · El Colombiano",
-    periodo: "Feb 2015 – Sep 2018",
+    periodo: "Feb 2015 – Abr 2018",
     rol: "Líder frontend y diseñadora UI",
     logros: [
       "Diseñé y desarrollé sitios y e-commerce para clientes de varias industrias, del recorrido de usuario a producción.",

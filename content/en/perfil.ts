@@ -48,7 +48,7 @@ export const experienciaEn = [
     ],
   },
   {
-    periodo: "Feb 2015 – Sep 2018",
+    periodo: "Feb 2015 – Apr 2018",
     rol: "Frontend Lead and UI Designer",
     logros: [
       "Designed and developed websites and e-commerce for clients in several industries, from user journey to production.",
